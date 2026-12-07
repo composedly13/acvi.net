@@ -158,8 +158,8 @@
     function stop() {
       cancelAnimationFrame(raf); if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
       if (ac) ac.close(); ac = stream = null; box.classList.remove('listening');
-      btn.textContent = '마이크 켜기'; hz.textContent = db.textContent = '—';
-      if (chl) chl.textContent = 'CH1 · 소리 · 대기';
+      btn.textContent = '측정 시작'; hz.textContent = db.textContent = '—';
+      if (chl) chl.textContent = 'CH1 · 음향 · 대기';
     }
     btn.addEventListener('click', function () {
       if (ac) return stop();
@@ -168,8 +168,8 @@
         an = ac.createAnalyser(); an.fftSize = N; an.smoothingTimeConstant = .6;
         ac.createMediaStreamSource(s).connect(an);
         td = new Float32Array(N); fd = new Float32Array(an.frequencyBinCount);
-        box.classList.add('listening'); size(); btn.textContent = '마이크 끄기';
-        if (chl) chl.textContent = 'CH1 · 소리 · 입력';
+        box.classList.add('listening'); size(); btn.textContent = '측정 중지';
+        if (chl) chl.textContent = 'CH1 · 음향 · 입력';
         frame();
       }).catch(function () { if (note) note.textContent = '마이크 권한 없음 · 브라우저 설정에서 허용 후 다시 시도'; });
     });
@@ -188,8 +188,8 @@
         if (el.type === 'checkbox') { if (el.checked) sig.push(el.value); return; }
         if (el.value.trim()) lines.push(el.name + ': ' + el.value.trim());
       });
-      if (sig.length) lines.splice(2, 0, '신호 종류: ' + sig.join(', '));
-      var subj = '[acvi 문의] ' + (f.elements['감지 대상'].value.trim() || '의뢰');
+      if (sig.length) lines.splice(2, 0, '계측 신호: ' + sig.join(', '));
+      var subj = '[acvi 문의] ' + (f.elements['검출 대상'].value.trim() || '의뢰');
       location.href = 'mailto:kim@acvi.net?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lines.join('\n'));
     });
   }
