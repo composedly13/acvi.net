@@ -63,29 +63,34 @@
     function op(el, v) { if (el) el.style.opacity = v; }
     function ease(t) { return 1 - Math.pow(1 - t, 3); }
 
-    // 시작 상태: 커서 · 측정점 · 판독 숨김, 궤적은 안 그려진 원
-    set(.999);
-    [trace, glow].forEach(function (p) { p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
-    op(cur, 0); op(p1, 0); op(p2, 0); op(ghost, 0); op(ro, 0);
-    var t0 = performance.now();
-    function intro(now) {
-      var t = now - t0;
-      if (t < DRAW) {
-        var e = ease(t / DRAW);
-        [trace, glow].forEach(function (p) { p.style.strokeDashoffset = L * (1 - e); });
-        raf = requestAnimationFrame(intro); return;
+    // 첫 화면이 안 보이는 채로 열리면(#문의 등 바로가기 · 새로고침 스크롤) 소개 움직임 없이 최종 상태에서 추적만
+    if (fig.getBoundingClientRect().bottom <= 0 || /^#(?!main$)./.test(location.hash)) { set(U0); ready = true; }
+    else intro0();
+    function intro0() {
+      // 시작 상태: 커서 · 측정점 · 판독 숨김, 궤적은 안 그려진 원
+      set(.999);
+      [trace, glow].forEach(function (p) { p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+      op(cur, 0); op(p1, 0); op(p2, 0); op(ghost, 0); op(ro, 0);
+      var t0 = performance.now();
+      function intro(now) {
+        var t = now - t0;
+        if (t < DRAW) {
+          var e = ease(t / DRAW);
+          [trace, glow].forEach(function (p) { p.style.strokeDashoffset = L * (1 - e); });
+          raf = requestAnimationFrame(intro); return;
+        }
+        [trace, glow].forEach(function (p) { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; });
+        var k = Math.min(1, (t - DRAW) / SLIDE), e2 = ease(k);
+        u = .999 + (U0 - .999) * e2;
+        set(u);
+        op(cur, Math.min(1, k * 4)); op(ghost, e2);
+        op(p1, e2); op(p2, e2); op(ro, Math.max(0, (k - .6) / .4));
+        if (k < 1) { raf = requestAnimationFrame(intro); return; }
+        [cur, p1, p2, ghost, ro].forEach(function (el) { if (el) el.style.opacity = ''; });
+        raf = 0; u = U0; ready = true;
       }
-      [trace, glow].forEach(function (p) { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; });
-      var k = Math.min(1, (t - DRAW) / SLIDE), e2 = ease(k);
-      u = .999 + (U0 - .999) * e2;
-      set(u);
-      op(cur, Math.min(1, k * 4)); op(ghost, e2);
-      op(p1, e2); op(p2, e2); op(ro, Math.max(0, (k - .6) / .4));
-      if (k < 1) { raf = requestAnimationFrame(intro); return; }
-      [cur, p1, p2, ghost, ro].forEach(function (el) { if (el) el.style.opacity = ''; });
-      raf = 0; u = U0; ready = true;
+      raf = requestAnimationFrame(intro);
     }
-    raf = requestAnimationFrame(intro);
 
     function follow() {
       raf = 0;
