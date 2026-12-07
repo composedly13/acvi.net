@@ -62,8 +62,8 @@ https://acvi.net
 | 위치 | 역할 |
 |---|---|
 | `blog/index.html` | 연재 목록 + 최근 글 |
-| `blog/<연재>/index.html` | 연재 표지 + 회차 목록 (신호처리 세미나 = `blog/dsp/`) |
-| `blog/<연재>/<번호>-<슬러그>.html` | 글 한 편 (예: `blog/dsp/01-sampling.html`) |
+| `blog/<연재>/index.html` | 연재 표지 + 회차 목록 (디지털 파형 주파수 분석 원리 = `blog/dsp/`) |
+| `blog/<연재>/<번호>-<슬러그>.html` | 글 한 편 (예: `blog/dsp/01-sinusoid.html`) |
 | `blog/<연재>/img/<번호>/` | 그 회차 그림 |
 | `blog/<연재>/files/` | 강의 자료 PDF 등 |
 | `blog/_template.html` | 새 글 틀 (사이트에는 안 올라감) |
@@ -75,7 +75,7 @@ https://acvi.net
 1. GitHub 저장소에서 `blog/_template.html` 열기 → 내용 전체 복사.
 2. `blog/dsp/` 폴더 → **Add file › Create new file** → 이름 `02-<영문 슬러그>.html` → 붙여 넣고 `[대괄호]` 채우기, 안 쓰는 블록 삭제.
 3. 그림: `blog/dsp/img/02/` 폴더에 **Add file › Upload files**로 끌어다 놓기. 본문에는 `<figure><img src="/blog/dsp/img/02/파일.webp" …>`.
-4. 목록 세 곳에 한 줄씩: `blog/dsp/index.html` 회차 목록(맨 아래), `blog/index.html` 최근 글(맨 위), `sitemap.xml`. 앞 회차 글의 `다음 회차` 칸도 채우기.
+4. 목록 고치기: `blog/dsp/index.html` 목차에서 그 편의 `예정` 줄을 링크 줄로, `blog/index.html` 최근 글 맨 위에 한 줄, `sitemap.xml` 한 줄. 앞 편 글의 `다음` 칸과 머리말 목차의 링크도 채우기.
 5. **Commit changes** → 1~2분 뒤 acvi.net에 반영. 여러 파일을 한 번에 고치려면 저장소 화면에서 `.` 키 → 브라우저 편집기(github.dev).
 
 ### 본문 쓰는 법

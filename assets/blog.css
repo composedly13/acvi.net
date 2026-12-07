@@ -29,6 +29,10 @@ body.blog main{padding-bottom:120px}
 .eps a:hover b{color:var(--cyan)}
 .eps a:hover .arr{transform:translateX(3px)}
 .eps .ser{font-family:var(--mono);font-size:12px;color:var(--pilot)}
+.eps .plan > div{display:grid;grid-template-columns:72px minmax(0,1fr) 120px 20px;align-items:baseline;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line);color:var(--dim)}
+.eps .plan .no{color:var(--dim)}
+.eps .plan .t b{font-size:clamp(17px,1.6vw,20px);font-weight:400;color:var(--mist)}
+.eps .plan .st{font-family:var(--mono);font-size:12px;text-align:right}
 
 /* ---------- 글 머리 ---------- */
 .ahero{padding-top:56px;max-width:1040px}
@@ -93,6 +97,22 @@ body.blog main{padding-bottom:120px}
 .prose figcaption::before{content:"그림 " counter(fig);flex:none;font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--pilot)}
 .pfig-svg text{font-size:14px}
 .pfig-svg .s-ax{stroke:var(--edge)}
+.pfig-svg .s-k1,.pfig-svg .s-k2,.pfig-svg .s-k3{fill:none;stroke-width:1.8;stroke-linejoin:round}
+.pfig-svg .s-k1{stroke:var(--pilot)}.pfig-svg .s-k2{stroke:var(--mist)}.pfig-svg .s-k3{stroke:var(--text);stroke-width:1.4}
+.prose .duo,.prose .trio{display:grid;gap:8px}
+.prose .duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.prose .trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.duo .pfig-svg text{font-size:19px}
+.trio .pfig-svg text{font-size:26px}
+.prose .kv{margin-top:28px}
+.prose .kv dt{line-height:1.9}
+.prose .kv dd{color:#D5DEEA}
+.prose .kv dt .katex{font-size:17px;color:var(--text)}
+.prose .series-toc{list-style:none;padding:0;counter-reset:st;border-top:1px solid var(--line)}
+.prose .series-toc li{counter-increment:st;display:flex;gap:16px;align-items:baseline;margin:0;padding:14px 0;border-bottom:1px solid var(--line);color:var(--mist)}
+.prose .series-toc li::before{content:counter(st,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--dim)}
+.prose .series-toc li:first-child::before{color:var(--cyan)}
+.prose .series-toc small{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--dim)}
 
 /* 표 */
 .prose .tbl{overflow-x:auto}
@@ -137,6 +157,9 @@ body.blog main{padding-bottom:120px}
   .eps a{grid-template-columns:44px minmax(0,1fr) 16px;padding:20px 0}
   .eps time{grid-column:2;grid-row:2;text-align:left}
   .eps .arr{grid-column:3;grid-row:1}
+  .eps .plan > div{grid-template-columns:44px minmax(0,1fr) auto}
+  .prose .duo,.prose .trio{grid-template-columns:minmax(0,1fr)}
+  .trio .pfig-svg text{font-size:19px}
   .prose{font-size:16px;line-height:1.8}
   .prose h2{margin-top:64px;font-size:25px}
   .prose pre,.prose .math{margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);border-radius:0;border-left:0;border-right:0;padding:18px var(--pad)}
