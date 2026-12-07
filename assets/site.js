@@ -1,5 +1,5 @@
-/* acvi — 동작 전용. 없어도 내용은 전부 보임(첫 화면 판은 정적 SVG로 표시).
-   메뉴 펼침, 첫 화면 모래 판, 프로젝트 신호별 보기, 소리 계측 시연, 문의 메일 작성, 나타나기. */
+/* acvi — 동작 전용. 없어도 내용은 전부 보임(첫 화면 계측 화면은 정적 SVG로 표시).
+   메뉴 펼침, 첫 화면 측정 커서, 프로젝트 신호별 보기, 소리 계측 시연, 문의 메일 작성, 나타나기. */
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
@@ -8,7 +8,7 @@
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
   ready(function () {
     menu();
-    sand();
+    scope();
     tabs();
     live();
     ask();
@@ -29,103 +29,81 @@
     document.addEventListener('click', function (e) { if (box.classList.contains('open') && !e.target.closest('.gnav')) set(false); });
   }
 
-  /* ---------- 첫 화면: 흩어진 모래가 마디선으로 모임 ----------
-     마디선 = 정적 SVG의 .sand-line path. 입자 목표점은 그 path 위에서 뽑음.
-     움직임 줄이기 설정이면 아무것도 하지 않음(정적 SVG 그대로). */
-  function sand() {
-    var fig = document.querySelector('[data-sand]');
+  /* ---------- 첫 화면: XY 계측 화면 ----------
+     로고 a와 같은 기하: 원 궤적(소리 X · 진동 Y, Δφ 90°) + 안쪽 커서(X +0.60) + 측정점 2(Y ±0.80).
+     로드 시 한 번(약 1.8초): 궤적이 그려지고 커서가 바깥(X +1)에서 제자리로 미끄러져 측정점이 켜짐.
+     그 뒤 마우스 X를 따라 커서가 살짝(+0.35 ~ +0.85) 움직이고 판독값이 바뀜.
+     움직임 줄이기 · JS 없음이면 정적 SVG(최종 상태) 그대로. */
+  function scope() {
+    var fig = document.querySelector('[data-scope]');
     if (!fig || still) return;
-    var cv = fig.querySelector('canvas'), line = fig.querySelector('.sand-line');
-    if (!cv || !line || !cv.getContext || !line.getTotalLength) return;
-    var g = cv.getContext('2d');
-    var W = 0, D = 1, P = [], N, t0 = 0, raf = 0, seen = true, ptr = null, done = false;
-    var INTRO = 2600, SAND = '#ECE7DB';
-    var total = line.getTotalLength();
+    function $(n) { return document.getElementById('sc-' + n); }
+    var trace = $('trace'), glow = $('glow'), ghost = $('ghost'), cur = $('cur'), seg = $('seg'), p1 = $('p1'), p2 = $('p2');
+    if (!trace || !cur || !trace.getTotalLength) return;
+    var ro = fig.querySelector('.readout'), rx = fig.querySelector('[data-ro=x]'), ry = fig.querySelector('[data-ro=y]');
+    var hero = fig.closest('.hero') || fig;
+    var C = 320, R = 240, S = 640, U0 = .6, u = U0, target = U0, raf = 0, ready = false;
+    var L = 2 * Math.PI * R, DRAW = 900, SLIDE = 900;
 
-    function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; }
-    function build() {
-      N = W < 520 ? 1500 : 2600;
-      P = [];
-      for (var i = 0; i < N; i++) {
-        var tx, ty, stray = Math.random() < .07;
-        if (stray) { tx = Math.random(); ty = Math.random(); }
-        else {
-          var p = line.getPointAtLength(Math.random() * total), s = Math.random() < .14 ? .018 : .0065;
-          tx = p.x / 100 + gauss() * s; ty = p.y / 100 + gauss() * s;
-        }
-        P.push({ tx: tx, ty: ty, x: Math.random(), y: Math.random(), sx: 0, sy: 0, vx: 0, vy: 0,
-          d: Math.random() * 700, dur: 1500 + Math.random() * 900, a: stray ? .45 : (.6 + Math.random() * .4), r: Math.random() < .2 ? 1.6 : 1.1 });
-      }
-      P.forEach(function (p) { p.sx = p.x; p.sy = p.y; });
+    function n(v) { return v.toFixed(2); }
+    function set(v) {
+      var y = R * Math.sqrt(Math.max(0, 1 - v * v)), x = C + R * v, big = v > 0 ? 1 : 0;
+      var a = 'M' + n(x) + ' ' + n(C - y), b = ' ' + n(x) + ' ' + n(C + y);
+      var tr = a + 'A' + R + ' ' + R + ' 0 ' + big + ' 0' + b;
+      trace.setAttribute('d', tr); glow.setAttribute('d', tr);
+      ghost.setAttribute('d', a + 'A' + R + ' ' + R + ' 0 ' + (1 - big) + ' 1' + b);
+      cur.setAttribute('transform', 'translate(' + n(x) + ' 0)');
+      seg.setAttribute('d', 'M0 ' + n(C - y) + 'V' + n(C + y));
+      p1.setAttribute('transform', 'translate(0 ' + n(C - y) + ')');
+      p2.setAttribute('transform', 'translate(0 ' + n(C + y) + ')');
+      if (ro) { ro.style.left = (x / S * 100).toFixed(2) + '%'; ro.style.top = ((C - y) / S * 100).toFixed(2) + '%'; }
+      if (rx) rx.textContent = (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2);
+      if (ry) ry.textContent = '±' + (y / R).toFixed(2);
     }
-    function size() {
-      var r = cv.getBoundingClientRect();
-      D = Math.min(window.devicePixelRatio || 1, 2); W = r.width;
-      cv.width = Math.round(r.width * D); cv.height = Math.round(r.height * D);
-      g.setTransform(D, 0, 0, D, 0, 0);
-      if (!P.length) build();
-      draw();
-    }
-    function draw() {
-      g.clearRect(0, 0, W, W);
-      g.fillStyle = SAND;
-      for (var i = 0; i < P.length; i++) {
-        var p = P[i];
-        g.globalAlpha = p.a;
-        g.fillRect(p.x * W - p.r / 2, p.y * W - p.r / 2, p.r, p.r);
-      }
-      g.globalAlpha = 1;
-    }
+    function op(el, v) { if (el) el.style.opacity = v; }
     function ease(t) { return 1 - Math.pow(1 - t, 3); }
-    function step(now) {
-      raf = 0;
-      if (!seen) return;
-      var el = now - t0, moving = false, i, p;
-      for (i = 0; i < P.length; i++) {
-        p = P[i];
-        if (!done) {
-          var t = Math.max(0, Math.min(1, (el - p.d) / p.dur)), e = ease(t), j = (1 - e) * .006;
-          p.x = p.sx + (p.tx - p.sx) * e + gauss() * j;
-          p.y = p.sy + (p.ty - p.sy) * e + gauss() * j;
-          if (t < 1) moving = true;
-        } else {
-          // 손을 올린 자리: 살짝 튀었다가 다시 마디선으로
-          if (ptr) {
-            var dx = p.x - ptr.x, dy = p.y - ptr.y, d2 = dx * dx + dy * dy;
-            if (d2 < .006) { var f = (.006 - d2) * .9 + .0006; p.vx += dx * f * 26 + gauss() * .0012; p.vy += dy * f * 26 + gauss() * .0012; }
-          }
-          p.vx += (p.tx - p.x) * .045; p.vy += (p.ty - p.y) * .045;
-          p.vx *= .84; p.vy *= .84;
-          p.x += p.vx; p.y += p.vy;
-          if (Math.abs(p.vx) + Math.abs(p.vy) > .00004 || Math.abs(p.x - p.tx) + Math.abs(p.y - p.ty) > .0004) moving = true;
-          else { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; }
-        }
-      }
-      if (!done && el > INTRO + 800) done = true;
-      draw();
-      if (moving || ptr || !done) raf = requestAnimationFrame(step);
-    }
-    function kick() { if (!raf && seen) raf = requestAnimationFrame(step); }
 
-    fig.classList.add('moving');
-    size();
-    t0 = performance.now();
-    kick();
-    window.addEventListener('resize', function () { size(); });
-    cv.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse' || !done) return;
-      var r = cv.getBoundingClientRect();
-      ptr = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
-      kick();
-    });
-    cv.addEventListener('pointerleave', function () { ptr = null; kick(); });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        seen = es[0].isIntersecting;
-        if (seen) { if (!done) t0 = performance.now() - Math.min(performance.now() - t0, INTRO); kick(); }
-      }).observe(fig);
+    // 시작 상태: 커서 · 측정점 · 판독 숨김, 궤적은 안 그려진 원
+    set(.999);
+    [trace, glow].forEach(function (p) { p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+    op(cur, 0); op(p1, 0); op(p2, 0); op(ghost, 0); op(ro, 0);
+    var t0 = performance.now();
+    function intro(now) {
+      var t = now - t0;
+      if (t < DRAW) {
+        var e = ease(t / DRAW);
+        [trace, glow].forEach(function (p) { p.style.strokeDashoffset = L * (1 - e); });
+        raf = requestAnimationFrame(intro); return;
+      }
+      [trace, glow].forEach(function (p) { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; });
+      var k = Math.min(1, (t - DRAW) / SLIDE), e2 = ease(k);
+      u = .999 + (U0 - .999) * e2;
+      set(u);
+      op(cur, Math.min(1, k * 4)); op(ghost, e2);
+      op(p1, e2); op(p2, e2); op(ro, Math.max(0, (k - .6) / .4));
+      if (k < 1) { raf = requestAnimationFrame(intro); return; }
+      [cur, p1, p2, ghost, ro].forEach(function (el) { if (el) el.style.opacity = ''; });
+      raf = 0; u = U0; ready = true;
     }
-    document.addEventListener('visibilitychange', function () { seen = !document.hidden; if (seen) kick(); });
+    raf = requestAnimationFrame(intro);
+
+    function follow() {
+      raf = 0;
+      u += (target - u) * .14;
+      if (Math.abs(target - u) < .001) u = target;
+      set(u);
+      if (u !== target) raf = requestAnimationFrame(follow);
+    }
+    hero.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || !ready) return;
+      var r = hero.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width;
+      target = Math.max(.35, Math.min(.85, U0 + (nx - .5) * .5));
+      if (!raf) raf = requestAnimationFrame(follow);
+    });
+    hero.addEventListener('pointerleave', function () {
+      if (!ready) return;
+      target = U0; if (!raf) raf = requestAnimationFrame(follow);
+    });
   }
 
   /* ---------- 프로젝트 신호별 보기 ---------- */
@@ -154,7 +132,7 @@
     if (window.isSecureContext === false) return off('보안 연결(https)에서만 마이크 사용 가능');
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !(window.AudioContext || window.webkitAudioContext)) return off('이 브라우저 마이크 입력 미지원');
     box.classList.add('on');
-    var cv = box.querySelector('canvas'), g = cv.getContext('2d');
+    var cv = box.querySelector('canvas'), g = cv.getContext('2d'), chl = box.querySelector('.live-ch');
     var hz = box.querySelector('[data-m=hz]'), db = box.querySelector('[data-m=db]');
     var ac, an, stream, raf, td, fd, N = 2048;
     function size() { var r = window.devicePixelRatio || 1; cv.width = cv.clientWidth * r; cv.height = cv.clientHeight * r; g.setTransform(r, 0, 0, r, 0, 0); }
@@ -164,7 +142,7 @@
       var rms = 0; for (i = 0; i < N; i++) rms += td[i] * td[i]; rms = Math.sqrt(rms / N);
       var peak = 1; for (i = 2; i < fd.length; i++) if (fd[i] > fd[peak]) peak = i;
       var gain = Math.min(8, .35 / Math.max(rms * 1.4, .02));
-      g.clearRect(0, 0, w, h); g.strokeStyle = '#1A1B1D'; g.lineWidth = 1.2; g.lineJoin = 'round'; g.beginPath();
+      g.clearRect(0, 0, w, h); g.strokeStyle = '#4FE3D6'; g.lineWidth = 1.6; g.lineJoin = 'round'; g.beginPath();
       for (i = 0; i < N; i += 2) { var x = i / (N - 1) * w, y = h / 2 - td[i] * gain * h / 2; if (i) g.lineTo(x, y); else g.moveTo(x, y); }
       g.stroke();
       var level = 20 * Math.log10(Math.max(rms, 1e-6));
@@ -176,6 +154,7 @@
       cancelAnimationFrame(raf); if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
       if (ac) ac.close(); ac = stream = null; box.classList.remove('listening');
       btn.textContent = '마이크 켜기'; hz.textContent = db.textContent = '—';
+      if (chl) chl.textContent = 'CH1 · 소리 · 대기';
     }
     btn.addEventListener('click', function () {
       if (ac) return stop();
@@ -184,7 +163,9 @@
         an = ac.createAnalyser(); an.fftSize = N; an.smoothingTimeConstant = .6;
         ac.createMediaStreamSource(s).connect(an);
         td = new Float32Array(N); fd = new Float32Array(an.frequencyBinCount);
-        box.classList.add('listening'); size(); btn.textContent = '마이크 끄기'; frame();
+        box.classList.add('listening'); size(); btn.textContent = '마이크 끄기';
+        if (chl) chl.textContent = 'CH1 · 소리 · 입력';
+        frame();
       }).catch(function () { if (note) note.textContent = '마이크 권한 없음 · 브라우저 설정에서 허용 후 다시 시도'; });
     });
     window.addEventListener('resize', function () { if (ac) size(); });
