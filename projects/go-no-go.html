@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Go/No-Go — acvi</title>
-<meta name="description" content="Matter AX Sprint 2026 우수상, 지능형 홈 허브 소형 AI의 판단 보조 중계 기기">
+<meta name="description" content="2026 스마트홈, Matter 홈 허브용 판단 보조 중계 기기">
+<link rel="canonical" href="https://acvi.net/projects/go-no-go.html">
 <meta property="og:title" content="Go/No-Go — acvi">
-<meta property="og:description" content="Matter AX Sprint 2026 우수상, 지능형 홈 허브 소형 AI의 판단 보조 중계 기기">
+<meta property="og:description" content="2026 스마트홈, Matter 홈 허브용 판단 보조 중계 기기">
 <meta property="og:url" content="https://acvi.net/projects/go-no-go.html">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://acvi.net/assets/img/og.png">
@@ -25,28 +26,37 @@
 <a class="skip" href="#main">본문 바로가기</a>
 
 <header class="gnav">
-  <nav class="gnav-in" aria-label="주 메뉴">
+  <div class="gnav-in">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg><span>메뉴</span></button>
     <a class="logo" href="/" aria-label="acvi 홈"><svg viewBox="0 0 200 100" aria-hidden="true"><path d="M0 50 L6.7 29.6 L13.3 17.1 L20 14.7 L26.7 21.6 L33.3 34.8 L40 50 L46.7 63.2 L53.3 71.2 L60 72.7 L66.7 68.3 L73.3 59.8 L80 50 L86.7 41.5 L93.3 36.4 L100 35.4 L106.7 38.2 L113.3 43.7 L120 50 L126.7 55.5 L133.3 58.8 L140 59.4 L146.7 57.6 L153.3 54.1 L160 50 L166.7 46.5 L173.3 44.3 L180 43.9 L186.7 45.1 L193.3 47.4 L200 50" fill="none" stroke="#FF5B2E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg><span>acvi</span></a>
-    <div class="links">
-      <a href="/#projects">프로젝트</a>
-      <a href="/#about">소개</a>
-      <a href="/#contact">연락</a>
-    </div>
+    <a class="gnav-contact" href="/#contact">문의</a>
+  </div>
+  <nav class="menu" id="menu" aria-label="전체 메뉴" hidden>
+    <ul>
+      <li><a href="/#projects">프로젝트</a></li>
+      <li><a href="/#tech">기술</a></li>
+      <li><a href="/#news">소식</a></li>
+      <li><a href="/#contact">문의</a></li>
+    </ul>
+    <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
   </nav>
 </header>
 
 <main id="main">
 
+  <div class="pwave" aria-hidden="true"><svg viewBox="0 0 348 178" preserveAspectRatio="none"><path d="M0.0 89.0 L1.4 86.9 L2.9 83.8 L4.4 79.7 L5.8 74.8 L7.2 69.3 L8.7 63.5 L10.2 57.5 L11.6 51.5 L13.0 45.9 L14.5 40.9 L15.9 36.6 L17.4 33.3 L18.9 31.2 L20.3 30.4 L21.8 32.4 L23.2 37.4 L24.6 43.2 L26.1 49.8 L27.5 56.9 L29.0 64.5 L30.4 72.4 L31.9 80.4 L33.4 88.4 L34.8 96.2 L36.2 103.8 L37.7 110.9 L39.1 117.4 L40.6 123.3 L42.0 128.4 L43.5 132.7 L45.0 136.1 L46.4 138.5 L47.9 140.0 L49.3 140.5 L50.8 140.1 L52.2 138.7 L53.7 136.5 L55.1 133.4 L56.6 129.5 L58.0 125.0 L59.5 119.9 L60.9 114.4 L62.4 108.5 L63.8 102.4 L65.2 96.2 L66.7 90.0 L68.2 83.8 L69.6 77.9 L71.0 72.4 L72.5 67.3 L74.0 62.6 L75.4 58.6 L76.8 55.2 L78.3 52.5 L79.8 50.5 L81.2 49.3 L82.6 48.9 L84.1 49.2 L85.5 50.2 L87.0 51.9 L88.4 54.2 L89.9 57.2 L91.4 60.7 L92.8 64.6 L94.2 68.9 L95.7 73.4 L97.2 78.2 L98.6 83.0 L100.0 87.9 L101.5 92.7 L103.0 97.3 L104.4 101.6 L105.8 105.6 L107.3 109.3 L108.8 112.5 L110.2 115.1 L111.7 117.3 L113.1 118.9 L114.5 119.9 L116.0 120.3 L117.5 120.1 L118.9 119.3 L120.3 118.0 L121.8 116.2 L123.2 114.0 L124.7 111.3 L126.1 108.3 L127.6 104.9 L129.1 101.4 L130.5 97.7 L131.9 93.9 L133.4 90.2 L134.8 86.4 L136.3 82.8 L137.8 79.4 L139.2 76.3 L140.7 73.4 L142.1 70.9 L143.5 68.8 L145.0 67.1 L146.4 65.8 L147.9 65.0 L149.3 64.7 L150.8 64.8 L152.2 65.3 L153.7 66.3 L155.2 67.7 L156.6 69.4 L158.1 71.5 L159.5 73.8 L161.0 76.4 L162.4 79.1 L163.8 82.0 L165.3 84.9 L166.8 87.9 L168.2 90.8 L169.7 93.6 L171.1 96.3 L172.6 98.7 L174.0 101.0 L175.4 103.0 L176.9 104.6 L178.3 106.0 L179.8 107.0 L181.2 107.6 L182.7 107.9 L184.2 107.9 L185.6 107.5 L187.0 106.7 L188.5 105.7 L189.9 104.4 L191.4 102.8 L192.9 101.0 L194.3 99.0 L195.8 96.9 L197.2 94.6 L198.6 92.3 L200.1 90.1 L201.6 87.8 L203.0 85.6 L204.5 83.5 L205.9 81.6 L207.3 79.8 L208.8 78.2 L210.2 76.9 L211.7 75.9 L213.2 75.0 L214.6 74.5 L216.1 74.3 L217.5 74.3 L218.9 74.6 L220.4 75.1 L221.8 75.9 L223.3 76.9 L224.8 78.2 L226.2 79.6 L227.7 81.1 L229.1 82.7 L230.5 84.5 L232.0 86.3 L233.4 88.0 L234.9 89.8 L236.4 91.5 L237.8 93.2 L239.2 94.7 L240.7 96.1 L242.1 97.3 L243.6 98.3 L245.1 99.2 L246.5 99.8 L248.0 100.3 L249.4 100.5 L250.8 100.5 L252.3 100.3 L253.8 99.8 L255.2 99.2 L256.7 98.5 L258.1 97.5 L259.6 96.4 L261.0 95.3 L262.4 94.0 L263.9 92.6 L265.3 91.2 L266.8 89.9 L268.2 88.5 L269.7 87.1 L271.1 85.9 L272.6 84.7 L274.1 83.6 L275.5 82.6 L276.9 81.8 L278.4 81.1 L279.9 80.6 L281.3 80.3 L282.8 80.1 L284.2 80.1 L285.6 80.2 L287.1 80.5 L288.6 81.0 L290.0 81.6 L291.4 82.3 L292.9 83.1 L294.4 84.1 L295.8 85.0 L297.2 86.1 L298.7 87.2 L300.2 88.3 L301.6 89.3 L303.1 90.4 L304.5 91.4 L305.9 92.3 L307.4 93.2 L308.8 93.9 L310.3 94.6 L311.8 95.1 L313.2 95.5 L314.6 95.8 L316.1 95.9 L317.6 96.0 L319.0 95.9 L320.4 95.6 L321.9 95.3 L323.4 94.8 L324.8 94.3 L326.2 93.6 L327.7 92.9 L329.1 92.1 L330.6 91.3 L332.1 90.5 L333.5 89.6 L334.9 88.8 L336.4 88.0 L337.9 87.2 L339.3 86.5 L340.8 85.8 L342.2 85.2 L343.7 84.7 L345.1 84.3 L346.6 83.9 L348.0 83.7"/></svg></div>
+
   <section class="phero">
-    <p class="award">Matter AX Sprint 2026 우수상</p>
+    <p class="kicker">2026 · 스마트홈</p>
     <h1>Go/No-Go</h1>
-    <p class="desc">지능형 홈 허브 소형 AI의 판단 보조 중계 기기</p>
+    <p class="desc">Matter 홈 허브용 판단 보조 중계 기기</p>
+    <dl class="meta"><div><dt>시기</dt><dd>2026.11</dd></div><div><dt>과제 제시</dt><dd>과학기술정보통신부</dd></div><div><dt>역할</dt><dd>팀장</dd></div><div><dt>결과물</dt><dd>허브 앞단 중계 기기 시제품</dd></div></dl>
   </section>
 
   <section class="highlights" aria-label="핵심 수치">
-    <div><b>우수상</b><span>한국AI스마트홈산업협회장상</span></div>
-    <div><b>20팀</b><span>1차 서류 심사 통과, 본선 발표와 시연</span></div>
-    <div><b>3단 판정</b><span>Go, No-Go, Hold</span></div>
+    <div><b>3갈래</b><span>Go · No-Go · Hold 판정</span></div>
+    <div><b>선별 호출</b><span>판단 불분명 상황에만 언어모델 호출</span></div>
+    <div><b>Matter</b><span>와이파이 연결 표준</span></div>
   </section>
 
   <section class="specs" aria-label="상세">
@@ -81,28 +91,38 @@
       <dl class="kv">
         <dt>대회</dt><dd>지능형 홈(AI@Home) Matter AX Sprint 2026</dd>
         <dt>주최</dt><dd>과학기술정보통신부</dd>
-        <dt>시상</dt><dd>한국AI스마트홈산업협회</dd>
-        <dt>시상일</dt><dd>2026년 11월 3일</dd>
         <dt>팀</dt><dd>딸깍 3인</dd>
         <dt>역할</dt><dd>팀장</dd>
       </dl>
     </div>
-    <div class="spec">
-      <h2>상장</h2>
+    <div class="spec recog">
+      <h2>인정</h2>
+      <div class="recog-in">
+      <dl class="kv">
+        <dt>수상</dt><dd>Matter AX Sprint 2026 우수상, 한국AI스마트홈산업협회장상</dd>
+        <dt>규모</dt><dd>1차 서류 심사 통과 20팀, 본선 발표와 시연</dd>
+        <dt>시상일</dt><dd>2026년 11월 3일</dd>
+      </dl>
       <a class="cert" href="../assets/img/go-no-go/award.jpg" target="_blank" rel="noopener"><img src="../assets/img/go-no-go/award.jpg" width="1000" height="1537" loading="lazy" alt="Matter AX Sprint 2026 우수상 상장, 한국AI스마트홈산업협회, 딸깍 팀"></a>
+      </div>
     </div>
   </section>
 
-  <section class="contact" aria-label="연락">
-    <p class="what">공모전 팀 제안, 연구 협업, 현장 데이터 수집</p>
+  <nav class="pnav" aria-label="다른 프로젝트">
+    <span></span>
+    <a class="all" href="/#projects">모든 프로젝트</a>
+    <a class="next" href="drrk.html"><span>다음 프로젝트</span><b>drrk</b></a>
+  </nav>
+
+  <section class="contact contact-mini" aria-label="문의">
+    <p class="what">계측 의뢰 · 공동 연구 · 시제품 제작</p>
     <a class="mail" href="mailto:kim@acvi.net">kim@acvi.net</a>
-    <a class="sub-link" href="/#projects">모든 프로젝트</a>
   </section>
 
 </main>
 
 <footer class="foot">
-  <div class="foot-in"><span>© 2026 acvi</span><span>김태연</span></div>
+  <div class="foot-in"><span>© 2026 acvi</span><span class="gap"></span><span>운영 김태연 · 한신대학교 신호 증강 지능 연구실</span><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 </body>
 </html>

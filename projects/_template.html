@@ -33,28 +33,39 @@
 <a class="skip" href="#main">본문 바로가기</a>
 
 <header class="gnav">
-  <nav class="gnav-in" aria-label="주 메뉴">
+  <div class="gnav-in">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg><span>메뉴</span></button>
     <a class="logo" href="/" aria-label="acvi 홈"><svg viewBox="0 0 200 100" aria-hidden="true"><path d="M0 50 L6.7 29.6 L13.3 17.1 L20 14.7 L26.7 21.6 L33.3 34.8 L40 50 L46.7 63.2 L53.3 71.2 L60 72.7 L66.7 68.3 L73.3 59.8 L80 50 L86.7 41.5 L93.3 36.4 L100 35.4 L106.7 38.2 L113.3 43.7 L120 50 L126.7 55.5 L133.3 58.8 L140 59.4 L146.7 57.6 L153.3 54.1 L160 50 L166.7 46.5 L173.3 44.3 L180 43.9 L186.7 45.1 L193.3 47.4 L200 50" fill="none" stroke="#FF5B2E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg><span>acvi</span></a>
-    <div class="links">
-      <a href="/#projects">프로젝트</a>
-      <a href="/#about">소개</a>
-      <a href="/#contact">연락</a>
-    </div>
+    <a class="gnav-contact" href="/#contact">문의</a>
+  </div>
+  <nav class="menu" id="menu" aria-label="전체 메뉴" hidden>
+    <ul>
+      <li><a href="/#projects">프로젝트</a></li>
+      <li><a href="/#tech">기술</a></li>
+      <li><a href="/#news">소식</a></li>
+      <li><a href="/#contact">문의</a></li>
+    </ul>
+    <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
   </nav>
 </header>
 
 <main id="main">
 
+  <!-- 파형: index.html 맨 위 <symbol id="w-…"> 하나를 새로 만들고 같은 path를 여기에도 -->
+  <div class="pwave" aria-hidden="true"><svg viewBox="0 0 348 178" preserveAspectRatio="none"><path d="[파형 path]"/></svg></div>
+
   <section class="phero">
-    <p class="award">[대회명 상]</p>
+    <p class="kicker">[연도] · [분야]</p>
     <h1>[이름]</h1>
-    <p class="desc">[무엇 기반 무엇 — 명사구 한 줄]</p>
+    <p class="desc">[무엇을 · 어디에 — 명사구 한 줄]</p>
+    <dl class="meta"><div><dt>시기</dt><dd>[YYYY.MM · 기간]</dd></div><div><dt>과제 제시</dt><dd>[주최 기관 — '고객사' 표기 금지]</dd></div><div><dt>역할</dt><dd>[역할]</dd></div><div><dt>결과물</dt><dd>[모듈 · 기기 · 모델]</dd></div></dl>
   </section>
 
+  <!-- 핵심 수치: 시스템 수치만. 대회 규모 · 순위 · 상 이름은 맨 아래 '인정' 칸으로 -->
   <section class="highlights" aria-label="핵심 수치">
-    <div><b>[상]</b><span>[상 이름]</span></div>
-    <div><b>[수치]</b><span>[규모 · 점수 · 정확도]</span></div>
-    <div><b>[n일]</b><span>[투입 기간]</span></div>
+    <div><b>[계측 사양]</b><span>[설명]</span></div>
+    <div><b>[처리 · 분류 수치]</b><span>[설명]</span></div>
+    <div><b>[결과 수치]</b><span>[설명]</span></div>
   </section>
 
   <section class="specs" aria-label="상세">
@@ -84,35 +95,38 @@
       <h2>정보</h2>
       <dl class="kv">
         <dt>대회</dt><dd>[대회명]</dd>
-        <dt>주최</dt><dd>[주최]</dd>
-        <dt>기간</dt><dd>[기간]</dd>
         <dt>팀</dt><dd>[팀명, 인원]</dd>
-        <dt>역할</dt><dd>[역할]</dd>
         <dt>코드</dt><dd><a href="[저장소 주소]" target="_blank" rel="noopener">[무엇의 코드]</a></dd>
       </dl>
     </div>
-    <div class="spec">
-      <h2>상장</h2>
-      <a class="cert" href="../assets/img/[슬러그]/award.jpg" target="_blank" rel="noopener"><img src="../assets/img/[슬러그]/award.jpg" width="1000" height="[높이]" loading="lazy" alt="[대회명 상] 상장, [시상 기관], [팀명]"></a>
-    </div>
-    <div class="spec">
-      <h2>보도</h2>
+    <div class="spec recog">
+      <h2>인정</h2>
+      <div class="recog-in">
       <dl class="kv">
-        <dt>[YYYY.MM.DD]</dt><dd><a href="[기사 주소]" target="_blank" rel="noopener">[매체, 제목]</a></dd>
+        <dt>수상</dt><dd>[대회명 상, 시상 기관]</dd>
+        <dt>규모</dt><dd>[참가 · 본선 팀 수]</dd>
+        <dt>보도</dt><dd><span class="date">[YYYY.MM.DD]</span> <a href="[기사 주소]" target="_blank" rel="noopener">[매체, 제목]</a></dd>
       </dl>
+      <a class="cert" href="../assets/img/[슬러그]/award.jpg" target="_blank" rel="noopener"><img src="../assets/img/[슬러그]/award.jpg" width="1000" height="[높이]" loading="lazy" alt="[대회명 상] 상장, [시상 기관], [팀명]"></a>
+      </div>
     </div>
   </section>
 
-  <section class="contact" aria-label="연락">
-    <p class="what">공모전 팀 제안, 연구 협업, 현장 데이터 수집</p>
+  <nav class="pnav" aria-label="다른 프로젝트">
+    <a class="prev" href="[이전 슬러그].html"><span>이전 프로젝트</span><b>[이전 이름]</b></a>
+    <a class="all" href="/#projects">모든 프로젝트</a>
+    <a class="next" href="[다음 슬러그].html"><span>다음 프로젝트</span><b>[다음 이름]</b></a>
+  </nav>
+
+  <section class="contact contact-mini" aria-label="문의">
+    <p class="what">계측 의뢰 · 공동 연구 · 시제품 제작</p>
     <a class="mail" href="mailto:kim@acvi.net">kim@acvi.net</a>
-    <a class="sub-link" href="/#projects">모든 프로젝트</a>
   </section>
 
 </main>
 
 <footer class="foot">
-  <div class="foot-in"><span>© 2026 acvi</span><span>김태연</span></div>
+  <div class="foot-in"><span>© 2026 acvi</span><span class="gap"></span><span>운영 김태연 · 한신대학교 신호 증강 지능 연구실</span><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 </body>
 </html>

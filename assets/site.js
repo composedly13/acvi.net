@@ -1,241 +1,197 @@
-/* acvi — 움직임만 담당. 이 파일이 없어도 내용은 전부 보인다.
-   1) 첫 화면 파형: 계속 흐르고, 두드린 자리에서 진동이 퍼졌다가 잦아든다
-   2) 화면에 들어올 때 나타나기
-   3) 수치 올라가기 */
+/* acvi — 동작 전용. 없어도 내용은 전부 보임.
+   메뉴 펼침, 첫 화면 슬라이드, 프로젝트 신호별 보기, 소리 계측 시연, 화면에 들어올 때 나타나기. */
 (function () {
   var root = document.documentElement;
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still) return;
   root.classList.add('js');
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.addEventListener('DOMContentLoaded', function () {
-    wave();
+    menu();
+    stage();
+    tabs();
+    live();
+    ask();
     reveal();
   });
 
-  /* ---------- 1) 첫 화면 파형 — 캔버스. 가만히 두면 흐르고, 건드리면 퍼지고, 마이크를 켜면 실제 소리를 그린다 ---------- */
-  function wave() {
-    var hero = document.querySelector('.hero');
-    var box = hero && hero.querySelector('.wave');
+  /* ---------- 메뉴 ---------- */
+  function menu() {
+    var btn = document.querySelector('.menu-btn'), nav = document.getElementById('menu');
+    if (!btn || !nav) return;
+    function set(open) {
+      btn.setAttribute('aria-expanded', open);
+      nav.hidden = !open;
+      document.body.classList.toggle('menu-open', open);
+    }
+    btn.addEventListener('click', function () { set(nav.hidden); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !nav.hidden) { set(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (!nav.hidden && !e.target.closest('.gnav')) set(false); });
+  }
+
+  /* ---------- 첫 화면 슬라이드 ---------- */
+  function stage() {
+    var el = document.querySelector('.stage');
+    if (!el) return;
+    var slides = [].slice.call(el.querySelectorAll('.slide'));
+    var bars = [].slice.call(el.querySelectorAll('.bars button'));
+    var count = el.querySelector('.count b'), pause = el.querySelector('.pause');
+    var n = slides.length, i = 0, DUR = 6000, timer = null, left = DUR, t0 = 0;
+    var paused = still, hover = false, seen = true;
+    el.style.setProperty('--dur', DUR / 1000 + 's');
+
+    function show(k) {
+      i = (k + n) % n;
+      slides.forEach(function (s, j) {
+        var on = j === i;
+        s.classList.toggle('is-on', on);
+        if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+        [].forEach.call(s.querySelectorAll('a'), function (a) { a.tabIndex = on ? 0 : -1; });
+      });
+      bars.forEach(function (b, j) {
+        b.classList.toggle('done', j < i);
+        if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        var bar = b.querySelector('i'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+      });
+      count.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
+      left = DUR; run();
+    }
+    function run() {
+      clearTimeout(timer);
+      var stop = paused || hover || !seen;
+      el.classList.toggle('paused', stop);
+      if (stop) return;
+      t0 = Date.now();
+      timer = setTimeout(function () { show(i + 1); }, left);
+    }
+    function hold() { if (timer && !el.classList.contains('paused')) left = Math.max(0, left - (Date.now() - t0)); }
+
+    bars.forEach(function (b, j) { b.addEventListener('click', function () { show(j); }); });
+    pause.addEventListener('click', function () {
+      hold(); paused = !paused;
+      pause.setAttribute('aria-label', paused ? '자동 넘김 재생' : '자동 넘김 정지');
+      run();
+    });
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hold(); hover = true; run(); } });
+    el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; run(); } });
+    el.addEventListener('focusin', function () { hold(); hover = true; run(); });
+    el.addEventListener('focusout', function () { hover = false; run(); });
+
+    // 밀어서 넘기기
+    var x0 = null;
+    el.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 48) show(i + (dx < 0 ? 1 : -1));
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') show(i + 1);
+      else if (e.key === 'ArrowLeft') show(i - 1);
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { hold(); seen = es[0].isIntersecting; run(); }).observe(el);
+    }
+    document.addEventListener('visibilitychange', function () { hold(); seen = !document.hidden; run(); });
+    if (paused) pause.setAttribute('aria-label', '자동 넘김 재생');
+    show(0);
+  }
+
+  /* ---------- 프로젝트 신호별 보기 ---------- */
+  function tabs() {
+    var box = document.querySelector('.tabs');
     if (!box) return;
-    var cv = document.createElement('canvas'), g = cv.getContext('2d');
-    cv.setAttribute('aria-hidden', 'true');
-    box.appendChild(cv);
-    var F = 20, TAU = Math.PI * 2, ACC = '#FF5B2E';
-    var hits = [], on = true, last = 0, phase = 0, raf = 0, w = 0, h = 0;
-    var mic = null;   // {an, time, freq, rate}
+    box.classList.add('on');
+    var btns = [].slice.call(box.querySelectorAll('button'));
+    var cards = [].slice.call(document.querySelectorAll('.card'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-sig');
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        cards.forEach(function (c) { c.classList.toggle('off', k !== 'all' && (' ' + c.getAttribute('data-sig') + ' ').indexOf(' ' + k + ' ') < 0); });
+      });
+    });
+  }
 
-    function size() {
-      var r = box.getBoundingClientRect(), k = Math.min(window.devicePixelRatio || 1, 2);
-      w = r.width; h = r.height; cv.width = Math.round(w * k); cv.height = Math.round(h * k);
-      g.setTransform(k, 0, 0, k, 0, 0);
+  /* ---------- 소리 계측 시연: 마이크 입력을 기기 안에서만 처리 ---------- */
+  function live() {
+    var box = document.querySelector('.live');
+    if (!box || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !(window.AudioContext || window.webkitAudioContext)) return;
+    box.classList.add('on');
+    var cv = box.querySelector('canvas'), g = cv.getContext('2d'), btn = box.querySelector('.mic');
+    var hz = box.querySelector('[data-m=hz]'), db = box.querySelector('[data-m=db]');
+    var ac, an, stream, raf, td, fd, N = 2048;
+    function size() { var r = window.devicePixelRatio || 1; cv.width = cv.clientWidth * r; cv.height = cv.clientHeight * r; g.setTransform(r, 0, 0, r, 0, 0); idle(); }
+    function idle() {
+      var w = cv.clientWidth, h = cv.clientHeight;
+      g.clearRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
     }
-    size(); window.addEventListener('resize', size);
-
-    function synth(s, t, breath) {
-      var v = breath * Math.exp(-3.4 * s) * Math.sin(TAU * F * s - phase);
-      for (var i = 0; i < hits.length; i++) {
-        var q = hits[i], age = t - q.t0, r = Math.sqrt((s - q.s) * (s - q.s) + .00003);
-        var front = Math.min(1, Math.max(0, (age * .9 - r) * 12));
-        v += q.w * Math.exp(-age / 1.3) * Math.exp(-6 * r) * front * Math.sin(TAU * F * r - age * 11);
-      }
-      return v;
-    }
-    function line(fn, width, color, alpha) {
-      g.beginPath();
-      for (var x = 0; x <= w; x += 3) {
-        var y = Math.max(3, Math.min(h - 3, h / 2 - fn(x / w) * h * .4));
-        x ? g.lineTo(x, y) : g.moveTo(x, y);
-      }
-      g.globalAlpha = alpha; g.lineWidth = width; g.strokeStyle = color; g.lineJoin = g.lineCap = 'round'; g.stroke();
-      g.globalAlpha = 1;
-    }
-    function draw(now) {
-      raf = 0;
-      if (!on || document.hidden) return;
-      var t = now / 1000, dt = last ? Math.min(t - last, .05) : 0;
-      last = t; phase += dt * 2.4;
-      hits = hits.filter(function (q) { return t - q.t0 < 6; });
-      g.clearRect(0, 0, w, h);
-      if (mic) listen(); else {
-        var breath = .5 + .07 * Math.sin(t * .7);
-        line(function (s) { return .55 * synth(s, t - .18, breath); }, 1, ACC, .28);   // 뒤따르는 잔상
-        line(function (s) { return synth(s, t, breath); }, 2.5, ACC, 1);
-      }
-      raf = requestAnimationFrame(draw);
-    }
-    function start() { if (!raf) { last = 0; raf = requestAnimationFrame(draw); } }
-
-    /* 마이크: 주파수 막대(옅게) + 실제 파형 + 가장 센 주파수와 크기 */
-    var hzEl = document.getElementById('m-hz'), dbEl = document.getElementById('m-db'), shown = 0;
-    function listen() {
-      var an = mic.an, td = mic.time, fd = mic.freq, n = td.length, i;
+    function frame() {
+      var w = cv.clientWidth, h = cv.clientHeight, i;
       an.getFloatTimeDomainData(td); an.getFloatFrequencyData(fd);
-      var bars = Math.max(24, Math.floor(w / 14)), top = Math.log(8000 / 60);
-      g.fillStyle = ACC; g.globalAlpha = .2;
-      for (i = 0; i < bars; i++) {
-        var f = 60 * Math.exp(top * i / bars), bin = Math.min(fd.length - 1, Math.round(f / mic.rate * an.fftSize));
-        var lv = Math.max(0, Math.min(1, (fd[bin] + 95) / 70));
-        g.fillRect(i * w / bars + 2, h - lv * h * .9, w / bars - 4, lv * h * .9);
-      }
-      g.globalAlpha = 1;
-      var sum = 0, peak = 0;
-      for (i = 0; i < n; i++) { sum += td[i] * td[i]; if (Math.abs(td[i]) > peak) peak = Math.abs(td[i]); }
-      var gain = Math.min(14, .8 / Math.max(peak, .02));
-      line(function (s) { return td[Math.min(n - 1, Math.floor(s * (n - 1)))] * gain; }, 2.5, ACC, 1);
-      var now = performance.now();
-      if (now - shown > 140) {
-        shown = now;
-        var db = 10 * Math.log10(sum / n + 1e-12), lo = Math.ceil(60 / mic.rate * an.fftSize), best = lo;
-        for (i = lo; i < fd.length; i++) if (fd[i] > fd[best]) best = i;
-        dbEl.textContent = db > -90 ? Math.round(db) + 'dB' : '—';
-        var a = fd[best - 1], c = fd[best + 1], den = a - 2 * fd[best] + c;   // 이웃 칸으로 봉우리 위치 보정
-        var pos = best + (isFinite(den) && den ? .5 * (a - c) / den : 0);
-        hzEl.textContent = db > -58 ? Math.round(pos * mic.rate / an.fftSize) + 'Hz' : '—';
-      }
+      var rms = 0; for (i = 0; i < N; i++) rms += td[i] * td[i]; rms = Math.sqrt(rms / N);
+      var peak = 1; for (i = 2; i < fd.length; i++) if (fd[i] > fd[peak]) peak = i;
+      var gain = Math.min(8, .35 / Math.max(rms * 1.4, .02));
+      g.clearRect(0, 0, w, h); g.strokeStyle = '#FF5B2E'; g.lineWidth = 2; g.lineJoin = 'round'; g.beginPath();
+      for (i = 0; i < N; i += 2) { var x = i / (N - 1) * w, y = h / 2 - td[i] * gain * h / 2; if (i) g.lineTo(x, y); else g.moveTo(x, y); }
+      g.stroke();
+      var level = 20 * Math.log10(Math.max(rms, 1e-6));
+      hz.textContent = level > -60 ? Math.round(peak * ac.sampleRate / an.fftSize) + 'Hz' : '—';
+      db.textContent = Math.max(-90, Math.round(level)) + 'dB';
+      raf = requestAnimationFrame(frame);
     }
-    var btn = hero.querySelector('.mic'), meter = hero.querySelector('.meter'), note = hero.querySelector('.mic-note');
-    if (btn && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)) {
-      btn.hidden = false;
-      btn.addEventListener('click', function () {
-        if (mic) { mic.stop(); return; }
-        navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (stream) {
-          var AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), an = ac.createAnalyser();
-          an.fftSize = 2048; an.smoothingTimeConstant = .72;
-          ac.createMediaStreamSource(stream).connect(an);   // 스피커로 내보내지 않음. 재기만 한다
-          mic = { an: an, time: new Float32Array(an.fftSize), freq: new Float32Array(an.frequencyBinCount), rate: ac.sampleRate,
-            stop: function () {
-              stream.getTracks().forEach(function (tr) { tr.stop(); }); ac.close(); mic = null;
-              hero.classList.remove('listening'); btn.textContent = '마이크로 직접 재기'; meter.hidden = true; note.hidden = true;
-            } };
-          hero.classList.add('listening'); btn.textContent = '그만 재기'; meter.hidden = false; note.hidden = false;
-          start();
-        }).catch(function () { btn.textContent = '마이크 사용 불가'; btn.disabled = true; });
-      });
+    function stop() {
+      cancelAnimationFrame(raf); if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+      if (ac) ac.close(); ac = stream = null; box.classList.remove('listening');
+      btn.textContent = '마이크 켜기'; hz.textContent = db.textContent = '—'; idle();
     }
-
-    function hit(e, weight) {
-      var r = box.getBoundingClientRect();
-      hits.push({ s: (e.clientX - r.left) / r.width, t0: performance.now() / 1000, w: weight });
-      if (hits.length > 7) hits.shift();
-      start();
-    }
-    hero.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('.probe')) return;
-      hit(e, 1.15); hero.classList.add('tapped');
+    btn.addEventListener('click', function () {
+      if (ac) return stop();
+      navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (s) {
+        stream = s; ac = new (window.AudioContext || window.webkitAudioContext)();
+        an = ac.createAnalyser(); an.fftSize = N; an.smoothingTimeConstant = .6;
+        ac.createMediaStreamSource(s).connect(an);
+        td = new Float32Array(N); fd = new Float32Array(an.frequencyBinCount);
+        box.classList.add('listening'); btn.textContent = '마이크 끄기'; frame();
+      }).catch(function () { btn.textContent = '마이크 사용 불가'; btn.disabled = true; });
     });
-    var moved = 0;
-    hero.addEventListener('pointermove', function (e) {   // 지나가기만 해도 잔물결
-      var now = performance.now();
-      if (e.pointerType === 'mouse' && now - moved > 220) { moved = now; hit(e, .3); }
-    });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on) start(); }).observe(hero);
-    }
-    document.addEventListener('visibilitychange', start);
-    start();
-    signals();
+    window.addEventListener('resize', size); size();
   }
 
-  /* ---------- 타일마다 다른 신호 무늬 (꾸밈이며 실제 측정값이 아님) ---------- */
-  function signals() {
-    var TAU = Math.PI * 2, items = [];
-    var shape = {
-      pulses: function (u, t) {            // 바퀴가 지나가는 충격의 줄
-        var f = ((u * 5 - t * .35) % 1 + 1) % 1 - .5;
-        return .9 * Math.exp(-f * f / .006) * Math.sin(70 * f);
-      },
-      multi: function (u, t, k) {          // 여러 갈래 무선 신호
-        return .34 * (1 + .5 * Math.sin(t * .6 + k * 2)) * Math.sin(TAU * (2.4 + k * .9) * u - t * (1.1 + k * .35)) + (k - 1) * .42;
-      },
-      steps: function (u, t) {             // 세 갈래 판정
-        var i = Math.floor(u * 9 + t * .45), z = Math.sin(i * 12.9898) * 43758.5453;
-        return (Math.floor((z - Math.floor(z)) * 3) - 1) * .62;
-      },
-      rise: function (u, t) {              // 점수가 올라가는 곡선
-        return -.72 + 1.44 * (1 - Math.exp(-4.2 * u)) + .035 * Math.sin(46 * u - t * 3);
-      },
-      art: function (u, t) {
-        return .8 * Math.sin(TAU * 2 * u + t * .8) * Math.sin(TAU * 5 * u - t * .55);
-      }
-    };
-    [].forEach.call(document.querySelectorAll('.tile[data-sig]'), function (tile) {
-      var cv = document.createElement('canvas');
-      cv.className = 'sig'; cv.setAttribute('aria-hidden', 'true'); tile.appendChild(cv);
-      items.push({ tile: tile, cv: cv, g: cv.getContext('2d'), fn: shape[tile.getAttribute('data-sig')], n: tile.getAttribute('data-sig') === 'multi' ? 3 : 1, seen: false, hot: 0, ph: 0 });
-    });
-    if (!items.length) return;
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (en) { items.forEach(function (it) { if (it.tile === en.target) it.seen = en.isIntersecting; }); });
+  /* ---------- 문의: 입력 내용을 메일 앱으로 ---------- */
+  function ask() {
+    var f = document.querySelector('form.ask');
+    if (!f) return;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = [], sig = [];
+      [].forEach.call(f.elements, function (el) {
+        if (!el.name) return;
+        if (el.type === 'checkbox') { if (el.checked) sig.push(el.value); return; }
+        if (el.value.trim()) lines.push(el.name + ': ' + el.value.trim());
       });
-      items.forEach(function (it) { io.observe(it.tile); });
-    } else items.forEach(function (it) { it.seen = true; });
-    items.forEach(function (it) {
-      it.tile.addEventListener('pointerenter', function () { it.over = true; });
-      it.tile.addEventListener('pointerleave', function () { it.over = false; });
+      if (sig.length) lines.splice(2, 0, '신호 종류: ' + sig.join(', '));
+      var subj = '[acvi 문의] ' + (f.elements['감지 대상'].value.trim() || '의뢰');
+      location.href = 'mailto:kim@acvi.net?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lines.join('\n'));
     });
-    var prev = 0;
-    function frame(now) {
-      var dt = prev ? Math.min((now - prev) / 1000, .05) : 0, k = Math.min(window.devicePixelRatio || 1, 2);
-      prev = now;
-      items.forEach(function (it) {
-        if (!it.seen || document.hidden) return;
-        var w = it.cv.clientWidth, h = it.cv.clientHeight, g = it.g;
-        if (it.cv.width !== Math.round(w * k)) { it.cv.width = Math.round(w * k); it.cv.height = Math.round(h * k); }
-        g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h);
-        it.hot += ((it.over ? 1 : 0) - it.hot) * .12;
-        it.ph += dt * (1 + it.hot * 1.6);   // 올려 두면 빨라진다
-        var speed = it.ph;
-        for (var j = 0; j < it.n; j++) {
-          g.beginPath();
-          for (var x = 0; x <= w; x += 3) {
-            var y = h / 2 - it.fn(x / w, speed, j) * h * .4;
-            x ? g.lineTo(x, y) : g.moveTo(x, y);
-          }
-          g.lineWidth = 1.5 + it.hot; g.lineJoin = g.lineCap = 'round';
-          g.strokeStyle = 'rgb(' + Math.round(199 + 56 * it.hot) + ',' + Math.round(199 - 108 * it.hot) + ',' + Math.round(204 - 158 * it.hot) + ')';
-          g.stroke();
-        }
-      });
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
   }
 
-  /* ---------- 2) 나타나기 · 3) 수치 올라가기 ---------- */
+  /* ---------- 화면에 들어올 때 나타나기 ---------- */
   function reveal() {
-    var sel = '.tile, .highlights > div, .spec, .phero > *, .contact > *';
-    var els = [].slice.call(document.querySelectorAll(sel));
-    if (!('IntersectionObserver' in window)) return;
+    if (still || !('IntersectionObserver' in window)) return;
+    var els = [].slice.call(document.querySelectorAll('.news li, .card, .figures > div, .matrix tbody tr, .live, .highlights > div, .spec, .pnav'));
     els.forEach(function (el) { el.classList.add('rv'); });
     var io = new IntersectionObserver(function (entries) {
-      var shown = 0;
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        var el = en.target;
-        el.style.transitionDelay = (shown++ * 70) + 'ms';
+        var el = en.target, sib = [].indexOf.call(el.parentElement.children, el);
+        el.style.transitionDelay = Math.min(sib, 5) * 60 + 'ms';
         el.classList.add('in');
         io.unobserve(el);
-        var b = el.parentElement.classList.contains('highlights') && el.querySelector('b');
-        if (b) count(b, shown * 70);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    }, { rootMargin: '0px 0px -8% 0px' });
     els.forEach(function (el) { io.observe(el); });
-  }
-
-  function count(b, delay) {
-    var m = /^(\d+(?:\.\d+)?)(.*)$/.exec(b.textContent.trim());
-    if (!m) return;
-    var end = parseFloat(m[1]), dec = (m[1].split('.')[1] || '').length, tail = m[2], t0 = 0, DUR = 900;
-    b.style.fontVariantNumeric = 'tabular-nums';
-    function step(now) {
-      if (!t0) t0 = now + delay;
-      var p = Math.min(1, Math.max(0, (now - t0) / DUR)), e = 1 - Math.pow(1 - p, 3);
-      b.textContent = (end * e).toFixed(dec) + tail;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    b.textContent = (0).toFixed(dec) + tail;
-    requestAnimationFrame(step);
   }
 })();

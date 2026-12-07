@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SafeWave — acvi</title>
-<meta name="description" content="한국디지털콘텐츠학회 논문경진대회 2026 동상, 와이파이 신호와 소리 결합 독거 어르신 낙상 감지">
+<meta name="description" content="2026 돌봄, 와이파이 CSI와 소리 결합 낙상 감지 시제품">
+<link rel="canonical" href="https://acvi.net/projects/safewave.html">
 <meta property="og:title" content="SafeWave — acvi">
-<meta property="og:description" content="한국디지털콘텐츠학회 논문경진대회 2026 동상, 와이파이 신호와 소리 결합 독거 어르신 낙상 감지">
+<meta property="og:description" content="2026 돌봄, 와이파이 CSI와 소리 결합 낙상 감지 시제품">
 <meta property="og:url" content="https://acvi.net/projects/safewave.html">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://acvi.net/assets/img/og.png">
@@ -25,29 +26,38 @@
 <a class="skip" href="#main">본문 바로가기</a>
 
 <header class="gnav">
-  <nav class="gnav-in" aria-label="주 메뉴">
+  <div class="gnav-in">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg><span>메뉴</span></button>
     <a class="logo" href="/" aria-label="acvi 홈"><svg viewBox="0 0 200 100" aria-hidden="true"><path d="M0 50 L6.7 29.6 L13.3 17.1 L20 14.7 L26.7 21.6 L33.3 34.8 L40 50 L46.7 63.2 L53.3 71.2 L60 72.7 L66.7 68.3 L73.3 59.8 L80 50 L86.7 41.5 L93.3 36.4 L100 35.4 L106.7 38.2 L113.3 43.7 L120 50 L126.7 55.5 L133.3 58.8 L140 59.4 L146.7 57.6 L153.3 54.1 L160 50 L166.7 46.5 L173.3 44.3 L180 43.9 L186.7 45.1 L193.3 47.4 L200 50" fill="none" stroke="#FF5B2E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg><span>acvi</span></a>
-    <div class="links">
-      <a href="/#projects">프로젝트</a>
-      <a href="/#about">소개</a>
-      <a href="/#contact">연락</a>
-    </div>
+    <a class="gnav-contact" href="/#contact">문의</a>
+  </div>
+  <nav class="menu" id="menu" aria-label="전체 메뉴" hidden>
+    <ul>
+      <li><a href="/#projects">프로젝트</a></li>
+      <li><a href="/#tech">기술</a></li>
+      <li><a href="/#news">소식</a></li>
+      <li><a href="/#contact">문의</a></li>
+    </ul>
+    <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
   </nav>
 </header>
 
 <main id="main">
 
+  <div class="pwave" aria-hidden="true"><svg viewBox="0 0 348 178" preserveAspectRatio="none"><path d="M0.0 86.6 L1.4 84.0 L2.9 80.9 L4.4 77.3 L5.8 73.7 L7.2 70.3 L8.7 67.1 L10.2 64.5 L11.6 62.3 L13.0 60.6 L14.5 59.3 L15.9 58.3 L17.4 57.5 L18.9 56.6 L20.3 55.5 L21.8 54.9 L23.2 54.9 L24.6 54.6 L26.1 53.9 L27.5 53.1 L29.0 52.3 L30.4 51.9 L31.9 51.8 L33.4 52.5 L34.8 54.0 L36.2 56.5 L37.7 60.1 L39.1 64.8 L40.6 70.5 L42.0 77.2 L43.5 84.7 L45.0 92.7 L46.4 101.1 L47.9 109.4 L49.3 117.5 L50.8 125.0 L52.2 131.7 L53.7 137.2 L55.1 141.5 L56.6 144.5 L58.0 145.9 L59.5 145.9 L60.9 144.5 L62.4 141.9 L63.8 138.2 L65.2 133.6 L66.7 128.4 L68.2 122.8 L69.6 117.1 L71.0 111.6 L72.5 106.3 L74.0 101.6 L75.4 97.4 L76.8 93.9 L78.3 91.0 L79.8 88.8 L81.2 87.1 L82.6 85.8 L84.1 84.7 L85.5 83.7 L87.0 82.7 L88.4 81.5 L89.9 79.9 L91.4 77.9 L92.8 75.4 L94.2 72.4 L95.7 69.1 L97.2 65.4 L98.6 61.6 L100.0 57.7 L101.5 54.0 L103.0 50.7 L104.4 47.9 L105.8 45.9 L107.3 44.8 L108.8 44.7 L110.2 45.7 L111.7 47.8 L113.1 51.0 L114.5 55.2 L116.0 60.3 L117.5 66.0 L118.9 72.3 L120.3 78.8 L121.8 85.4 L123.2 91.8 L124.7 97.8 L126.1 103.3 L127.6 108.0 L129.1 111.9 L130.5 114.9 L131.9 117.0 L133.4 118.2 L134.8 118.7 L136.3 118.4 L137.8 117.6 L139.2 116.4 L140.7 115.0 L142.1 113.5 L143.5 112.0 L145.0 110.7 L146.4 109.7 L147.9 108.9 L149.3 108.4 L150.8 108.2 L152.2 108.2 L153.7 108.3 L155.2 108.4 L156.6 108.4 L158.1 108.1 L159.5 107.5 L161.0 106.4 L162.4 104.7 L163.8 102.4 L165.3 99.5 L166.8 96.0 L168.2 92.0 L169.7 87.6 L171.1 82.9 L172.6 78.1 L174.0 73.3 L175.4 68.7 L176.9 64.5 L178.3 60.8 L179.8 57.8 L181.2 55.6 L182.7 54.3 L184.2 53.8 L185.6 54.3 L187.0 55.5 L188.5 57.5 L189.9 60.2 L191.4 63.4 L192.9 66.9 L194.3 70.6 L195.8 74.3 L197.2 77.9 L198.6 81.3 L200.1 84.4 L201.6 87.0 L203.0 89.3 L204.5 91.1 L205.9 92.5 L207.3 93.5 L208.8 94.3 L210.2 94.8 L211.7 95.3 L213.2 95.8 L214.6 96.4 L216.1 97.2 L217.5 98.2 L218.9 99.4 L220.4 100.9 L221.8 102.6 L223.3 104.5 L224.8 106.5 L226.2 108.5 L227.7 110.4 L229.1 112.1 L230.5 113.4 L232.0 114.3 L233.4 114.6 L234.9 114.3 L236.4 113.4 L237.8 111.9 L239.2 109.7 L240.7 106.9 L242.1 103.7 L243.6 100.1 L245.1 96.2 L246.5 92.2 L248.0 88.2 L249.4 84.3 L250.8 80.7 L252.3 77.6 L253.8 74.8 L255.2 72.6 L256.7 71.0 L258.1 70.0 L259.6 69.4 L261.0 69.4 L262.4 69.8 L263.9 70.6 L265.3 71.6 L266.8 72.7 L268.2 73.9 L269.7 75.1 L271.1 76.1 L272.6 77.0 L274.1 77.8 L275.5 78.3 L276.9 78.7 L278.4 78.9 L279.9 79.0 L281.3 79.1 L282.8 79.3 L284.2 79.6 L285.6 80.1 L287.1 80.9 L288.6 82.0 L290.0 83.4 L291.4 85.1 L292.9 87.2 L294.4 89.5 L295.8 92.1 L297.2 94.8 L298.7 97.6 L300.2 100.3 L301.6 102.9 L303.1 105.2 L304.5 107.2 L305.9 108.8 L307.4 109.8 L308.8 110.4 L310.3 110.4 L311.8 109.9 L313.2 108.8 L314.6 107.4 L316.1 105.5 L317.6 103.4 L319.0 101.1 L320.4 98.7 L321.9 96.3 L323.4 94.0 L324.8 91.8 L326.2 89.9 L327.7 88.2 L329.1 86.8 L330.6 85.7 L332.1 84.9 L333.5 84.3 L334.9 83.9 L336.4 83.6 L337.9 83.4 L339.3 83.2 L340.8 83.0 L342.2 82.6 L343.7 82.2 L345.1 81.6 L346.6 80.9 L348.0 80.0"/></svg></div>
+
   <section class="phero">
-    <p class="award">한국디지털콘텐츠학회 논문경진대회 2026 동상</p>
+    <p class="kicker">2026 · 돌봄</p>
     <h1>SafeWave</h1>
-    <p class="desc">와이파이 신호와 소리 결합 독거 어르신 낙상 감지</p>
+    <p class="desc">와이파이 CSI와 소리 결합 낙상 감지 시제품</p>
+    <dl class="meta"><div><dt>시기</dt><dd>2026 하계</dd></div><div><dt>발표</dt><dd>한국디지털콘텐츠학회</dd></div><div><dt>역할</dt><dd>와이파이 신호 수집 기기와 전송 규격</dd></div><div><dt>결과물</dt><dd>시제품, 논문</dd></div></dl>
     <!-- 대표 이미지가 생기면: <img class="shot" src="../assets/img/safewave/cover.jpg" alt="…"> -->
   </section>
 
   <section class="highlights" aria-label="핵심 수치">
-    <div><b>동상</b><span>대학생 논문경진대회</span></div>
+    <div><b>100Hz · 64</b><span>와이파이 CSI 수집 주기 · 부반송파</span></div>
     <div><b>2단 확인</b><span>소리로 먼저 감지, 와이파이 신호로 재확인</span></div>
-    <div><b>100Hz</b><span>와이파이 신호 수집 주기, 센서 기기 최대 5대</span></div>
+    <div><b>5종</b><span>기기 안에서 도는 모델 구성</span></div>
   </section>
 
   <section class="specs" aria-label="상세">
@@ -94,18 +104,32 @@
         <dt>코드</dt><dd><a href="https://github.com/jinsan02/safewave-ai-ambient-monitoring" target="_blank" rel="noopener">시스템 전체</a>, <a href="https://github.com/composedly13/safewave-ai-ambient-monitoring-firmware" target="_blank" rel="noopener">신호 수집 기기</a></dd>
       </dl>
     </div>
+    <div class="spec recog">
+      <h2>인정</h2>
+      <div class="recog-in">
+      <dl class="kv">
+        <dt>수상</dt><dd>한국디지털콘텐츠학회 2026 하계종합학술대회 대학생 논문경진대회 동상</dd>
+      </dl>
+
+      </div>
+    </div>
   </section>
 
-  <section class="contact" aria-label="연락">
-    <p class="what">공모전 팀 제안, 연구 협업, 현장 데이터 수집</p>
+  <nav class="pnav" aria-label="다른 프로젝트">
+    <a class="prev" href="lm-1gb.html"><span>이전 프로젝트</span><b>토큰강도</b></a>
+    <a class="all" href="/#projects">모든 프로젝트</a>
+    <a class="next" href="aitkoo.html"><span>다음 프로젝트</span><b>AITKOO</b></a>
+  </nav>
+
+  <section class="contact contact-mini" aria-label="문의">
+    <p class="what">계측 의뢰 · 공동 연구 · 시제품 제작</p>
     <a class="mail" href="mailto:kim@acvi.net">kim@acvi.net</a>
-    <a class="sub-link" href="/#projects">모든 프로젝트</a>
   </section>
 
 </main>
 
 <footer class="foot">
-  <div class="foot-in"><span>© 2026 acvi</span><span>김태연</span></div>
+  <div class="foot-in"><span>© 2026 acvi</span><span class="gap"></span><span>운영 김태연 · 한신대학교 신호 증강 지능 연구실</span><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 </body>
 </html>

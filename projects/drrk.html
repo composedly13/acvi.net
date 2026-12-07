@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>drrk — acvi</title>
-<meta name="description" content="내일路 해커톤 2026 대상, 캐리어 바퀴 소리 기반 공항→철도 승강장 혼잡 예보">
+<meta name="description" content="2026 모빌리티, 공항철도 승강장 혼잡 예보용 바닥 진동 계측 모듈">
+<link rel="canonical" href="https://acvi.net/projects/drrk.html">
 <meta property="og:title" content="drrk — acvi">
-<meta property="og:description" content="내일路 해커톤 2026 대상, 캐리어 바퀴 소리 기반 공항→철도 승강장 혼잡 예보">
+<meta property="og:description" content="2026 모빌리티, 공항철도 승강장 혼잡 예보용 바닥 진동 계측 모듈">
 <meta property="og:url" content="https://acvi.net/projects/drrk.html">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://acvi.net/assets/img/og.png">
@@ -25,29 +26,38 @@
 <a class="skip" href="#main">본문 바로가기</a>
 
 <header class="gnav">
-  <nav class="gnav-in" aria-label="주 메뉴">
+  <div class="gnav-in">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg><span>메뉴</span></button>
     <a class="logo" href="/" aria-label="acvi 홈"><svg viewBox="0 0 200 100" aria-hidden="true"><path d="M0 50 L6.7 29.6 L13.3 17.1 L20 14.7 L26.7 21.6 L33.3 34.8 L40 50 L46.7 63.2 L53.3 71.2 L60 72.7 L66.7 68.3 L73.3 59.8 L80 50 L86.7 41.5 L93.3 36.4 L100 35.4 L106.7 38.2 L113.3 43.7 L120 50 L126.7 55.5 L133.3 58.8 L140 59.4 L146.7 57.6 L153.3 54.1 L160 50 L166.7 46.5 L173.3 44.3 L180 43.9 L186.7 45.1 L193.3 47.4 L200 50" fill="none" stroke="#FF5B2E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg><span>acvi</span></a>
-    <div class="links">
-      <a href="/#projects">프로젝트</a>
-      <a href="/#about">소개</a>
-      <a href="/#contact">연락</a>
-    </div>
+    <a class="gnav-contact" href="/#contact">문의</a>
+  </div>
+  <nav class="menu" id="menu" aria-label="전체 메뉴" hidden>
+    <ul>
+      <li><a href="/#projects">프로젝트</a></li>
+      <li><a href="/#tech">기술</a></li>
+      <li><a href="/#news">소식</a></li>
+      <li><a href="/#contact">문의</a></li>
+    </ul>
+    <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
   </nav>
 </header>
 
 <main id="main">
 
+  <div class="pwave" aria-hidden="true"><svg viewBox="0 0 348 178" preserveAspectRatio="none"><path d="M0.0 89.0 L1.4 84.2 L2.9 77.5 L4.4 70.1 L5.8 63.5 L7.2 59.0 L8.7 57.7 L10.2 60.3 L11.6 66.7 L13.0 76.4 L14.5 88.1 L15.9 100.4 L17.4 111.8 L18.9 121.1 L20.3 127.2 L21.8 128.8 L23.2 126.0 L24.6 121.0 L26.1 114.9 L27.5 108.5 L29.0 102.6 L30.4 97.3 L31.9 92.6 L33.4 88.4 L34.8 84.2 L36.2 79.7 L37.7 74.7 L39.1 69.2 L40.6 63.8 L42.0 59.0 L43.5 55.6 L45.0 54.5 L46.4 56.2 L47.9 61.3 L49.3 69.7 L50.8 80.8 L52.2 93.8 L53.7 107.3 L55.1 119.9 L56.6 129.9 L58.0 136.3 L59.5 137.9 L60.9 134.6 L62.4 126.6 L63.8 114.6 L65.2 100.1 L66.7 84.6 L68.2 69.9 L69.6 57.5 L71.0 48.8 L72.5 44.5 L74.0 44.9 L75.4 49.6 L76.8 57.9 L78.3 68.5 L79.8 80.0 L81.2 91.3 L82.6 101.1 L84.1 108.5 L85.5 113.3 L87.0 115.3 L88.4 114.9 L89.9 112.5 L91.4 108.9 L92.8 104.8 L94.2 100.7 L95.7 96.9 L97.2 93.5 L98.6 90.6 L100.0 87.8 L101.5 85.0 L103.0 82.0 L104.4 78.6 L105.8 75.0 L107.3 71.5 L108.8 68.5 L110.2 66.6 L111.7 66.4 L113.1 68.2 L114.5 72.2 L116.0 78.2 L117.5 86.0 L118.9 94.7 L120.3 103.5 L121.8 111.4 L123.2 117.4 L124.7 120.7 L126.1 120.9 L127.6 117.8 L129.1 111.7 L130.5 103.2 L131.9 93.4 L133.4 83.2 L134.8 73.9 L136.3 66.4 L137.8 61.4 L139.2 59.5 L140.7 60.6 L142.1 64.5 L143.5 70.4 L145.0 77.6 L146.4 85.3 L147.9 92.5 L149.3 98.5 L150.8 102.9 L152.2 105.5 L153.7 106.4 L155.2 105.7 L156.6 103.9 L158.1 101.4 L159.5 98.6 L161.0 95.9 L162.4 93.5 L163.8 91.4 L165.3 89.5 L166.8 87.7 L168.2 85.8 L169.7 83.8 L171.1 81.5 L172.6 79.1 L174.0 76.9 L175.4 75.1 L176.9 74.1 L178.3 74.3 L179.8 75.9 L181.2 78.9 L182.7 83.3 L184.2 88.6 L185.6 94.4 L187.0 100.1 L188.5 105.0 L189.9 108.5 L191.4 110.1 L192.9 109.6 L194.3 107.0 L195.8 102.5 L197.2 96.6 L198.6 90.0 L200.1 83.4 L201.6 77.5 L203.0 73.0 L204.5 70.3 L205.9 69.6 L207.3 70.9 L208.8 73.9 L210.2 78.1 L211.7 83.0 L213.2 88.0 L214.6 92.5 L216.1 96.2 L217.5 98.8 L218.9 100.1 L220.4 100.4 L221.8 99.7 L223.3 98.3 L224.8 96.6 L226.2 94.8 L227.7 93.1 L229.1 91.6 L230.5 90.2 L232.0 89.0 L233.4 87.8 L234.9 86.5 L236.4 85.1 L237.8 83.6 L239.2 82.0 L240.7 80.6 L242.1 79.6 L243.6 79.2 L245.1 79.5 L246.5 80.9 L248.0 83.1 L249.4 86.2 L250.8 89.8 L252.3 93.7 L253.8 97.3 L255.2 100.3 L256.7 102.3 L258.1 102.9 L259.6 102.2 L261.0 100.1 L262.4 96.8 L263.9 92.8 L265.3 88.4 L266.8 84.1 L268.2 80.5 L269.7 77.8 L271.1 76.4 L272.6 76.4 L274.1 77.5 L275.5 79.8 L276.9 82.7 L278.4 86.0 L279.9 89.2 L281.3 92.1 L282.8 94.3 L284.2 95.8 L285.6 96.4 L287.1 96.4 L288.6 95.8 L290.0 94.8 L291.4 93.7 L292.9 92.5 L294.4 91.4 L295.8 90.4 L297.2 89.6 L298.7 88.8 L300.2 88.0 L301.6 87.1 L303.1 86.2 L304.5 85.2 L305.9 84.1 L307.4 83.3 L308.8 82.7 L310.3 82.5 L311.8 83.0 L313.2 84.0 L314.6 85.7 L316.1 87.8 L317.6 90.3 L319.0 92.8 L320.4 95.1 L321.9 96.9 L323.4 97.9 L324.8 98.1 L326.2 97.4 L327.7 95.7 L329.1 93.4 L330.6 90.7 L332.1 87.8 L333.5 85.1 L334.9 82.8 L336.4 81.3 L337.9 80.6 L339.3 80.8 L340.8 81.8 L342.2 83.4 L343.7 85.5 L345.1 87.6 L346.6 89.7 L348.0 91.5"/></svg></div>
+
   <section class="phero">
-    <p class="award">내일路 해커톤 2026 대상</p>
+    <p class="kicker">2026 · 모빌리티</p>
     <h1>drrk</h1>
-    <p class="desc">캐리어 바퀴 소리 기반 공항→철도 승강장 혼잡 예보</p>
+    <p class="desc">공항철도 승강장 혼잡 예보용 바닥 진동 계측 모듈</p>
+    <dl class="meta"><div><dt>시기</dt><dd>2026.08 · 9일</dd></div><div><dt>과제 제시</dt><dd>코레일 · 인천국제공항공사</dd></div><div><dt>역할</dt><dd>팀장, 계측 · AI 모듈</dd></div><div><dt>결과물</dt><dd>서버 모듈</dd></div></dl>
     <!-- 대표 이미지가 생기면: <img class="shot" src="../assets/img/drrk/cover.jpg" alt="…"> -->
   </section>
 
   <section class="highlights" aria-label="핵심 수치">
-    <div><b>대상</b><span>인천국제공항공사 사장상</span></div>
-    <div><b>약 70팀</b><span>예선 참가, 본선 12팀, 대상 2팀</span></div>
-    <div><b>9일</b><span>준비 1주와 본선 2일</span></div>
+    <div><b>48kHz · 24비트</b><span>접촉식 피에조 픽업 2채널</span></div>
+    <div><b>0 · 1 · 2개</b><span>통과 1회당 캐리어 개수 분류</span></div>
+    <div><b>5초</b><span>통과 사건 탐지 간격, 10초 창</span></div>
   </section>
 
   <section class="specs" aria-label="상세">
@@ -92,33 +102,39 @@
         <dt>기간</dt><dd>2026년 8월 12–14일, 인천공항 항공교육원</dd>
         <dt>팀</dt><dd>드르륵팀 4인</dd>
         <dt>역할</dt><dd>팀장, 계측과 AI 모듈</dd>
-        <dt>후속</dt><dd>drrk 계측 기술 팀 공동 특허 출원 진행 중</dd>
         <dt>코드</dt><dd><a href="https://github.com/Yoo0635/drrk" target="_blank" rel="noopener">서비스 서버와 화면</a></dd>
       </dl>
     </div>
-    <div class="spec">
-      <h2>상장</h2>
-      <a class="cert" href="../assets/img/drrk/award.jpg" target="_blank" rel="noopener"><img src="../assets/img/drrk/award.jpg" width="1000" height="1537" loading="lazy" alt="내일路 해커톤 2026 대상 표창장, 인천국제공항공사, 드르륵 팀"></a>
-    </div>
-    <div class="spec">
-      <h2>보도</h2>
+    <div class="spec recog">
+      <h2>인정</h2>
+      <div class="recog-in">
       <dl class="kv">
-        <dt>2026.09.01</dt><dd><a href="https://www.kyeongin.com/article/1770048" target="_blank" rel="noopener">경인일보 만나본 Who, 팀장 인터뷰</a></dd>
-        <dt>2026.08.18</dt><dd><a href="https://www.joongboo.com/news/articleView.html?idxno=363734069" target="_blank" rel="noopener">중부일보, 내일로 해커톤 2026 성료와 드르륵팀 대상</a></dd>
+        <dt>수상</dt><dd>내일路 해커톤 2026 대상, 인천국제공항공사 사장상</dd>
+        <dt>규모</dt><dd>예선 약 70팀, 본선 12팀, 대상 2팀</dd>
+        <dt>후속</dt><dd>계측 기술 팀 공동 특허 출원 진행 중</dd>
+        <dt>보도</dt><dd><span class="date">2026.09.01</span> <a href="https://www.kyeongin.com/article/1770048" target="_blank" rel="noopener">경인일보 만나본 Who, 팀장 인터뷰</a></dd>
+        <dt>보도</dt><dd><span class="date">2026.08.18</span> <a href="https://www.joongboo.com/news/articleView.html?idxno=363734069" target="_blank" rel="noopener">중부일보, 내일로 해커톤 2026 성료와 드르륵팀 대상</a></dd>
       </dl>
+      <a class="cert" href="../assets/img/drrk/award.jpg" target="_blank" rel="noopener"><img src="../assets/img/drrk/award.jpg" width="1000" height="1537" loading="lazy" alt="내일路 해커톤 2026 대상 표창장, 인천국제공항공사, 드르륵 팀"></a>
+      </div>
     </div>
   </section>
 
-  <section class="contact" aria-label="연락">
-    <p class="what">공모전 팀 제안, 연구 협업, 현장 데이터 수집</p>
+  <nav class="pnav" aria-label="다른 프로젝트">
+    <a class="prev" href="go-no-go.html"><span>이전 프로젝트</span><b>Go/No-Go</b></a>
+    <a class="all" href="/#projects">모든 프로젝트</a>
+    <a class="next" href="lm-1gb.html"><span>다음 프로젝트</span><b>토큰강도</b></a>
+  </nav>
+
+  <section class="contact contact-mini" aria-label="문의">
+    <p class="what">계측 의뢰 · 공동 연구 · 시제품 제작</p>
     <a class="mail" href="mailto:kim@acvi.net">kim@acvi.net</a>
-    <a class="sub-link" href="/#projects">모든 프로젝트</a>
   </section>
 
 </main>
 
 <footer class="foot">
-  <div class="foot-in"><span>© 2026 acvi</span><span>김태연</span></div>
+  <div class="foot-in"><span>© 2026 acvi</span><span class="gap"></span><span>운영 김태연 · 한신대학교 신호 증강 지능 연구실</span><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 </body>
 </html>
