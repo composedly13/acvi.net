@@ -138,6 +138,7 @@ img{display:block;max-width:100%;height:auto}
 .card:hover .scr,.card:focus-visible .scr{border-color:var(--cyan)}
 .card:focus-visible{outline-offset:6px}
 .card .kicker{margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--mist)}
+.kicker .endorse{font-family:var(--sans);font-weight:700;letter-spacing:-.02em;color:var(--cyan);margin-right:.35em}
 .card h3{margin:10px 0 0;font-family:var(--sans);font-weight:500;font-size:23px;letter-spacing:-.02em;line-height:1.2;transition:color .2s}
 .card:hover h3,.card:focus-visible h3{color:var(--cyan)}
 .card .desc{margin-top:8px;font-size:14px;line-height:1.55;color:var(--mist);flex:1}
