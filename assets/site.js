@@ -1,101 +1,131 @@
-/* acvi — 동작 전용. 없어도 내용은 전부 보임.
-   메뉴 펼침, 첫 화면 슬라이드, 프로젝트 신호별 보기, 소리 계측 시연, 화면에 들어올 때 나타나기. */
+/* acvi — 동작 전용. 없어도 내용은 전부 보임(첫 화면 판은 정적 SVG로 표시).
+   메뉴 펼침, 첫 화면 모래 판, 프로젝트 신호별 보기, 소리 계측 시연, 문의 메일 작성, 나타나기. */
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+  ready(function () {
     menu();
-    stage();
+    sand();
     tabs();
     live();
     ask();
     reveal();
   });
 
-  /* ---------- 메뉴 ---------- */
+  /* ---------- 메뉴(좁은 화면) ---------- */
   function menu() {
-    var btn = document.querySelector('.menu-btn'), nav = document.getElementById('menu');
-    if (!btn || !nav) return;
+    var btn = document.querySelector('.menu-btn'), box = document.getElementById('menu');
+    if (!btn || !box) return;
     function set(open) {
       btn.setAttribute('aria-expanded', open);
-      nav.hidden = !open;
-      document.body.classList.toggle('menu-open', open);
+      box.classList.toggle('open', open);
     }
-    btn.addEventListener('click', function () { set(nav.hidden); });
-    nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !nav.hidden) { set(false); btn.focus(); } });
-    document.addEventListener('click', function (e) { if (!nav.hidden && !e.target.closest('.gnav')) set(false); });
+    btn.addEventListener('click', function () { set(!box.classList.contains('open')); });
+    box.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) { set(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (box.classList.contains('open') && !e.target.closest('.gnav')) set(false); });
   }
 
-  /* ---------- 첫 화면 슬라이드 ---------- */
-  function stage() {
-    var el = document.querySelector('.stage');
-    if (!el) return;
-    var slides = [].slice.call(el.querySelectorAll('.slide'));
-    var bars = [].slice.call(el.querySelectorAll('.bars button'));
-    var count = el.querySelector('.count b'), pause = el.querySelector('.pause');
-    var n = slides.length, i = 0, DUR = 6000, timer = null, left = DUR, t0 = 0;
-    var paused = still, hover = false, seen = true;
-    el.style.setProperty('--dur', DUR / 1000 + 's');
+  /* ---------- 첫 화면: 흩어진 모래가 마디선으로 모임 ----------
+     마디선 = 정적 SVG의 .sand-line path. 입자 목표점은 그 path 위에서 뽑음.
+     움직임 줄이기 설정이면 아무것도 하지 않음(정적 SVG 그대로). */
+  function sand() {
+    var fig = document.querySelector('[data-sand]');
+    if (!fig || still) return;
+    var cv = fig.querySelector('canvas'), line = fig.querySelector('.sand-line');
+    if (!cv || !line || !cv.getContext || !line.getTotalLength) return;
+    var g = cv.getContext('2d');
+    var W = 0, D = 1, P = [], N, t0 = 0, raf = 0, seen = true, ptr = null, done = false;
+    var INTRO = 2600, SAND = '#ECE7DB';
+    var total = line.getTotalLength();
 
-    function show(k) {
-      i = (k + n) % n;
-      slides.forEach(function (s, j) {
-        var on = j === i;
-        s.classList.toggle('is-on', on);
-        if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
-        [].forEach.call(s.querySelectorAll('a'), function (a) { a.tabIndex = on ? 0 : -1; });
-      });
-      bars.forEach(function (b, j) {
-        b.classList.toggle('done', j < i);
-        if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
-        var bar = b.querySelector('i'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
-      });
-      count.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
-      left = DUR; run();
+    function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; }
+    function build() {
+      N = W < 520 ? 1500 : 2600;
+      P = [];
+      for (var i = 0; i < N; i++) {
+        var tx, ty, stray = Math.random() < .07;
+        if (stray) { tx = Math.random(); ty = Math.random(); }
+        else {
+          var p = line.getPointAtLength(Math.random() * total), s = Math.random() < .14 ? .018 : .0065;
+          tx = p.x / 100 + gauss() * s; ty = p.y / 100 + gauss() * s;
+        }
+        P.push({ tx: tx, ty: ty, x: Math.random(), y: Math.random(), sx: 0, sy: 0, vx: 0, vy: 0,
+          d: Math.random() * 700, dur: 1500 + Math.random() * 900, a: stray ? .45 : (.6 + Math.random() * .4), r: Math.random() < .2 ? 1.6 : 1.1 });
+      }
+      P.forEach(function (p) { p.sx = p.x; p.sy = p.y; });
     }
-    function run() {
-      clearTimeout(timer);
-      var stop = paused || hover || !seen;
-      el.classList.toggle('paused', stop);
-      if (stop) return;
-      t0 = Date.now();
-      timer = setTimeout(function () { show(i + 1); }, left);
+    function size() {
+      var r = cv.getBoundingClientRect();
+      D = Math.min(window.devicePixelRatio || 1, 2); W = r.width;
+      cv.width = Math.round(r.width * D); cv.height = Math.round(r.height * D);
+      g.setTransform(D, 0, 0, D, 0, 0);
+      if (!P.length) build();
+      draw();
     }
-    function hold() { if (timer && !el.classList.contains('paused')) left = Math.max(0, left - (Date.now() - t0)); }
+    function draw() {
+      g.clearRect(0, 0, W, W);
+      g.fillStyle = SAND;
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i];
+        g.globalAlpha = p.a;
+        g.fillRect(p.x * W - p.r / 2, p.y * W - p.r / 2, p.r, p.r);
+      }
+      g.globalAlpha = 1;
+    }
+    function ease(t) { return 1 - Math.pow(1 - t, 3); }
+    function step(now) {
+      raf = 0;
+      if (!seen) return;
+      var el = now - t0, moving = false, i, p;
+      for (i = 0; i < P.length; i++) {
+        p = P[i];
+        if (!done) {
+          var t = Math.max(0, Math.min(1, (el - p.d) / p.dur)), e = ease(t), j = (1 - e) * .006;
+          p.x = p.sx + (p.tx - p.sx) * e + gauss() * j;
+          p.y = p.sy + (p.ty - p.sy) * e + gauss() * j;
+          if (t < 1) moving = true;
+        } else {
+          // 손을 올린 자리: 살짝 튀었다가 다시 마디선으로
+          if (ptr) {
+            var dx = p.x - ptr.x, dy = p.y - ptr.y, d2 = dx * dx + dy * dy;
+            if (d2 < .006) { var f = (.006 - d2) * .9 + .0006; p.vx += dx * f * 26 + gauss() * .0012; p.vy += dy * f * 26 + gauss() * .0012; }
+          }
+          p.vx += (p.tx - p.x) * .045; p.vy += (p.ty - p.y) * .045;
+          p.vx *= .84; p.vy *= .84;
+          p.x += p.vx; p.y += p.vy;
+          if (Math.abs(p.vx) + Math.abs(p.vy) > .00004 || Math.abs(p.x - p.tx) + Math.abs(p.y - p.ty) > .0004) moving = true;
+          else { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; }
+        }
+      }
+      if (!done && el > INTRO + 800) done = true;
+      draw();
+      if (moving || ptr || !done) raf = requestAnimationFrame(step);
+    }
+    function kick() { if (!raf && seen) raf = requestAnimationFrame(step); }
 
-    bars.forEach(function (b, j) { b.addEventListener('click', function () { show(j); }); });
-    pause.addEventListener('click', function () {
-      hold(); paused = !paused;
-      pause.setAttribute('aria-label', paused ? '자동 넘김 재생' : '자동 넘김 정지');
-      run();
+    fig.classList.add('moving');
+    size();
+    t0 = performance.now();
+    kick();
+    window.addEventListener('resize', function () { size(); });
+    cv.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || !done) return;
+      var r = cv.getBoundingClientRect();
+      ptr = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+      kick();
     });
-    el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hold(); hover = true; run(); } });
-    el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; run(); } });
-    el.addEventListener('focusin', function () { hold(); hover = true; run(); });
-    el.addEventListener('focusout', function () { hover = false; run(); });
-
-    // 밀어서 넘기기
-    var x0 = null;
-    el.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    el.addEventListener('touchend', function (e) {
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 48) show(i + (dx < 0 ? 1 : -1));
-    });
-    el.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') show(i + 1);
-      else if (e.key === 'ArrowLeft') show(i - 1);
-    });
-
+    cv.addEventListener('pointerleave', function () { ptr = null; kick(); });
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { hold(); seen = es[0].isIntersecting; run(); }).observe(el);
+      new IntersectionObserver(function (es) {
+        seen = es[0].isIntersecting;
+        if (seen) { if (!done) t0 = performance.now() - Math.min(performance.now() - t0, INTRO); kick(); }
+      }).observe(fig);
     }
-    document.addEventListener('visibilitychange', function () { hold(); seen = !document.hidden; run(); });
-    if (paused) pause.setAttribute('aria-label', '자동 넘김 재생');
-    show(0);
+    document.addEventListener('visibilitychange', function () { seen = !document.hidden; if (seen) kick(); });
   }
 
   /* ---------- 프로젝트 신호별 보기 ---------- */
@@ -122,19 +152,14 @@
     var cv = box.querySelector('canvas'), g = cv.getContext('2d'), btn = box.querySelector('.mic');
     var hz = box.querySelector('[data-m=hz]'), db = box.querySelector('[data-m=db]');
     var ac, an, stream, raf, td, fd, N = 2048;
-    function size() { var r = window.devicePixelRatio || 1; cv.width = cv.clientWidth * r; cv.height = cv.clientHeight * r; g.setTransform(r, 0, 0, r, 0, 0); idle(); }
-    function idle() {
-      var w = cv.clientWidth, h = cv.clientHeight;
-      g.clearRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1;
-      g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
-    }
+    function size() { var r = window.devicePixelRatio || 1; cv.width = cv.clientWidth * r; cv.height = cv.clientHeight * r; g.setTransform(r, 0, 0, r, 0, 0); }
     function frame() {
       var w = cv.clientWidth, h = cv.clientHeight, i;
       an.getFloatTimeDomainData(td); an.getFloatFrequencyData(fd);
       var rms = 0; for (i = 0; i < N; i++) rms += td[i] * td[i]; rms = Math.sqrt(rms / N);
       var peak = 1; for (i = 2; i < fd.length; i++) if (fd[i] > fd[peak]) peak = i;
       var gain = Math.min(8, .35 / Math.max(rms * 1.4, .02));
-      g.clearRect(0, 0, w, h); g.strokeStyle = '#FF5B2E'; g.lineWidth = 2; g.lineJoin = 'round'; g.beginPath();
+      g.clearRect(0, 0, w, h); g.strokeStyle = '#1A1B1D'; g.lineWidth = 1.2; g.lineJoin = 'round'; g.beginPath();
       for (i = 0; i < N; i += 2) { var x = i / (N - 1) * w, y = h / 2 - td[i] * gain * h / 2; if (i) g.lineTo(x, y); else g.moveTo(x, y); }
       g.stroke();
       var level = 20 * Math.log10(Math.max(rms, 1e-6));
@@ -145,7 +170,7 @@
     function stop() {
       cancelAnimationFrame(raf); if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
       if (ac) ac.close(); ac = stream = null; box.classList.remove('listening');
-      btn.textContent = '마이크 켜기'; hz.textContent = db.textContent = '—'; idle();
+      btn.textContent = '마이크 켜기'; hz.textContent = db.textContent = '—';
     }
     btn.addEventListener('click', function () {
       if (ac) return stop();
@@ -154,10 +179,10 @@
         an = ac.createAnalyser(); an.fftSize = N; an.smoothingTimeConstant = .6;
         ac.createMediaStreamSource(s).connect(an);
         td = new Float32Array(N); fd = new Float32Array(an.frequencyBinCount);
-        box.classList.add('listening'); btn.textContent = '마이크 끄기'; frame();
+        box.classList.add('listening'); size(); btn.textContent = '마이크 끄기'; frame();
       }).catch(function () { btn.textContent = '마이크 사용 불가'; btn.disabled = true; });
     });
-    window.addEventListener('resize', size); size();
+    window.addEventListener('resize', function () { if (ac) size(); });
   }
 
   /* ---------- 문의: 입력 내용을 메일 앱으로 ---------- */

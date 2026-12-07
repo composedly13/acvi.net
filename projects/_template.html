@@ -1,12 +1,4 @@
 <!doctype html>
-<!--
-  프로젝트 페이지 틀 (사이트에 링크 없음).
-  1. 이 파일을 projects/<영문-슬러그>.html 로 복사한다. (예: projects/aitkoo.html)
-  2. [대괄호]를 채우고, 없는 줄은 지운다. 자리표시 상자는 두지 않는다.
-  3. 대표 이미지가 생기면 .phero 안에 <img class="shot" src="../assets/img/<슬러그>/cover.jpg" alt="…"> 추가.
-  4. index.html 의 해당 타일 <article class="tile"> 를 <a class="tile" href="projects/<슬러그>.html"> 로 변경(모양은 그대로).
-  5. 문장 금지. 제목 · 설명 · 값 모두 명사구로. (~다 · ~입니다 · ~해요 · ~음 끝맺음 없음)
--->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -22,42 +14,41 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#D5D1C9">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;family=Inter+Tight:wght@300;400;500&amp;display=swap">
 <link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js" defer></script>
 </head>
-<body>
+<body class="detail">
 <a class="skip" href="#main">본문 바로가기</a>
-
 <header class="gnav">
-  <div class="gnav-in">
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg><span>메뉴</span></button>
-    <a class="logo" href="/" aria-label="acvi 홈"><svg viewBox="0 0 200 100" aria-hidden="true"><path d="M0 50 L6.7 29.6 L13.3 17.1 L20 14.7 L26.7 21.6 L33.3 34.8 L40 50 L46.7 63.2 L53.3 71.2 L60 72.7 L66.7 68.3 L73.3 59.8 L80 50 L86.7 41.5 L93.3 36.4 L100 35.4 L106.7 38.2 L113.3 43.7 L120 50 L126.7 55.5 L133.3 58.8 L140 59.4 L146.7 57.6 L153.3 54.1 L160 50 L166.7 46.5 L173.3 44.3 L180 43.9 L186.7 45.1 L193.3 47.4 L200 50" fill="none" stroke="#FF5B2E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg><span>acvi</span></a>
-    <a class="gnav-contact" href="/#contact">문의</a>
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="0 0 5288 1548" aria-hidden="true" focusable="false"><rect class="lg-p" width="1522" height="1522"/><path class="lg-l" transform="scale(15.22)" d="M99.5 0l.1 .4-99.6 99.6M50 100l.2-3.3 .5-3.4 .9-2.9 1.3-2.9 1.6-2.5 1.8-2.1 2.4-2.1 2.6-1.5 2.9-1.4 3.7-1.3 3.8-1 4.5-.8 5-.7 5.9-.5 6.2-.3 6.7-.1M26.8 0l-.1 6.7-.3 6.2-.5 5.9-.7 5-.8 4.5-1 3.8-1.3 3.7-1.4 2.9-1.5 2.6-2.1 2.4-2.1 1.8-2.5 1.6-2.9 1.3-2.9 .9-3.4 .5-3.3 .2" stroke-width="5.5"/><path class="lg-w" transform="translate(1952 0)" d="M378 1546Q272 1546 186 1506.5Q100 1467 50 1391Q0 1315 0 1206Q0 1111 36.5 1050.5Q73 990 135 954Q197 918 273 900Q349 882 429 872Q530 861 592 853Q654 845 682.5 827.5Q711 810 711 771V766Q711 671 657.5 619Q604 567 499 567Q390 567 326.5 614.5Q263 662 239 722L34 675Q71 573 141.5 510.5Q212 448 303.5 419Q395 390 495 390Q562 390 637 405.5Q712 421 778.5 462.5Q845 504 887 581Q929 658 929 780V1522H716V1369H708Q688 1410 645.5 1451Q603 1492 537 1519Q471 1546 378 1546ZM425 1372Q516 1372 580 1336.5Q644 1301 678 1243Q712 1185 712 1120V975Q700 986 667 996Q634 1006 592 1013Q550 1020 510 1025.5Q470 1031 443 1034Q380 1043 328 1061.5Q276 1080 244.5 1115.5Q213 1151 213 1209Q213 1290 273 1331Q333 1372 425 1372ZM1516 1545Q1355 1545 1238 1471Q1121 1397 1058 1267Q995 1137 995 969Q995 798 1059.5 667.5Q1124 537 1240.5 463.5Q1357 390 1514 390Q1642 390 1741.5 436.5Q1841 483 1902.5 568Q1964 653 1975 766H1763Q1752 713 1720.5 669Q1689 625 1638 599Q1587 573 1517 573Q1426 573 1358.5 620.5Q1291 668 1253 756Q1215 844 1215 964Q1215 1085 1252 1175Q1289 1265 1357.5 1313.5Q1426 1362 1517 1362Q1611 1362 1677.5 1310Q1744 1258 1763 1168H1975Q1964 1277 1905 1362Q1846 1447 1747 1496Q1648 1545 1516 1545ZM3048 404 2644 1522H2410L2005 404H2238L2522 1266H2534L2816 404ZM3120 1522V404H3336V1522ZM3120 0h216v216h-216Z"/></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects" aria-current="page">프로젝트</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
   </div>
-  <nav class="menu" id="menu" aria-label="전체 메뉴" hidden>
-    <ul>
-      <li><a href="/#projects">프로젝트</a></li>
-      <li><a href="/#tech">기술</a></li>
-      <li><a href="/#news">소식</a></li>
-      <li><a href="/#contact">문의</a></li>
-    </ul>
-    <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
-  </nav>
 </header>
 
-<main id="main">
+<main id="main" class="wrap">
 
   <!-- 파형: index.html 맨 위 <symbol id="w-…"> 하나를 새로 만들고 같은 path를 여기에도 -->
-  <div class="pwave" aria-hidden="true"><svg viewBox="0 0 348 178" preserveAspectRatio="none"><path d="[파형 path]"/></svg></div>
+
+  <nav class="crumb" aria-label="위치"><a href="/#projects">프로젝트</a><span aria-hidden="true">/</span><span aria-current="page">[이름]</span></nav>
 
   <section class="phero">
-    <p class="kicker">[연도] · [분야]</p>
-    <h1>[이름]</h1>
-    <p class="desc">[무엇을 · 어디에 — 명사구 한 줄]</p>
+    <div class="phero-text">
+      <p class="kicker">[연도] · [분야]</p>
+      <h1>[이름]</h1>
+      <p class="desc">[무엇을 · 어디에 — 명사구 한 줄]</p>
+    </div>
+    <figure class="phero-plate"><!-- python3 tools/plate.py [슬러그] 의 path 를 아래 d 에 --><svg class="sand" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" class="sand-bg"/><path class="sand-line" d=""/></svg></figure>
     <dl class="meta"><div><dt>시기</dt><dd>[YYYY.MM · 기간]</dd></div><div><dt>과제 제시</dt><dd>[주최 기관 — '고객사' 표기 금지]</dd></div><div><dt>역할</dt><dd>[역할]</dd></div><div><dt>결과물</dt><dd>[모듈 · 기기 · 모델]</dd></div></dl>
   </section>
 
@@ -126,7 +117,12 @@
 </main>
 
 <footer class="foot">
-  <div class="foot-in"><span>© 2026 acvi</span><span class="gap"></span><span>운영 김태연 · 한신대학교 신호 증강 지능 연구실</span><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></div>
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="0 0 5288 1548" aria-hidden="true" focusable="false"><rect class="lg-p" width="1522" height="1522"/><path class="lg-l" transform="scale(15.22)" d="M99.5 0l.1 .4-99.6 99.6M50 100l.2-3.3 .5-3.4 .9-2.9 1.3-2.9 1.6-2.5 1.8-2.1 2.4-2.1 2.6-1.5 2.9-1.4 3.7-1.3 3.8-1 4.5-.8 5-.7 5.9-.5 6.2-.3 6.7-.1M26.8 0l-.1 6.7-.3 6.2-.5 5.9-.7 5-.8 4.5-1 3.8-1.3 3.7-1.4 2.9-1.5 2.6-2.1 2.4-2.1 1.8-2.5 1.6-2.9 1.3-2.9 .9-3.4 .5-3.3 .2" stroke-width="4"/><path class="lg-w" transform="translate(1952 0)" d="M378 1546Q272 1546 186 1506.5Q100 1467 50 1391Q0 1315 0 1206Q0 1111 36.5 1050.5Q73 990 135 954Q197 918 273 900Q349 882 429 872Q530 861 592 853Q654 845 682.5 827.5Q711 810 711 771V766Q711 671 657.5 619Q604 567 499 567Q390 567 326.5 614.5Q263 662 239 722L34 675Q71 573 141.5 510.5Q212 448 303.5 419Q395 390 495 390Q562 390 637 405.5Q712 421 778.5 462.5Q845 504 887 581Q929 658 929 780V1522H716V1369H708Q688 1410 645.5 1451Q603 1492 537 1519Q471 1546 378 1546ZM425 1372Q516 1372 580 1336.5Q644 1301 678 1243Q712 1185 712 1120V975Q700 986 667 996Q634 1006 592 1013Q550 1020 510 1025.5Q470 1031 443 1034Q380 1043 328 1061.5Q276 1080 244.5 1115.5Q213 1151 213 1209Q213 1290 273 1331Q333 1372 425 1372ZM1516 1545Q1355 1545 1238 1471Q1121 1397 1058 1267Q995 1137 995 969Q995 798 1059.5 667.5Q1124 537 1240.5 463.5Q1357 390 1514 390Q1642 390 1741.5 436.5Q1841 483 1902.5 568Q1964 653 1975 766H1763Q1752 713 1720.5 669Q1689 625 1638 599Q1587 573 1517 573Q1426 573 1358.5 620.5Q1291 668 1253 756Q1215 844 1215 964Q1215 1085 1252 1175Q1289 1265 1357.5 1313.5Q1426 1362 1517 1362Q1611 1362 1677.5 1310Q1744 1258 1763 1168H1975Q1964 1277 1905 1362Q1846 1447 1747 1496Q1648 1545 1516 1545ZM3048 404 2644 1522H2410L2005 404H2238L2522 1266H2534L2816 404ZM3120 1522V404H3336V1522ZM3120 0h216v216h-216Z"/></svg></a>
+    <p class="foot-who">운영 김태연<br>한신대학교 신호 증강 지능 연구실</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
 </footer>
 </body>
 </html>
