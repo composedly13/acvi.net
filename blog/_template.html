@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[글 제목] — [연재 이름] [번호]강 — acvi</title>
+<meta name="description" content="[연재 이름] [번호]강 — [글 제목], [한 줄 요약]">
+<link rel="canonical" href="https://acvi.net/blog/[연재 폴더]/[파일].html">
+<meta property="og:title" content="[글 제목] — [연재 이름] [번호]강 — acvi">
+<meta property="og:description" content="[연재 이름] [번호]강 — [글 제목], [한 줄 요약]">
+<meta property="og:url" content="https://acvi.net/blog/[연재 폴더]/[파일].html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <!-- 새 글 틀. 복사 위치: blog/<연재 폴더>/<번호>-<영문 슬러그>.html  (예: blog/dsp/02-dft.html)
+       [대괄호] 채우기, 안 쓰는 블록은 통째로 삭제. 경로는 모두 /로 시작해서 어느 폴더에 두어도 그대로 작동.
+       본문 쓰는 법은 README '연재 글 쓰기' 참고. -->
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/[연재 폴더]/">[연재 이름]</a><span aria-hidden="true">/</span><span aria-current="page">[번호]강</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">[연재 이름] · [번호]강</p>
+    <h1>[글 제목]</h1>
+    <p class="desc">[한 줄 요약]</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="[YYYY-MM-DD]">[YYYY.MM.DD]</time></dd></div><div><dt>주제</dt><dd>[주제 · 주제]</dd></div><div><dt>실습</dt><dd>[Python · NumPy]</dd></div><div><dt>자료</dt><dd><a href="/blog/[연재 폴더]/files/[파일].pdf">강의 자료 PDF</a></dd></div></dl>
+
+  <!-- 강의 영상(선택): YouTube 주소 youtu.be/영상ID 의 영상ID만. 없으면 이 블록 삭제 -->
+  <div class="video" data-yt="[영상ID]" data-title="[번호]강 강의 영상"><a href="https://youtu.be/[영상ID]" target="_blank" rel="noopener">YouTube에서 강의 영상 보기</a></div>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+
+      <!-- 소제목(h2)마다 번호 · 목차 자동 -->
+      <h2>[소제목]</h2>
+      <p>[본문 문단]. 굵게 <strong>[강조]</strong>, 청록 강조 <em>[용어]</em>, 줄 안 수식 \( f_s = 1/T_s \), 줄 안 코드 <code>np.fft.rfft</code>.</p>
+
+      <!-- 단독 수식: \[ … \] 안에 TeX -->
+      <div class="math">\[ x[n] = x(nT_s) \]</div>
+
+      <!-- 그림(사진 · 캡처): 파일은 blog/[연재 폴더]/img/[번호]/ 에. 가로 1600px 이하 · 300KB 이하 WebP/JPG 권장. width · height는 실제 픽셀 -->
+      <figure>
+        <img src="/blog/[연재 폴더]/img/[번호]/[파일].webp" width="1600" height="900" loading="lazy" alt="[그림 설명]">
+        <figcaption>[그림 설명]</figcaption>
+      </figure>
+
+      <!-- 코드: language-python · language-matlab · language-c · language-cpp 등 -->
+      <pre><code class="language-python">import numpy as np
+fs = 48_000</code></pre>
+
+      <!-- 상자: 핵심은 class="note", 주의는 class="note warn" -->
+      <div class="note"><b>핵심</b>[요점]</div>
+
+      <!-- 표 -->
+      <div class="tbl"><table>
+        <thead><tr><th>[항목]</th><th>[값]</th></tr></thead>
+        <tbody><tr><td>[항목]</td><td class="n">[숫자]</td></tr></tbody>
+      </table></div>
+
+      <!-- 자료 파일 목록(선택): 파일은 blog/[연재 폴더]/files/ 에, 한 파일 100MB 미만 -->
+      <h2>자료</h2>
+      <ul class="files">
+        <li><a href="/blog/[연재 폴더]/files/[파일].pdf">[강의 자료] <span>PDF</span></a></li>
+      </ul>
+
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 회차">
+    <a class="prev" href="/blog/[연재 폴더]/[이전 파일].html"><span>이전 회차</span><b>[이전 제목]</b></a>
+    <a class="all" href="/blog/[연재 폴더]/">회차 목록</a>
+    <a class="next" href="/blog/[연재 폴더]/[다음 파일].html"><span>다음 회차</span><b>[다음 제목]</b></a>
+  </nav>
+
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+</body>
+</html>
