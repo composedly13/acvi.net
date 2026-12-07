@@ -35,6 +35,7 @@ https://acvi.net
 | `assets/site.css` | 공용 스타일. 색 · 글꼴 · 여백은 맨 위 `:root`, 도식 선 · 글자 클래스(`.s-*`, `.f-*`, `.t-*`)도 여기 |
 | `assets/site.js` | 동작 전용(좁은 화면 메뉴, 첫 화면 측정 커서, 신호별 보기, 소리 계측 시연, 문의 메일 작성, 나타나기). 없어도 내용 표시 |
 | `assets/img/<슬러그>/` | 프로젝트 이미지, 상장 `award.jpg` |
+| `blog/` | 연재(블로그). 아래 '연재 글 쓰기' |
 | `404.html`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `site.webmanifest`, `assets/img/icon-*.png`, `assets/img/og.png` | 기타. 404 = 커서가 궤적 밖에 있어 측정점 0. **쪽을 추가하면 `sitemap.xml`에도 한 줄 추가.** |
 | `CNAME` | `acvi.net` 도메인 연결. **지우면 도메인 연결 해제.** |
 
@@ -53,6 +54,45 @@ https://acvi.net
 3. `index.html` 프로젝트 칸에 같은 모양으로 타일(`.card`) 추가 — `data-sig`에 sound · vib · wifi · llm. 신호별 보기 버튼의 개수, 첫 화면 `프로젝트` 개수, 소식 줄도 고침.
 4. 앞뒤 프로젝트 상세의 `이전 · 다음` 연결 고침, `sitemap.xml` 한 줄 추가.
 5. 새 색 · 글꼴 · 도식 방식 추가 없음. 강조가 필요하면 `--cyan`만, 수치는 Geist 300 + 단위는 `<small>`(청록).
+
+## 연재 글 쓰기
+
+연재(블로그)는 서버 없이 HTML 파일 한 장 = 글 한 편. GitHub Pages가 그대로 보여 줌. 수식 · 코드 색 · 목차는 페이지가 알아서 처리.
+
+| 위치 | 역할 |
+|---|---|
+| `blog/index.html` | 연재 목록 + 최근 글 |
+| `blog/<연재>/index.html` | 연재 표지 + 회차 목록 (신호처리 세미나 = `blog/dsp/`) |
+| `blog/<연재>/<번호>-<슬러그>.html` | 글 한 편 (예: `blog/dsp/01-sampling.html`) |
+| `blog/<연재>/img/<번호>/` | 그 회차 그림 |
+| `blog/<연재>/files/` | 강의 자료 PDF 등 |
+| `blog/_template.html` | 새 글 틀 (사이트에는 안 올라감) |
+| `assets/blog.css` · `assets/blog.js` | 연재 전용 스타일 · 동작 |
+| `assets/vendor/katex` · `assets/vendor/hljs` | 수식(KaTeX 0.19.1) · 코드 색(highlight.js 11.12.0), 외부 CDN 없이 저장소 안에 |
+
+### 브라우저에서 새 글 올리기 (설치 없음)
+
+1. GitHub 저장소에서 `blog/_template.html` 열기 → 내용 전체 복사.
+2. `blog/dsp/` 폴더 → **Add file › Create new file** → 이름 `02-<영문 슬러그>.html` → 붙여 넣고 `[대괄호]` 채우기, 안 쓰는 블록 삭제.
+3. 그림: `blog/dsp/img/02/` 폴더에 **Add file › Upload files**로 끌어다 놓기. 본문에는 `<figure><img src="/blog/dsp/img/02/파일.webp" …>`.
+4. 목록 세 곳에 한 줄씩: `blog/dsp/index.html` 회차 목록(맨 아래), `blog/index.html` 최근 글(맨 위), `sitemap.xml`. 앞 회차 글의 `다음 회차` 칸도 채우기.
+5. **Commit changes** → 1~2분 뒤 acvi.net에 반영. 여러 파일을 한 번에 고치려면 저장소 화면에서 `.` 키 → 브라우저 편집기(github.dev).
+
+### 본문 쓰는 법
+
+- 소제목 `<h2>` → 번호 · 목차 자동. 문단 `<p>`, 굵게 `<strong>`, 청록 강조 `<em>`.
+- 수식: 줄 안 `\( f_s = 1/T_s \)`, 단독 `<div class="math">\[ … \]</div>`. 본문 안 `<` `>` `&`는 `&lt;` `&gt;` `&amp;`로.
+- 코드: `<pre><code class="language-python">…</code></pre>` (python · c · cpp · matlab · bash 등). 코드 안 `<`도 `&lt;`.
+- 상자: `<div class="note"><b>핵심</b>…</div>`, 주의는 `class="note warn"`. 표는 `<div class="tbl"><table>…`.
+- 그림 번호(`그림 1`)는 `figcaption` 순서대로 자동. 도식은 SVG를 `<div class="scr">` 안에 넣으면 계측 화면 판 위에 그려짐.
+- 강의 영상: YouTube에 올리고 `<div class="video" data-yt="영상ID">`. 누르기 전엔 YouTube를 불러오지 않음.
+- 문장 금지 규칙은 사이트 문구(제목 · 요약 · 목록 · 메타)에만. 본문은 자유.
+
+### 용량
+
+- 그림: 가로 1600px 이하, 한 장 300KB 이하 권장. WebP 변환 · 압축은 [squoosh.app](https://squoosh.app)(브라우저 안에서 처리). `width` · `height`는 실제 픽셀.
+- 영상은 저장소에 넣지 않음 → YouTube.
+- GitHub Pages 한도: 파일 하나 100MB 미만, 사이트 전체 1GB 권장. 강의 PDF 수십 편 수준은 여유.
 
 ## 배포
 
