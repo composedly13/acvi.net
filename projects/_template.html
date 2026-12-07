@@ -1,12 +1,4 @@
 <!doctype html>
-<!--
-  프로젝트 페이지 틀 (사이트에 링크 없음).
-  1. 이 파일을 projects/<영문-슬러그>.html 로 복사한다. (예: projects/aitkoo.html)
-  2. [대괄호]를 채우고, 없는 줄은 지운다. 자리표시 상자는 두지 않는다.
-  3. 대표 이미지가 생기면 .phero 안에 <img class="shot" src="../assets/img/<슬러그>/cover.jpg" alt="…"> 추가.
-  4. index.html 의 해당 타일 <article class="tile"> 를 <a class="tile" href="projects/<슬러그>.html"> 로 변경(모양은 그대로).
-  5. 문장 금지. 제목 · 설명 · 값 모두 명사구로. (~다 · ~입니다 · ~해요 · ~음 끝맺음 없음)
--->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -22,39 +14,52 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
 <link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js" defer></script>
 </head>
-<body>
+<body class="detail">
 <a class="skip" href="#main">본문 바로가기</a>
-
 <header class="gnav">
-  <nav class="gnav-in" aria-label="주 메뉴">
-    <a class="logo" href="/" aria-label="acvi 홈"><svg viewBox="0 0 200 100" aria-hidden="true"><path d="M0 50 L6.7 29.6 L13.3 17.1 L20 14.7 L26.7 21.6 L33.3 34.8 L40 50 L46.7 63.2 L53.3 71.2 L60 72.7 L66.7 68.3 L73.3 59.8 L80 50 L86.7 41.5 L93.3 36.4 L100 35.4 L106.7 38.2 L113.3 43.7 L120 50 L126.7 55.5 L133.3 58.8 L140 59.4 L146.7 57.6 L153.3 54.1 L160 50 L166.7 46.5 L173.3 44.3 L180 43.9 L186.7 45.1 L193.3 47.4 L200 50" fill="none" stroke="#FF5B2E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg><span>acvi</span></a>
-    <div class="links">
-      <a href="/#projects">프로젝트</a>
-      <a href="/#about">소개</a>
-      <a href="/#contact">연락</a>
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects" aria-current="page">프로젝트</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
     </div>
-  </nav>
+  </div>
 </header>
 
-<main id="main">
+<main id="main" class="wrap">
+
+  <!-- 도식: README '프로젝트 추가' 참고. 홈 타일 도식(240×180)과 같은 내용을 넓은 판(1200×340) · 좁은 판(360×270)으로 -->
+
+  <nav class="crumb" aria-label="위치"><a href="/#projects">프로젝트</a><span aria-hidden="true">/</span><span aria-current="page">[이름]</span></nav>
 
   <section class="phero">
-    <p class="award">[대회명 상]</p>
-    <h1>[이름]</h1>
-    <p class="desc">[무엇 기반 무엇 — 명사구 한 줄]</p>
+    <div class="phero-text">
+      <p class="kicker">[연도] · [분야]</p>
+      <h1>[이름]</h1>
+      <p class="desc">[무엇을 · 어디에 — 명사구 한 줄]</p>
+    </div>
+    <figure class="pscope"><div class="pscope-scr"><svg class="sch sch-wide" viewBox="0 0 1200 340" aria-hidden="true" focusable="false"><!-- 넓은 판 도식 --></svg><svg class="sch sch-narrow" viewBox="0 0 360 270" aria-hidden="true" focusable="false"><!-- 좁은 판 도식 --></svg></div><figcaption><span>[CH 번호 신호]</span><span>도식 · 실측 아님</span></figcaption></figure>
+    <dl class="meta"><div><dt>시기</dt><dd>[YYYY.MM · 기간]</dd></div><div><dt>과제 제시</dt><dd>[주최 기관 — '고객사' 표기 금지]</dd></div><div><dt>역할</dt><dd>[역할]</dd></div><div><dt>결과물</dt><dd>[모듈 · 기기 · 모델]</dd></div></dl>
   </section>
 
+  <!-- 핵심 수치: 시스템 수치만. 대회 규모 · 순위 · 상 이름은 맨 아래 '인정' 칸으로 -->
   <section class="highlights" aria-label="핵심 수치">
-    <div><b>[상]</b><span>[상 이름]</span></div>
-    <div><b>[수치]</b><span>[규모 · 점수 · 정확도]</span></div>
-    <div><b>[n일]</b><span>[투입 기간]</span></div>
+    <div><b>[계측 사양]</b><span>[설명]</span></div>
+    <div><b>[처리 · 분류 수치]</b><span>[설명]</span></div>
+    <div><b>[결과 수치]</b><span>[설명]</span></div>
   </section>
 
   <section class="specs" aria-label="상세">
@@ -80,39 +85,56 @@
         <dt>연결 방식</dt><dd>[어디에 붙는 형태]</dd>
       </dl>
     </div>
+    <!-- 결과: 원본 자료(발표 · 보고서)에 있는 결과 수치가 있을 때만. 수치는 <b class="num">로 감싸 강조, 마지막 줄은 출처 · 기준. 수상은 여기 말고 '인정'으로 -->
+    <div class="spec result">
+      <h2>결과</h2>
+      <dl class="kv">
+        <dt>[지표]</dt><dd>[설명] <b class="num">[수치 단위]</b></dd>
+        <dt>[지표]</dt><dd><b class="num">[수치 단위]</b>, [비교 · 조건]</dd>
+        <dt>출처</dt><dd>[자료 이름 · 날짜]</dd>
+      </dl>
+    </div>
     <div class="spec">
       <h2>정보</h2>
       <dl class="kv">
         <dt>대회</dt><dd>[대회명]</dd>
-        <dt>주최</dt><dd>[주최]</dd>
-        <dt>기간</dt><dd>[기간]</dd>
         <dt>팀</dt><dd>[팀명, 인원]</dd>
-        <dt>역할</dt><dd>[역할]</dd>
         <dt>코드</dt><dd><a href="[저장소 주소]" target="_blank" rel="noopener">[무엇의 코드]</a></dd>
       </dl>
     </div>
-    <div class="spec">
-      <h2>상장</h2>
-      <a class="cert" href="../assets/img/[슬러그]/award.jpg" target="_blank" rel="noopener"><img src="../assets/img/[슬러그]/award.jpg" width="1000" height="[높이]" loading="lazy" alt="[대회명 상] 상장, [시상 기관], [팀명]"></a>
-    </div>
-    <div class="spec">
-      <h2>보도</h2>
+    <div class="spec recog">
+      <h2>인정</h2>
+      <div class="recog-in">
       <dl class="kv">
-        <dt>[YYYY.MM.DD]</dt><dd><a href="[기사 주소]" target="_blank" rel="noopener">[매체, 제목]</a></dd>
+        <dt>수상</dt><dd>[대회명 상, 시상 기관]</dd>
+        <dt>규모</dt><dd>[참가 · 본선 팀 수]</dd>
+        <dt>보도</dt><dd><span class="date">[YYYY.MM.DD]</span> <a href="[기사 주소]" target="_blank" rel="noopener">[매체, 제목]</a></dd>
       </dl>
+      <a class="cert" href="../assets/img/[슬러그]/award.jpg" target="_blank" rel="noopener"><img src="../assets/img/[슬러그]/award.jpg" width="1000" height="[높이]" loading="lazy" alt="[대회명 상] 상장, [시상 기관], [팀명]"></a>
+      </div>
     </div>
   </section>
 
-  <section class="contact" aria-label="연락">
-    <p class="what">공모전 팀 제안, 연구 협업, 현장 데이터 수집</p>
+  <nav class="pnav" aria-label="다른 프로젝트">
+    <a class="prev" href="[이전 슬러그].html"><span>이전 프로젝트</span><b>[이전 이름]</b></a>
+    <a class="all" href="/#projects">모든 프로젝트</a>
+    <a class="next" href="[다음 슬러그].html"><span>다음 프로젝트</span><b>[다음 이름]</b></a>
+  </nav>
+
+  <section class="contact contact-mini" aria-label="문의">
+    <p class="what">계측 의뢰 · 공동 연구 · 시제품 제작</p>
     <a class="mail" href="mailto:kim@acvi.net">kim@acvi.net</a>
-    <a class="sub-link" href="/#projects">모든 프로젝트</a>
   </section>
 
 </main>
 
 <footer class="foot">
-  <div class="foot-in"><span>© 2026 acvi</span><span>김태연</span></div>
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">운영 김태연<br>한신대학교 신호 증강 지능 연구실</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
 </footer>
 </body>
 </html>

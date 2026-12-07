@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>1GB 언어모델 — acvi</title>
-<meta name="description" content="AI·SW중심대학 디지털 경진대회 2026 후원기업상, 메모리 1GB 제한 소형 언어모델">
-<meta property="og:title" content="1GB 언어모델 — acvi">
-<meta property="og:description" content="AI·SW중심대학 디지털 경진대회 2026 후원기업상, 메모리 1GB 제한 소형 언어모델">
+<title>토큰강도 — acvi</title>
+<meta name="description" content="2026 언어모델, 메모리 1GB 에이전트 행동 예측 모델, Macro-F1 0.798">
+<link rel="canonical" href="https://acvi.net/projects/lm-1gb.html">
+<meta property="og:title" content="토큰강도 — acvi">
+<meta property="og:description" content="2026 언어모델, 메모리 1GB 에이전트 행동 예측 모델, Macro-F1 0.798">
 <meta property="og:url" content="https://acvi.net/projects/lm-1gb.html">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://acvi.net/assets/img/og.png">
@@ -14,38 +15,48 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
 <link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js" defer></script>
 </head>
-<body>
+<body class="detail">
 <a class="skip" href="#main">본문 바로가기</a>
-
 <header class="gnav">
-  <nav class="gnav-in" aria-label="주 메뉴">
-    <a class="logo" href="/" aria-label="acvi 홈"><svg viewBox="0 0 200 100" aria-hidden="true"><path d="M0 50 L6.7 29.6 L13.3 17.1 L20 14.7 L26.7 21.6 L33.3 34.8 L40 50 L46.7 63.2 L53.3 71.2 L60 72.7 L66.7 68.3 L73.3 59.8 L80 50 L86.7 41.5 L93.3 36.4 L100 35.4 L106.7 38.2 L113.3 43.7 L120 50 L126.7 55.5 L133.3 58.8 L140 59.4 L146.7 57.6 L153.3 54.1 L160 50 L166.7 46.5 L173.3 44.3 L180 43.9 L186.7 45.1 L193.3 47.4 L200 50" fill="none" stroke="#FF5B2E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg><span>acvi</span></a>
-    <div class="links">
-      <a href="/#projects">프로젝트</a>
-      <a href="/#about">소개</a>
-      <a href="/#contact">연락</a>
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects" aria-current="page">프로젝트</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
     </div>
-  </nav>
+  </div>
 </header>
 
-<main id="main">
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/#projects">프로젝트</a><span aria-hidden="true">/</span><span aria-current="page">토큰강도</span></nav>
 
   <section class="phero">
-    <p class="award">AI·SW중심대학 디지털 경진대회 2026 후원기업상</p>
-    <h1>1GB 언어모델</h1>
-    <p class="desc">메모리 1GB 제한 소형 언어모델, 점수 0.436 → 0.798</p>
+    <div class="phero-text">
+      <p class="kicker">2026 · 언어모델</p>
+      <h1>토큰강도</h1>
+      <p class="desc">메모리 1GB 에이전트 행동 예측 모델, Macro-F1 0.798</p>
+    </div>
+    <figure class="pscope"><div class="pscope-scr"><svg class="sch sch-wide" viewBox="0 0 1200 340" aria-hidden="true" focusable="false"><path class="g-l" d="M60 0V340M120 0V340M180 0V340M240 0V340M300 0V340M360 0V340M420 0V340M480 0V340M540 0V340M600 0V340M660 0V340M720 0V340M780 0V340M840 0V340M900 0V340M960 0V340M1020 0V340M1080 0V340M1140 0V340M0 56.67H1200M0 113.33H1200M0 170H1200M0 226.67H1200M0 283.33H1200"/><path class="g-a" d="M600 0V340M0 170H1200"/><path class="s-ax" d="M84 142.8H1116M84 142.8v8M187.2 142.8v4M290.4 142.8v4M393.6 142.8v4M496.8 142.8v4M600 142.8v8M703.2 142.8v4M806.4 142.8v4M909.6 142.8v4M1012.8 142.8v4M1116 142.8v8"/><path class="s-run" d="M533.95 142.8H907.54"/><circle class="f-base" cx="533.95" cy="142.8" r="5.46"/><circle class="f-c" cx="907.54" cy="142.8" r="6.5"/><text class="t-mi" x="533.95" y="128.5" font-size="13" text-anchor="middle">기준 0.436</text><text class="t-c" x="907.54" y="128.5" font-size="13" text-anchor="middle">Macro-F1 0.798</text><text class="t-lb" x="84" y="168.8" font-size="13" text-anchor="start">0</text><text class="t-lb" x="1116" y="168.8" font-size="13" text-anchor="end">1</text><rect class="f-bar" x="84" y="244.8" width="1032" height="11.7"/><rect class="f-p" x="84" y="244.8" width="351.91" height="11.7"/><text class="t-p" x="84" y="276" font-size="13" text-anchor="start">모델 3개 합의 34.1%</text></svg><svg class="sch sch-narrow" viewBox="0 0 360 270" aria-hidden="true" focusable="false"><path class="g-l" d="M45 0V270M90 0V270M135 0V270M180 0V270M225 0V270M270 0V270M315 0V270M0 45H360M0 90H360M0 135H360M0 180H360M0 225H360"/><path class="g-a" d="M180 0V270M0 135H360"/><path class="s-ax" d="M25.2 113.4H334.8M25.2 113.4v8M56.16 113.4v4M87.12 113.4v4M118.08 113.4v4M149.04 113.4v4M180 113.4v8M210.96 113.4v4M241.92 113.4v4M272.88 113.4v4M303.84 113.4v4M334.8 113.4v8"/><path class="s-run" d="M160.19 113.4H272.26"/><circle class="f-base" cx="160.19" cy="113.4" r="5.04"/><circle class="f-c" cx="272.26" cy="113.4" r="6"/><text class="t-mi" x="160.19" y="100.2" font-size="12" text-anchor="middle">기준 0.436</text><text class="t-c" x="272.26" y="100.2" font-size="12" text-anchor="middle">0.798</text><text class="t-lb" x="25.2" y="137.4" font-size="12" text-anchor="start">0</text><text class="t-lb" x="334.8" y="137.4" font-size="12" text-anchor="end">1</text><text class="t-mi" x="25.2" y="37.8" font-size="12" text-anchor="start">Macro-F1</text><rect class="f-bar" x="25.2" y="194.4" width="309.6" height="10.8"/><rect class="f-p" x="25.2" y="194.4" width="105.57" height="10.8"/><text class="t-p" x="25.2" y="223.2" font-size="12" text-anchor="start">모델 3개 합의 34.1%</text></svg></div><figcaption><span>CH4 언어모델</span><span>도식 · 실측 아님</span></figcaption></figure>
+    <dl class="meta"><div><dt>시기</dt><dd>2026.08</dd></div><div><dt>대회</dt><dd>AI·SW중심대학 디지털 경진대회 AI부문</dd></div><div><dt>역할</dt><dd>학생 모델 실험</dd></div><div><dt>결과물</dt><dd>학습 · 추론 코드</dd></div></dl>
   </section>
 
   <section class="highlights" aria-label="핵심 수치">
-    <div><b>후원기업상</b><span>팀스파르타 후원기업상, AI부문</span></div>
-    <div><b>0.798</b><span>기준 점수 0.436, 공개 순위 8위</span></div>
+    <div><b>0.798</b><span>Macro-F1, 기준 0.436</span></div>
+    <div><b>1<small>GB</small></b><span>메모리 제한, 4비트 자체 양자화</span></div>
     <div><b>7분 15초</b><span>추론 시간, 제한 10분</span></div>
   </section>
 
@@ -79,29 +90,44 @@
       <h2>정보</h2>
       <dl class="kv">
         <dt>대회</dt><dd>2026 AI·SW중심대학 디지털 경진대회 AI부문</dd>
-        <dt>본선</dt><dd>2026년 8월 11일, 대한상공회의소</dd>
-        <dt>시상</dt><dd>팀스파르타 주식회사</dd>
         <dt>팀</dt><dd>토큰강도 4인</dd>
         <dt>역할</dt><dd>학생 모델 실험</dd>
         <dt>코드</dt><dd><a href="https://github.com/NiceTry3675/Agent_Action_Decision_Prediction" target="_blank" rel="noopener">학습과 추론</a></dd>
       </dl>
     </div>
-    <div class="spec">
-      <h2>상장</h2>
+    <div class="spec recog">
+      <h2>인정</h2>
+      <div class="recog-in">
+      <dl class="kv">
+        <dt>수상</dt><dd>AI·SW중심대학 디지털 경진대회 2026 후원기업상, 팀스파르타</dd>
+        <dt>순위</dt><dd>공개 순위 8위</dd>
+        <dt>본선</dt><dd>2026년 8월 11일, 대한상공회의소</dd>
+      </dl>
       <a class="cert" href="../assets/img/lm-1gb/award.jpg" target="_blank" rel="noopener"><img src="../assets/img/lm-1gb/award.jpg" width="1000" height="1537" loading="lazy" alt="2026 AI·SW중심대학 디지털 경진대회 후원기업상 상장, 팀스파르타, 토큰강도 팀"></a>
+      </div>
     </div>
   </section>
 
-  <section class="contact" aria-label="연락">
-    <p class="what">공모전 팀 제안, 연구 협업, 현장 데이터 수집</p>
+  <nav class="pnav" aria-label="다른 프로젝트">
+    <a class="prev" href="drrk.html"><span>이전 프로젝트</span><b>drrk</b></a>
+    <a class="all" href="/#projects">모든 프로젝트</a>
+    <a class="next" href="safewave.html"><span>다음 프로젝트</span><b>SafeWave</b></a>
+  </nav>
+
+  <section class="contact contact-mini" aria-label="문의">
+    <p class="what">계측 의뢰 · 공동 연구 · 시제품 제작</p>
     <a class="mail" href="mailto:kim@acvi.net">kim@acvi.net</a>
-    <a class="sub-link" href="/#projects">모든 프로젝트</a>
   </section>
 
 </main>
 
 <footer class="foot">
-  <div class="foot-in"><span>© 2026 acvi</span><span>김태연</span></div>
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">운영 김태연<br>한신대학교 신호 증강 지능 연구실</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
 </footer>
 </body>
 </html>
