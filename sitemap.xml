@@ -10,4 +10,14 @@
   <url><loc>https://acvi.net/blog/dsp/</loc></url>
   <url><loc>https://acvi.net/blog/dsp/00-preface.html</loc></url>
   <url><loc>https://acvi.net/blog/dsp/01-sinusoid.html</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/02-euler.html</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/03-orthogonality.html</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/04-fourier.html</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/05-sampling.html</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/06-dft.html</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/07-fft.html</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/08-spectrum.html</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/09-stft.html</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/10-ola-cola.html</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/11-spectrogram.html</loc></url>
 </urlset>

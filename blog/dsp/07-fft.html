@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FFT — 디지털 파형 주파수 분석 원리 07편 — acvi</title>
+<meta name="description" content="디지털 파형 주파수 분석 원리 07편 — FFT, 짝수와 홀수로 나눠 N²을 N log N으로">
+<link rel="canonical" href="https://acvi.net/blog/dsp/07-fft.html">
+<meta property="og:title" content="FFT — 디지털 파형 주파수 분석 원리 07편 — acvi">
+<meta property="og:description" content="디지털 파형 주파수 분석 원리 07편 — FFT, 짝수와 홀수로 나눠 N²을 N log N으로">
+<meta property="og:url" content="https://acvi.net/blog/dsp/07-fft.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/dsp/">디지털 파형 주파수 분석 원리</a><span aria-hidden="true">/</span><span aria-current="page">07편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">디지털 파형 주파수 분석 원리 · 07편</p>
+    <h1>FFT</h1>
+    <p class="desc">짝수와 홀수로 나눠 N²을 N log N으로</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-07">2026.12.07</time></dd></div><div><dt>주제</dt><dd>분할 정복 · 버터플라이</dd></div><div><dt>선행 지식</dt><dd>삼각함수 · 미적분 기초</dd></div><div><dt>앞 편</dt><dd><a href="/blog/dsp/06-dft.html">DFT</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <h2>회전 인자</h2>
+      <p>DFT 식에 반복해서 나오는 \( e^{-i2\pi/N} \)을 하나의 기호로 묶는다. 이 값은 원을 \( N \)등분한 한 칸만큼 시계 방향으로 도는 회전이며, <strong>회전 인자</strong>(twiddle factor)라고 부른다.</p>
+      <div class="math">\[ W_N = e^{-i\frac{2\pi}{N}} \qquad\Rightarrow\qquad X[k] = \sum_{n=0}^{N-1} x[n]\cdot W_N^{kn} \]</div>
+      <p>\( W_N^{kn} \)은 그 회전을 \( kn \)번 반복한 것이다. 2편에서 본 것처럼 회전을 여러 번 하는 것은 각도를 더하는 것이므로 \( W_N^a\cdot W_N^b = W_N^{a+b} \)이고, \( N \)번 돌면 제자리 \( W_N^N = 1 \)이다. FFT는 이 회전의 규칙성을 이용해 같은 계산을 반복하지 않는 방법이다.</p>
+
+      <h2>분할 정복</h2>
+      <p>\( N \)개의 표본을 짝수 번째와 홀수 번째로 나눈다. \( N \)은 2의 거듭제곱이라고 두자.</p>
+      <dl class="kv">
+        <dt>짝수 인덱스</dt><dd>\( n = 2m \): \( x[0], x[2], x[4], \cdots \) — \( N/2 \)개</dd>
+        <dt>홀수 인덱스</dt><dd>\( n = 2m+1 \): \( x[1], x[3], x[5], \cdots \) — \( N/2 \)개</dd>
+        <dt>\( E[k] \)</dt><dd>짝수 인덱스 표본 \( N/2 \)개를 대상으로 한 DFT</dd>
+        <dt>\( O[k] \)</dt><dd>홀수 인덱스 표본 \( N/2 \)개를 대상으로 한 DFT</dd>
+      </dl>
+      <p>합을 둘로 쪼개면</p>
+      <div class="math">\[ X[k] = \sum_{m=0}^{N/2-1} x[2m]\cdot W_N^{k\cdot 2m} + \sum_{m=0}^{N/2-1} x[2m+1]\cdot W_N^{k(2m+1)} \]</div>
+
+      <h2>E[k]와 O[k]의 분리 유도</h2>
+      <p>두 가지 성질을 쓴다. 첫째, 홀수 쪽 지수는 공통 인수 \( W_N^k \)를 밖으로 뺄 수 있다.</p>
+      <div class="math">\[ W_N^{k(2m+1)} = W_N^{k\cdot 2m}\cdot W_N^{k} \]</div>
+      <p>둘째, \( N \)등분 회전을 두 칸씩 가는 것은 \( N/2 \)등분 회전을 한 칸씩 가는 것과 같다.</p>
+      <div class="math">\[ W_N^{2} = e^{-i\frac{2\pi}{N}\cdot 2} = e^{-i\frac{2\pi}{N/2}} = W_{N/2} \quad\Rightarrow\quad W_N^{k\cdot 2m} = W_{N/2}^{km} \]</div>
+      <p>대입하면 두 합은 각각 길이 \( N/2 \)짜리 DFT가 된다.</p>
+      <div class="math">\[ X[k] = \underbrace{\sum_{m=0}^{N/2-1} x[2m]\,W_{N/2}^{km}}_{E[k]} + W_N^k \underbrace{\sum_{m=0}^{N/2-1} x[2m+1]\,W_{N/2}^{km}}_{O[k]} \]</div>
+      <div class="math">\[ X[k] = E[k] + W_N^k\cdot O[k] \]</div>
+      <p>크기 \( N \)짜리 문제 하나가 크기 \( N/2 \)짜리 문제 두 개로 바뀌었다.</p>
+
+      <h2>대칭성</h2>
+      <p>\( E[k] \)와 \( O[k] \)는 길이 \( N/2 \)짜리 DFT이므로 \( k = 0 \)부터 \( N/2-1 \)까지만 계산하면 되고, 그 뒤로는 같은 값이 반복된다. 남은 절반 \( X[k+N/2] \)는 어떻게 구할까. 회전 인자는 반 바퀴 더 돌면 부호만 바뀐다.</p>
+      <div class="math">\[ W_N^{k+N/2} = W_N^k\cdot W_N^{N/2} = W_N^k\cdot e^{-i\pi} = -W_N^k \]</div>
+      <div class="math">\[ X[k + N/2] = E[k] + W_N^{k+N/2}\cdot O[k] = E[k] - W_N^k\cdot O[k] \]</div>
+      <p>앞 절반과 뒤 절반이 같은 재료 \( E[k] \), \( W_N^k O[k] \)를 쓰고 부호만 다르다. 곱셈 한 번으로 출력 두 개를 얻는다.</p>
+      <div class="math">\[ X[k] = E[k] + W_N^k O[k], \qquad X[k+N/2] = E[k] - W_N^k O[k], \qquad k = 0, 1, \cdots, \tfrac{N}{2}-1 \]</div>
+
+      <h2>버터플라이와 복잡도</h2>
+      <p>위의 두 식을 그림으로 그리면 입력 두 개가 엇갈려 출력 두 개로 가는 나비 모양이 된다. 이를 <strong>버터플라이</strong> 연산이라 한다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 560 260" role="img" aria-label="버터플라이 연산 한 개"><path class="s-ax" d="M120 70H440M120 190H440"/><path class="s-win" d="M120 70L440 190M120 190L440 70"/><circle class="f-c" cx="120" cy="70" r="6"/><circle class="f-c" cx="120" cy="190" r="6"/><circle class="f-c" cx="440" cy="70" r="6"/><circle class="f-c" cx="440" cy="190" r="6"/><text class="t-tx" x="106" y="75" text-anchor="end">E[k]</text><text class="t-tx" x="106" y="195" text-anchor="end">O[k]</text><text class="t-c" x="454" y="75">X[k]</text><text class="t-c" x="454" y="195">X[k + N/2]</text><rect class="s-box" x="160" y="174" width="64" height="32" rx="3"/><text class="t-p" x="192" y="196" text-anchor="middle">× Wₙᵏ</text><text class="t-mi" x="422" y="58" text-anchor="end">+</text><text class="t-mi" x="422" y="218" text-anchor="end">−</text></svg></div>
+        <figcaption>버터플라이 연산. O[k]에 회전 인자를 한 번 곱해 E[k]에 더하고 빼서 출력 두 개를 얻음</figcaption>
+      </figure>
+      <p>\( E[k] \)와 \( O[k] \)도 같은 방법으로 다시 짝수와 홀수로 나눌 수 있다. 길이가 1이 될 때까지 나누면 \( \log_2 N \)단계가 되고, 각 단계에서 버터플라이 \( N/2 \)개, 즉 \( O(N) \)번의 연산이 필요하다.</p>
+      <div class="math">\[ T(N) = 2\,T\!\left(\tfrac{N}{2}\right) + O(N) \;\Rightarrow\; O(\log_2 N)\cdot O(N) = O(N\log_2 N) \]</div>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 560 300" role="img" aria-label="N에 따른 DFT와 FFT 연산 횟수"><path class="g-l" d="M48.0 30V264M93.1 30V264M138.2 30V264M183.3 30V264M228.4 30V264M273.5 30V264M318.5 30V264M363.6 30V264M408.7 30V264M453.8 30V264M498.9 30V264M544.0 30V264M48 30.0H544M48 76.8H544M48 123.6H544M48 170.4H544M48 217.2H544M48 264.0H544"/><path class="s-win" d="M48.0 244.5L93.1 225.0L138.2 205.5L183.3 186.0L228.4 166.5L273.5 147.0L318.5 127.5L363.6 108.0L408.7 88.5L453.8 69.0L498.9 49.5L544.0 30.0"/><path class="s-glow" d="M48.0 254.2L93.1 234.8L138.2 219.3L183.3 205.5L228.4 192.6L273.5 180.3L318.5 168.4L363.6 156.8L408.7 145.3L453.8 134.1L498.9 123.0L544.0 112.0"/><path class="s-sig" d="M48.0 254.2L93.1 234.8L138.2 219.3L183.3 205.5L228.4 192.6L273.5 180.3L318.5 168.4L363.6 156.8L408.7 145.3L453.8 134.1L498.9 123.0L544.0 112.0"/><text class="t-p" x="453.8" y="76.5" text-anchor="end">DFT N²</text><text class="t-c" x="498.9" y="158.1" text-anchor="end">FFT N log₂N</text><text class="t-lb" x="48.0" y="286" text-anchor="middle">2</text><text class="t-lb" x="228.4" y="286" text-anchor="middle">32</text><text class="t-lb" x="408.7" y="286" text-anchor="middle">512</text><text class="t-lb" x="544.0" y="286" text-anchor="middle">4096</text><text class="t-lb" x="48" y="20">연산 횟수 · 로그 눈금</text><text class="t-lb" x="544" y="20" text-anchor="end">N</text></svg></div>
+        <figcaption>N에 따른 연산 횟수(로그 눈금). N이 커질수록 차이가 벌어짐</figcaption>
+      </figure>
+      <div class="tbl"><table>
+        <thead><tr><th>N</th><th>DFT N²</th><th>FFT N log₂N</th><th>배율</th></tr></thead>
+        <tbody>
+          <tr><td class="n">256</td><td class="n">65,536</td><td class="n">2,048</td><td class="n">32배</td></tr>
+          <tr><td class="n">1,024</td><td class="n">1,048,576</td><td class="n">10,240</td><td class="n">102배</td></tr>
+          <tr><td class="n">4,096</td><td class="n">16,777,216</td><td class="n">49,152</td><td class="n">341배</td></tr>
+          <tr><td class="n">65,536</td><td class="n">4.3 × 10⁹</td><td class="n">1,048,576</td><td class="n">4,096배</td></tr>
+        </tbody>
+      </table></div>
+      <p>FFT는 DFT와 <strong>결과가 완전히 같다</strong>. 근사가 아니라 같은 합을 계산 순서만 바꿔 중복을 없앤 것이다. 이 방법(Cooley–Tukey, 1965) 덕분에 실시간 오디오 처리와 다음 편부터의 스펙트럼 분석이 가능해졌다.</p>
+      <div class="note"><b>실무</b>\( N \)이 2의 거듭제곱이 아니면 뒤에 0을 채워(zero-padding) 길이를 맞추거나, 다른 소인수로 나누는 FFT를 쓴다. NumPy와 SciPy의 FFT는 임의의 \( N \)을 지원하지만 2의 거듭제곱일 때 가장 빠르다.</div>
+      <pre><code class="language-python">import numpy as np
+
+def fft(x):
+    N = len(x)
+    if N == 1:
+        return x.astype(complex)
+    E = fft(x[0::2])                       # 짝수 인덱스 DFT
+    O = fft(x[1::2])                       # 홀수 인덱스 DFT
+    W = np.exp(-2j * np.pi * np.arange(N // 2) / N)   # 회전 인자 W_N^k
+    return np.concatenate([E + W * O,      # X[k]
+                           E - W * O])     # X[k + N/2]
+
+x = np.random.default_rng(0).standard_normal(1024)
+np.allclose(fft(x), np.fft.fft(x))        # True</code></pre>
+
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/dsp/06-dft.html"><span>이전</span><b>DFT</b></a>
+    <a class="all" href="/blog/dsp/">목차</a>
+    <a class="next" href="/blog/dsp/08-spectrum.html"><span>다음</span><b>스펙트럼</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DFT — 디지털 파형 주파수 분석 원리 06편 — acvi</title>
+<meta name="description" content="디지털 파형 주파수 분석 원리 06편 — DFT, 적분을 N개의 합으로, 이산 푸리에 변환">
+<link rel="canonical" href="https://acvi.net/blog/dsp/06-dft.html">
+<meta property="og:title" content="DFT — 디지털 파형 주파수 분석 원리 06편 — acvi">
+<meta property="og:description" content="디지털 파형 주파수 분석 원리 06편 — DFT, 적분을 N개의 합으로, 이산 푸리에 변환">
+<meta property="og:url" content="https://acvi.net/blog/dsp/06-dft.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/dsp/">디지털 파형 주파수 분석 원리</a><span aria-hidden="true">/</span><span aria-current="page">06편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">디지털 파형 주파수 분석 원리 · 06편</p>
+    <h1>DFT</h1>
+    <p class="desc">적분을 N개의 합으로, 이산 푸리에 변환</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-07">2026.12.07</time></dd></div><div><dt>주제</dt><dd>DFT · 주파수 해상도</dd></div><div><dt>선행 지식</dt><dd>삼각함수 · 미적분 기초</dd></div><div><dt>앞 편</dt><dd><a href="/blog/dsp/05-sampling.html">샘플링 &amp; 에일리어싱</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <h2>적분에서 합으로</h2>
+      <p>4편에서 주파수 \( \omega \) 성분은 신호에 프로브를 곱해 한 주기 적분하여 얻었다.</p>
+      <div class="math">\[ X(\omega) = \int_0^T x(t)\cdot e^{-i\omega t}\,dt \]</div>
+      <p>5편에서 신호는 간격 \( T_s \)로 읽은 \( N \)개의 표본 \( x[n] = x(nT_s) \)가 되었다. 연속 시간 \( t \)를 표본 시각 \( nT_s \)로 바꾸면 적분은 \( N \)개 항의 합이 된다. 구간 길이는 \( T = NT_s \)이다.</p>
+      <div class="math">\[ t \to nT_s, \qquad \int_0^T dt \;\to\; \sum_{n=0}^{N-1} \]</div>
+      <p>원래는 합에 간격 \( T_s \)를 곱해야 적분의 근사가 되지만, 모든 항에 같은 상수가 곱해지므로 관례적으로 생략한다. 크기를 비교하는 데에는 영향이 없다.</p>
+
+      <h2>프로브 주파수 고르기</h2>
+      <p>연속 시간에서는 프로브 주파수 \( \omega \)를 아무 값이나 고를 수 있었다. 이산 신호에서는 4편의 조건, "구간 안에 정수 번 회전"을 만족하는 주파수만 쓴다. 구간 길이가 \( NT_s \)이므로</p>
+      <div class="math">\[ \omega = \frac{2\pi k}{N T_s}, \qquad k = 0, 1, 2, \cdots, N-1 \]</div>
+      <p>이 값을 프로브에 넣으면 \( \omega\cdot nT_s = 2\pi kn/N \)이 되어 \( T_s \)가 사라진다. 이렇게 얻은 식이 <strong>이산 푸리에 변환</strong>(DFT, Discrete Fourier Transform)이다.</p>
+      <div class="math">\[ X[k] = \sum_{n=0}^{N-1} x[n]\cdot e^{-i\frac{2\pi}{N}kn}, \qquad k = 0, 1, 2, \cdots, N-1 \]</div>
+      <dl class="kv">
+        <dt>\( x[n] \)</dt><dd>입력. \( n \)번째 표본</dd>
+        <dt>\( X[k] \)</dt><dd>출력. \( k \)번째 주파수 성분, 복소수 하나</dd>
+        <dt>\( k \)</dt><dd>주파수 번호(bin). 구간 \( N \)개 표본 안에서 프로브가 도는 바퀴 수</dd>
+        <dt>\( N \)</dt><dd>표본 수 = 구간 길이</dd>
+      </dl>
+      <p>\( k \)번 주파수의 실제 값은 \( f_k = k\,f_s/N \) Hz이다. 이웃한 bin 사이 간격 \( f_s/N \)을 <strong>주파수 해상도</strong>라고 한다. 예를 들어 \( f_s = 48 \) kHz에서 \( N = 1024 \)개를 쓰면 해상도는 약 46.9 Hz이다. 더 촘촘하게 보려면 더 긴 구간이 필요하다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>fs</th><th>N</th><th>구간 길이</th><th>해상도 fs / N</th></tr></thead>
+        <tbody>
+          <tr><td class="n">16 kHz</td><td class="n">512</td><td class="n">32 ms</td><td class="n">31.3 Hz</td></tr>
+          <tr><td class="n">48 kHz</td><td class="n">1024</td><td class="n">21.3 ms</td><td class="n">46.9 Hz</td></tr>
+          <tr><td class="n">48 kHz</td><td class="n">4096</td><td class="n">85.3 ms</td><td class="n">11.7 Hz</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>이산화 이후의 직교성</h2>
+      <p>적분을 합으로 바꿨으니 4편의 \( \chi_1, \chi_2 \)도 합으로 바뀐다. 직교성이 여전히 성립하는지 확인해야 한다.</p>
+      <div class="math">\[ \chi_1 \to \sum_{n=0}^{N-1} e^{i(\omega_k-\omega)nT_s}, \qquad \chi_2 \to \sum_{n=0}^{N-1} e^{-i(\omega_k+\omega)nT_s} \]</div>
+      <h3>Case 1: \( \omega_k = \omega \)</h3>
+      <div class="math">\[ \chi_1 = \sum_{n=0}^{N-1} e^{i\cdot 0\cdot nT_s} = \sum_{n=0}^{N-1} 1 = N \]</div>
+      <p>회전이 멈춘 성분은 \( N \)개의 1이 더해져 \( N \)이 된다. 연속 시간의 \( T \)가 표본 수 \( N \)으로 바뀌었다.</p>
+      <h3>Case 2: \( \omega_k \neq \omega \)</h3>
+      <p>\( r = e^{i(\omega_k-\omega)T_s} \)로 두면 \( \chi_1 \)은 공비 \( r \)인 등비수열의 합이다. \( r \neq 1 \)이므로</p>
+      <div class="math">\[ \chi_1 = \sum_{n=0}^{N-1} r^n = \frac{1 - r^N}{1 - r} = \frac{1 - e^{i(\omega_k-\omega)NT_s}}{1 - e^{i(\omega_k-\omega)T_s}} \]</div>
+      <p>두 주파수 모두 \( 2\pi/(NT_s) \)의 정수배이므로 \( (\omega_k-\omega)NT_s \)는 \( 2\pi \)의 정수배이고, \( e^{i\cdot 2\pi m} = 1 \)이 되어 분자가 0이다.</p>
+      <div class="math">\[ \chi_1 = \frac{1 - 1}{1 - e^{i(\omega_k-\omega)T_s}} = 0 \]</div>
+      <p>\( \chi_2 \)도 같은 이유로 0이다. 즉 이산화한 뒤에도 프로브와 같은 주파수만 남고 나머지는 0이 되는 직교성이 그대로 유지된다. 연속 시간의 적분이 \( N \)개의 합으로 바뀌었을 뿐 원리는 4편과 같다.</p>
+      <div class="note warn"><b>주의</b>이 결과는 성분의 주파수가 정확히 bin 위에 있을 때의 이야기이다. 실제 신호의 주파수가 두 bin 사이에 있으면 \( r^N \neq 1 \)이 되어 이웃 bin들로 에너지가 번진다. 이를 스펙트럼 누설(leakage)이라 하며, 9편의 윈도우가 이 문제를 줄이는 도구이다.</div>
+
+      <h2>실수 신호의 대칭</h2>
+      <p>\( k \)는 0부터 \( N-1 \)까지인데, 5편에서 표현할 수 있는 최대 주파수는 \( f_s/2 \), 즉 \( k = N/2 \)였다. 그 위의 bin은 무엇일까. \( k \) 대신 \( N-k \)를 넣으면</p>
+      <div class="math">\[ e^{-i\frac{2\pi}{N}(N-k)n} = e^{-i2\pi n}\cdot e^{i\frac{2\pi}{N}kn} = e^{+i\frac{2\pi}{N}kn} \]</div>
+      <p>\( N-k \)번 프로브는 \( k \)번 프로브와 같은 속도로 반대 방향으로 도는 회전, 곧 음의 주파수이다. 4편에서 실수 정현파는 반대 방향 두 회전의 합이었으므로, 실수 신호의 DFT는 \( X[N-k] = \overline{X[k]} \)로 대칭이다. 그래서 실수 신호는 \( k = 0 \)부터 \( N/2 \)까지만 보면 충분하고, NumPy의 <code>rfft</code>가 이 절반만 계산해 준다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 560 300" role="img" aria-label="N = 32 DFT 크기"><path class="g-l" d="M40.0 40V264M103.0 40V264M166.0 40V264M229.0 40V264M292.0 40V264M355.0 40V264M418.0 40V264M481.0 40V264M544.0 40V264M40 40.0H544M40 84.8H544M40 129.6H544M40 174.4H544M40 219.2H544M40 264.0H544"/><path class="s-ax" d="M40 264H544"/><path class="s-run" style="stroke-width:6.0" d="M47.9 264V264.0"/><circle class="f-c" cx="47.9" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M63.6 264V264.0"/><circle class="f-c" cx="63.6" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M79.4 264V264.0"/><circle class="f-c" cx="79.4" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M95.1 264V264.0"/><circle class="f-c" cx="95.1" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M110.9 264V57.9"/><circle class="f-c" cx="110.9" cy="57.9" r="4"/><path class="s-run" style="stroke-width:6.0" d="M126.6 264V264.0"/><circle class="f-c" cx="126.6" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M142.4 264V264.0"/><circle class="f-c" cx="142.4" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M158.1 264V264.0"/><circle class="f-c" cx="158.1" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M173.9 264V264.0"/><circle class="f-c" cx="173.9" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M189.6 264V264.0"/><circle class="f-c" cx="189.6" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M205.4 264V161.0"/><circle class="f-c" cx="205.4" cy="161.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M221.1 264V264.0"/><circle class="f-c" cx="221.1" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M236.9 264V264.0"/><circle class="f-c" cx="236.9" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M252.6 264V264.0"/><circle class="f-c" cx="252.6" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M268.4 264V264.0"/><circle class="f-c" cx="268.4" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M284.1 264V264.0"/><circle class="f-c" cx="284.1" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M299.9 264V264.0"/><circle class="f-c" cx="299.9" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M315.6 264V264.0"/><circle class="f-c" cx="315.6" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M331.4 264V264.0"/><circle class="f-c" cx="331.4" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M347.1 264V264.0"/><circle class="f-c" cx="347.1" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M362.9 264V264.0"/><circle class="f-c" cx="362.9" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M378.6 264V264.0"/><circle class="f-c" cx="378.6" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M394.4 264V161.0"/><circle class="f-c" cx="394.4" cy="161.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M410.1 264V264.0"/><circle class="f-c" cx="410.1" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M425.9 264V264.0"/><circle class="f-c" cx="425.9" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M441.6 264V264.0"/><circle class="f-c" cx="441.6" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M457.4 264V264.0"/><circle class="f-c" cx="457.4" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M473.1 264V264.0"/><circle class="f-c" cx="473.1" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M488.9 264V57.9"/><circle class="f-c" cx="488.9" cy="57.9" r="4"/><path class="s-run" style="stroke-width:6.0" d="M504.6 264V264.0"/><circle class="f-c" cx="504.6" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M520.4 264V264.0"/><circle class="f-c" cx="520.4" cy="264.0" r="4"/><path class="s-run" style="stroke-width:6.0" d="M536.1 264V264.0"/><circle class="f-c" cx="536.1" cy="264.0" r="4"/><text class="t-c" x="40" y="24">|X[k]|</text><text class="t-lb" x="540" y="288" text-anchor="end">k = 0 … 31</text></svg></div>
+        <figcaption>N = 32, 진폭 1인 k = 4 성분과 진폭 0.5인 k = 10 성분의 |X[k]|. k = 28, 22에 대칭인 짝이 나타남</figcaption>
+      </figure>
+
+      <h2>복잡도 문제</h2>
+      <p>DFT 식을 그대로 계산하면 \( X[k] \) 하나에 곱셈과 덧셈이 \( N \)번 필요하다. 주파수 \( N \)개를 모두 구하려면 \( N^2 \)번이다.</p>
+      <div class="math">\[ X[k] = \sum_{n=0}^{N-1} x[n]\cdot e^{-i\frac{2\pi}{N}kn} \;\Rightarrow\; N \times N = O(N^2) \]</div>
+      <p>1초짜리 48 kHz 오디오 전체를 한 번에 변환하면 \( 48000^2 \approx 2.3\times 10^9 \)번의 복소수 연산이 필요하다. 9편의 STFT처럼 짧은 구간을 수천 번 변환해야 하는 경우에는 더 심각해진다. 시간이 너무 오래 걸리므로 빠른 계산 방법이 필요하고, 그것이 다음 편의 FFT이다.</p>
+      <pre><code class="language-python">import numpy as np
+
+def dft(x):
+    N = len(x)
+    n = np.arange(N)
+    k = n.reshape(-1, 1)
+    return (x * np.exp(-2j * np.pi * k * n / N)).sum(axis=1)   # N × N 연산
+
+N = 32
+n = np.arange(N)
+x = np.cos(2*np.pi*4*n/N) + 0.5*np.cos(2*np.pi*10*n/N)
+
+X = dft(x)
+np.allclose(X, np.fft.fft(x))          # True
+np.round(np.abs(X), 1)[[4, 10, 22, 28]] # [16.  8.  8. 16.] = N/2 · 진폭, 대칭 짝</code></pre>
+
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/dsp/05-sampling.html"><span>이전</span><b>샘플링 &amp; 에일리어싱</b></a>
+    <a class="all" href="/blog/dsp/">목차</a>
+    <a class="next" href="/blog/dsp/07-fft.html"><span>다음</span><b>FFT</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+</body>
+</html>
