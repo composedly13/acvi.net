@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>신호처리 세미나 — acvi</title>
-<meta name="description" content="신호처리 세미나 — 표본화 · 필터 · 스펙트럼 분석, 소리 · 진동 계측 신호 처리 기초 강의 연재">
+<title>디지털 파형 주파수 분석 원리 — acvi</title>
+<meta name="description" content="디지털 파형 주파수 분석 원리 — 시간 축 파형에서 주파수 정보까지, 정현파부터 스펙트로그램 11편 연재">
 <link rel="canonical" href="https://acvi.net/blog/dsp/">
-<meta property="og:title" content="신호처리 세미나 — acvi">
-<meta property="og:description" content="신호처리 세미나 — 표본화 · 필터 · 스펙트럼 분석, 소리 · 진동 계측 신호 처리 기초 강의 연재">
+<meta property="og:title" content="디지털 파형 주파수 분석 원리 — acvi">
+<meta property="og:description" content="디지털 파형 주파수 분석 원리 — 시간 축 파형에서 주파수 정보까지, 정현파부터 스펙트로그램 11편 연재">
 <meta property="og:url" content="https://acvi.net/blog/dsp/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
@@ -43,23 +43,24 @@
 
 <main id="main" class="wrap">
 
-  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><span aria-current="page">신호처리 세미나</span></nav>
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><span aria-current="page">디지털 파형 주파수 분석 원리</span></nav>
 
   <section class="bhero">
-    <p class="kicker">연재 · 2026.12 —</p>
-    <h1>신호처리 세미나</h1>
-    <p class="desc">표본화 · 필터 · 스펙트럼 분석, 소리 · 진동 계측 신호 처리 기초 강의</p>
-    <dl class="meta"><div><dt>회차</dt><dd>01강</dd></div><div><dt>형식</dt><dd>강의 노트 · 영상 · 코드</dd></div><div><dt>실습</dt><dd>Python · NumPy</dd></div><div><dt>대상 신호</dt><dd>소리 · 진동</dd></div></dl>
+    <p class="kicker">연재 · 신호 처리 · 2026.08 —</p>
+    <h1>디지털 파형 주파수 분석 원리</h1>
+    <p class="desc">시간 축 파형에서 주파수 정보까지, 정현파부터 스펙트로그램</p>
+    <dl class="meta"><div><dt>구성</dt><dd>11편 · 머리말</dd></div><div><dt>공개</dt><dd>1편</dd></div><div><dt>선행 지식</dt><dd>삼각함수 · 미적분 기초</dd></div><div><dt>처음 게시</dt><dd><a href="https://youn4.tistory.com/" target="_blank" rel="noopener">youn4.tistory.com</a></dd></div></dl>
   </section>
 
   <section class="band" aria-labelledby="eps-h">
-    <div class="sh"><h2 id="eps-h"><span class="no" aria-hidden="true">01</span>회차</h2><p class="sh-r">1강부터</p></div>
-    <!-- 새 회차: 맨 아래에 한 줄 추가, 위 '회차' 숫자도 고침 -->
+    <div class="sh"><h2 id="eps-h"><span class="no" aria-hidden="true">01</span>목차</h2><p class="sh-r">1편부터</p></div>
+    <!-- 새 편 공개: 해당 '예정' 줄을 링크 줄(위 형식)로 바꾸고 위 '공개' 숫자도 고침 -->
     <ol class="eps">
-      <li><a href="/blog/dsp/01-sampling.html"><span class="no">01강</span><span class="t"><b>표본화와 앨리어싱</b><span>나이퀴스트 조건 · 접힘 주파수 · NumPy 실습</span></span><time datetime="2026-12-07">2026.12.07</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+      <li><a href="/blog/dsp/00-preface.html"><span class="no">머리말</span><span class="t"><b>머리말 &amp; 목차</b><span>연재 구성 · 11편 목차</span></span><time datetime="2026-08-21">2026.08.21</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+      <li><a href="/blog/dsp/01-sinusoid.html"><span class="no">01편</span><span class="t"><b>정현파 &amp; 복합파</b><span>파형 용어 · 정현파의 요소 · 복합파의 합성</span></span><time datetime="2026-08-21">2026.08.21</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+      <li class="plan"><div><span class="no">02편</span><span class="t"><b>회전과 진동 &amp; 오일러 공식</b></span><span class="st">예정</span></div></li><li class="plan"><div><span class="no">03편</span><span class="t"><b>직교성</b></span><span class="st">예정</span></div></li><li class="plan"><div><span class="no">04편</span><span class="t"><b>푸리에 급수와 변환</b></span><span class="st">예정</span></div></li><li class="plan"><div><span class="no">05편</span><span class="t"><b>샘플링 &amp; 에일리어싱</b></span><span class="st">예정</span></div></li><li class="plan"><div><span class="no">06편</span><span class="t"><b>DFT</b></span><span class="st">예정</span></div></li><li class="plan"><div><span class="no">07편</span><span class="t"><b>FFT</b></span><span class="st">예정</span></div></li><li class="plan"><div><span class="no">08편</span><span class="t"><b>스펙트럼</b></span><span class="st">예정</span></div></li><li class="plan"><div><span class="no">09편</span><span class="t"><b>STFT</b></span><span class="st">예정</span></div></li><li class="plan"><div><span class="no">10편</span><span class="t"><b>OLA &amp; COLA</b></span><span class="st">예정</span></div></li><li class="plan"><div><span class="no">11편</span><span class="t"><b>스펙트로그램</b></span><span class="st">예정</span></div></li>
     </ol>
   </section>
-
 
 </main>
 

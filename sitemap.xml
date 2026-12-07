@@ -8,5 +8,6 @@
   <url><loc>https://acvi.net/projects/aitkoo.html</loc></url>
   <url><loc>https://acvi.net/blog/</loc></url>
   <url><loc>https://acvi.net/blog/dsp/</loc></url>
-  <url><loc>https://acvi.net/blog/dsp/01-sampling.html</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/00-preface.html</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/01-sinusoid.html</loc></url>
 </urlset>
