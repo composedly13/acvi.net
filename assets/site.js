@@ -147,9 +147,14 @@
   /* ---------- 소리 계측 시연: 마이크 입력을 기기 안에서만 처리 ---------- */
   function live() {
     var box = document.querySelector('.live');
-    if (!box || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !(window.AudioContext || window.webkitAudioContext)) return;
+    if (!box) return;
+    var btn = box.querySelector('.mic'), note = box.querySelector('.live-note');
+    // 버튼은 항상 보임. 쓸 수 없는 환경이면 비활성 + 이유 표시(브라우저는 https · localhost에서만 마이크 허용)
+    function off(why) { btn.disabled = true; if (note) note.textContent = why; }
+    if (window.isSecureContext === false) return off('보안 연결(https)에서만 마이크 사용 가능');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !(window.AudioContext || window.webkitAudioContext)) return off('이 브라우저 마이크 입력 미지원');
     box.classList.add('on');
-    var cv = box.querySelector('canvas'), g = cv.getContext('2d'), btn = box.querySelector('.mic');
+    var cv = box.querySelector('canvas'), g = cv.getContext('2d');
     var hz = box.querySelector('[data-m=hz]'), db = box.querySelector('[data-m=db]');
     var ac, an, stream, raf, td, fd, N = 2048;
     function size() { var r = window.devicePixelRatio || 1; cv.width = cv.clientWidth * r; cv.height = cv.clientHeight * r; g.setTransform(r, 0, 0, r, 0, 0); }
@@ -180,7 +185,7 @@
         ac.createMediaStreamSource(s).connect(an);
         td = new Float32Array(N); fd = new Float32Array(an.frequencyBinCount);
         box.classList.add('listening'); size(); btn.textContent = '마이크 끄기'; frame();
-      }).catch(function () { btn.textContent = '마이크 사용 불가'; btn.disabled = true; });
+      }).catch(function () { if (note) note.textContent = '마이크 권한 없음 · 브라우저 설정에서 허용 후 다시 시도'; });
     });
     window.addEventListener('resize', function () { if (ac) size(); });
   }
