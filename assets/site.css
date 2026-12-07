@@ -66,7 +66,7 @@ img{display:block;max-width:100%;height:auto}
 .menu-btn[aria-expanded="true"] svg path{d:path("M5 5l10 10M15 5 5 15")}
 
 /* ---------- 첫 화면: XY 계측 화면 ---------- */
-.hero{position:relative;background-color:var(--deep);background-image:linear-gradient(var(--grat) 1px,transparent 1px),linear-gradient(90deg,var(--grat) 1px,transparent 1px);background-size:64px 64px;background-position:center -1px;border-bottom:1px solid var(--line)}
+.hero{position:relative;background-color:var(--deep);background-image:linear-gradient(var(--grat) 1px,transparent 1px),linear-gradient(90deg,var(--grat) 1px,transparent 1px);background-size:64px 64px;background-position:center -1px;border-bottom:1px solid var(--line);overflow-x:clip}
 .hero-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(500px,100%),1fr));gap:32px 64px;align-items:center;--hero-pad:clamp(40px,calc((100svh - 820px) / 2),88px);padding-top:var(--hero-pad);padding-bottom:var(--hero-pad)}
 .hero-text{display:flex;flex-direction:column;gap:36px}
 .hero-lbl{display:flex;flex-wrap:wrap;gap:8px 24px;font-family:var(--mono);font-size:13px;color:var(--cyan)}
