@@ -1,4 +1,4 @@
-/* acvi 연재 — 글 페이지 동작: 목차, 수식(KaTeX), 코드 색(highlight.js), 강의 영상 불러오기.
+/* acvi 연재 — 글 페이지 동작: 목차, 수식(KaTeX), 코드 색(highlight.js), 
    JS 없어도 본문 · 그림 · 코드 그대로 읽힘(수식은 원문 TeX로 표시). */
 (function () {
   'use strict';
@@ -50,25 +50,4 @@
     toc.closest('.toc').hidden = true;
   }
 
-  /* ---------- 강의 영상: <div class="video" data-yt="영상ID"> — 누를 때만 YouTube 불러옴 ---------- */
-  [].forEach.call(document.querySelectorAll('.video[data-yt]'), function (box) {
-    var id = box.getAttribute('data-yt'), title = box.getAttribute('data-title') || '강의 영상';
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'video-play';
-    btn.setAttribute('aria-label', title + ' 재생');
-    btn.style.backgroundImage = 'linear-gradient(rgba(7,13,26,.55),rgba(7,13,26,.55)),url(https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg)';
-    btn.innerHTML = '<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34"/><path d="M29 24v24l20-12z" fill="#4FE3D6" stroke="none"/></svg><span>' + title.replace(/[<>&]/g, '') + '</span>';
-    btn.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
-      f.title = title;
-      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      box.replaceChild(f, btn);
-    });
-    var fb = box.querySelector('a');
-    if (fb) box.removeChild(fb);
-    box.appendChild(btn);
-  });
 })();

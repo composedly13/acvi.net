@@ -1,5 +1,5 @@
 /* acvi — 동작 전용. 없어도 내용은 전부 보임(첫 화면 계측 화면은 정적 SVG로 표시).
-   메뉴 펼침, 첫 화면 측정 커서, 프로젝트 신호별 보기, 소리 계측 시연, 문의 메일 작성, 나타나기. */
+   메뉴 펼침, 첫 화면 측정 커서, 프로젝트 신호별 보기, 소리 계측 시연, 문의 메일 작성, 나타나기, 영상 불러오기. */
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
@@ -13,6 +13,7 @@
     live();
     ask();
     reveal();
+    videos();
   });
 
   /* ---------- 메뉴(좁은 화면) ---------- */
@@ -209,5 +210,34 @@
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- 영상: <div class="video" data-yt="영상ID" data-title="제목"> — 누를 때만 YouTube 불러옴(홈 · 연재 글 공용) ---------- */
+  function videos() {
+    [].forEach.call(document.querySelectorAll('.video[data-yt]'), function (box) {
+      var id = box.getAttribute('data-yt'), title = box.getAttribute('data-title') || '영상';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'video-play';
+      btn.setAttribute('aria-label', title + ' 재생');
+      var shade = 'linear-gradient(rgba(7,13,26,.55),rgba(7,13,26,.55)),', ytimg = 'https://i.ytimg.com/vi/' + encodeURIComponent(id);
+      btn.style.backgroundImage = shade + 'url(' + ytimg + '/hqdefault.jpg)';
+      /* 16:9 고해상도 표지가 있으면 그것으로(없으면 YouTube가 120px 빈 그림을 줌) */
+      var hi = new Image();
+      hi.onload = function () { if (hi.naturalWidth > 120) btn.style.backgroundImage = shade + 'url(' + hi.src + ')'; };
+      hi.src = ytimg + '/maxresdefault.jpg';
+      btn.innerHTML = '<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34"/><path d="M29 24v24l20-12z" fill="#4FE3D6" stroke="none"/></svg><span>' + title.replace(/[<>&]/g, '') + '</span>';
+      btn.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+        f.title = title;
+        f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        box.replaceChild(f, btn);
+      });
+      var fb = box.querySelector('a');
+      if (fb) box.removeChild(fb);
+      box.appendChild(btn);
+    });
   }
 })();

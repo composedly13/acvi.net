@@ -37,6 +37,7 @@ https://acvi.net
 | `assets/img/<슬러그>/` | 프로젝트 이미지, 상장 `award.jpg` |
 | `blog/` | 연재(블로그). 아래 '연재 글 쓰기' |
 | `404.html`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `site.webmanifest`, `assets/img/icon-*.png`, `assets/img/og.png` | 기타. 404 = 커서가 궤적 밖에 있어 측정점 0. **쪽을 추가하면 `sitemap.xml`에도 한 줄 추가.** |
+| 방문 분석 | Cloudflare Web Analytics(쿠키 없음). 모든 쪽 `</body>` 바로 앞 한 줄(`_template.html` 두 틀에도 있음). **새 쪽에도 그 줄 넣기.** 보는 곳: Cloudflare 대시보드 → Web Analytics → acvi.net |
 | `CNAME` | `acvi.net` 도메인 연결. **지우면 도메인 연결 해제.** |
 
 소리 계측 시연: 마이크 소리는 방문자 기기 안에서만 처리, 저장 · 전송 없음. 문의 입력란은 서버 없이 방문자의 메일 앱에 내용을 채워 여는 방식.
@@ -85,7 +86,8 @@ https://acvi.net
 - 코드: `<pre><code class="language-python">…</code></pre>` (python · c · cpp · matlab · bash 등). 코드 안 `<`도 `&lt;`.
 - 상자: `<div class="note"><b>핵심</b>…</div>`, 주의는 `class="note warn"`. 표는 `<div class="tbl"><table>…`.
 - 그림 번호(`그림 1`)는 `figcaption` 순서대로 자동. 도식은 SVG를 `<div class="scr">` 안에 넣으면 계측 화면 판 위에 그려짐.
-- 강의 영상: YouTube에 올리고 `<div class="video" data-yt="영상ID">`. 누르기 전엔 YouTube를 불러오지 않음.
+- 홈 `영상`(03): 최신 장편 2편. 새 장편이 공개되면 `index.html` `#video`의 `<article class="vid">` 맨 앞에 하나 추가하고 맨 뒤 하나 삭제.
+- 장편 영상: 유튜브에 **공개된 뒤에** 글 본문(`<article class="prose">`) 맨 앞에 `_template.html`의 `<div class="lf">…</div>` 한 줄. 바꿀 값은 영상ID(`youtu.be/` 뒤) · 영상 제목 · 길이. 본문 칸 폭에 맞는 16:9, 누르기 전엔 YouTube를 불러오지 않음(표지 그림만).
 - 문장 금지 규칙은 사이트 문구(제목 · 요약 · 목록 · 메타)에만. 본문은 자유.
 
 ### 용량
