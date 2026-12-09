@@ -57,7 +57,12 @@
     btn.type = 'button';
     btn.className = 'video-play';
     btn.setAttribute('aria-label', title + ' 재생');
-    btn.style.backgroundImage = 'linear-gradient(rgba(7,13,26,.55),rgba(7,13,26,.55)),url(https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg)';
+    var shade = 'linear-gradient(rgba(7,13,26,.55),rgba(7,13,26,.55)),', ytimg = 'https://i.ytimg.com/vi/' + encodeURIComponent(id);
+    btn.style.backgroundImage = shade + 'url(' + ytimg + '/hqdefault.jpg)';
+    /* 16:9 고해상도 표지가 있으면 그것으로(없으면 YouTube가 120px 빈 그림을 줌) */
+    var hi = new Image();
+    hi.onload = function () { if (hi.naturalWidth > 120) btn.style.backgroundImage = shade + 'url(' + hi.src + ')'; };
+    hi.src = ytimg + '/maxresdefault.jpg';
     btn.innerHTML = '<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34"/><path d="M29 24v24l20-12z" fill="#4FE3D6" stroke="none"/></svg><span>' + title.replace(/[<>&]/g, '') + '</span>';
     btn.addEventListener('click', function () {
       var f = document.createElement('iframe');

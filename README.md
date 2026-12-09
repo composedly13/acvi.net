@@ -85,7 +85,7 @@ https://acvi.net
 - 코드: `<pre><code class="language-python">…</code></pre>` (python · c · cpp · matlab · bash 등). 코드 안 `<`도 `&lt;`.
 - 상자: `<div class="note"><b>핵심</b>…</div>`, 주의는 `class="note warn"`. 표는 `<div class="tbl"><table>…`.
 - 그림 번호(`그림 1`)는 `figcaption` 순서대로 자동. 도식은 SVG를 `<div class="scr">` 안에 넣으면 계측 화면 판 위에 그려짐.
-- 강의 영상: YouTube에 올리고 `<div class="video" data-yt="영상ID">`. 누르기 전엔 YouTube를 불러오지 않음.
+- 장편 영상: 유튜브에 **공개된 뒤에** 글 본문(`<article class="prose">`) 맨 앞에 `_template.html`의 `<div class="lf">…</div>` 한 줄. 바꿀 값은 영상ID(`youtu.be/` 뒤) · 영상 제목 · 길이. 본문 칸 폭에 맞는 16:9, 누르기 전엔 YouTube를 불러오지 않음(표지 그림만).
 - 문장 금지 규칙은 사이트 문구(제목 · 요약 · 목록 · 메타)에만. 본문은 자유.
 
 ### 용량
