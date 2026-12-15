@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transformer &amp; 미니 GPT — 오디오 언어 모델 원리 06편 — acvi</title>
+<meta name="description" content="오디오 언어 모델 원리 06편 — Transformer & 미니 GPT, 블록 하나를 쌓아 만드는 GPT">
+<link rel="canonical" href="https://acvi.net/blog/alm/06-transformer.html">
+<meta property="og:title" content="Transformer &amp; 미니 GPT — 오디오 언어 모델 원리 06편 — acvi">
+<meta property="og:description" content="오디오 언어 모델 원리 06편 — Transformer & 미니 GPT, 블록 하나를 쌓아 만드는 GPT">
+<meta property="og:url" content="https://acvi.net/blog/alm/06-transformer.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/alm/">오디오 언어 모델 원리</a><span aria-hidden="true">/</span><span aria-current="page">06편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">오디오 언어 모델 원리 · 06편</p>
+    <h1>Transformer &amp; 미니 GPT</h1>
+    <p class="desc">블록 하나를 쌓아 만드는 GPT</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-15">2026.12.15</time></dd></div><div><dt>주제</dt><dd>Transformer 블록 · 미니 GPT</dd></div><div><dt>실습</dt><dd>Python · PyTorch</dd></div><div><dt>앞 편</dt><dd><a href="/blog/alm/05-attention.html">Attention</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>앞 편까지 언어 모델의 부품을 하나씩 만들었다. 토큰과 임베딩(04편), 그리고 토큰들이 서로를 읽는 attention(05편). 이번 편에서는 이 부품들을 조립해 <em>Transformer</em> 블록을 완성하고, 블록을 쌓아 실제로 글을 외우고 써 내는 작은 GPT를 만든다. 코드 60줄이고 노트북 CPU에서 1분 안에 돈다.</p>
+      <p>이 블록은 연재 끝까지 계속 등장한다. 소리 인코더도 이 블록을 쌓은 것이고(9 · 10편), 어댑터도 이 블록을 쓰기도 하며(12편), ALM의 머리인 언어 모델도 이 블록 수십 개다. 이번 편의 그림 한 장을 이해하면 이후의 구조도는 모두 이 그림의 변형으로 읽힌다.</p>
+
+      <h2>블록 한 장</h2>
+      <p>Transformer 블록은 두 단계로 이루어진다. <strong>attention으로 다른 토큰에서 정보를 모으고, MLP로 각 토큰을 혼자 가공한다.</strong> 이 블록을 \( N \)번 쌓는다. 작은 GPT-2는 12개, Qwen2.5-7B는 28개를 쌓았다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 560" role="img" aria-label="GPT 구조. 토큰 번호가 임베딩과 위치 정보를 거쳐 (T, d) 벡터가 되고, 정규화와 attention, 정규화와 MLP로 이루어진 블록을 N번 지난 뒤 선형층과 softmax로 다음 토큰 확률이 된다. 각 블록의 두 단계에는 잔차 연결이 있다"><rect class="s-ax" x="165.0" y="506" width="270" height="38" rx="3"/><text class="t-tx" x="300" y="530.0" text-anchor="middle">토큰 번호 (T개)</text><path class="s-win" d="M300 504V478M295 472L300 478L305 472"/><rect class="s-ax" x="165.0" y="440" width="270" height="38" rx="3"/><text class="t-tx" x="300" y="464.0" text-anchor="middle">임베딩 + 위치 정보</text><path class="s-win" d="M300 438V412M295 406L300 412L305 406"/><rect class="s-dash" x="125.0" y="100" width="350" height="308" rx="4"/><text class="t-p" x="469.0" y="400" text-anchor="end">× N 블록</text><rect class="s-ax" x="165.0" y="352" width="270" height="38" rx="3"/><text class="t-tx" x="300" y="376.0" text-anchor="middle">정규화 (Norm)</text><path class="s-win" d="M300 350V330M295 324L300 330L305 324"/><rect class="s-sig" x="165.0" y="292" width="270" height="38" rx="3"/><text class="t-c" x="300" y="316.0" text-anchor="middle">Attention · 토큰끼리 정보 교환</text><circle class="s-win" cx="300" cy="270" r="10"/><text class="t-tx" x="300" y="275" text-anchor="middle">+</text><path class="s-win" d="M300 290V282M295 276L300 282L305 276"/><path class="s-sig" d="M145.0 402V270H288" opacity=".7"/><path class="s-sig" d="M300 412V402H145.0" opacity=".7"/><path class="s-win" d="M300 260V236M295 230L300 236L305 230"/><rect class="s-ax" x="165.0" y="198" width="270" height="38" rx="3"/><text class="t-tx" x="300" y="222.0" text-anchor="middle">정규화 (Norm)</text><path class="s-win" d="M300 196V178M295 172L300 178L305 172"/><rect class="s-sig" x="165.0" y="140" width="270" height="38" rx="3"/><text class="t-c" x="300" y="164.0" text-anchor="middle">MLP · 토큰마다 혼자 가공</text><circle class="s-win" cx="300" cy="118" r="10"/><text class="t-tx" x="300" y="123" text-anchor="middle">+</text><path class="s-win" d="M300 138V130M295 124L300 130L305 124"/><path class="s-sig" d="M145.0 248V118H288" opacity=".7"/><path class="s-sig" d="M300 252V248H145.0" opacity=".7"/><path class="s-win" d="M300 108V92M295 86L300 92L305 86"/><rect class="s-ax" x="165.0" y="54" width="270" height="38" rx="3"/><text class="t-tx" x="300" y="78.0" text-anchor="middle">정규화 → 선형층 → softmax</text><path class="s-win" d="M300 52V30M295 24L300 30L305 24"/><text class="t-c" x="300" y="22" text-anchor="middle">다음 토큰 확률 (T × 어휘 수)</text><text class="t-lb" x="483.0" y="529">(T)</text><text class="t-lb" x="483.0" y="463">(T, d)</text><text class="t-lb" x="483.0" y="375">(T, d)</text><text class="t-lb" x="483.0" y="315">(T, d)</text><text class="t-lb" x="483.0" y="221">(T, d)</text><text class="t-lb" x="483.0" y="163">(T, 4d) → (T, d)</text><text class="t-lb" x="483.0" y="77">(T, 어휘 수)</text><text class="t-c" x="131.0" y="200" text-anchor="end" opacity=".9">잔차</text></svg></div>
+        <figcaption>GPT의 구조. 아래에서 위로 읽는다. 오른쪽은 각 단계를 지난 뒤의 모양이다. 블록 안의 두 단계마다 입력을 그대로 건너 보내 더하는 잔차 연결(왼쪽 선)이 있다</figcaption>
+      </figure>
+      <p>그림에서 꼭 잡을 것이 네 가지 있다.</p>
+      <h3>모양이 끝까지 (T, d)다</h3>
+      <p>임베딩을 지난 뒤부터 블록을 몇 개 지나든 모양은 토큰 수 \( T \) × 벡터 길이 \( d \) 그대로다. 블록은 토큰마다 벡터 하나를 받아 같은 길이의 벡터 하나를 낸다. 그래서 입력이 글의 임베딩이든 소리에서 온 벡터든, 모양만 \( (T, d) \)로 맞으면 블록은 그대로 돌아간다. 11편에서 소리를 언어 모델에 붙일 때 가장 중요한 성질이다.</p>
+      <h3>잔차 연결은 고속도로다</h3>
+      <p>각 단계는 입력을 새 값으로 덮어쓰지 않는다. 입력에 <strong>수정분만 더한다</strong>(\( x \leftarrow x + \mathrm{Attention}(x) \)). 그림 왼쪽의 선이 입력을 그대로 건너 보내는 길, <em>잔차 연결</em>이다. 이 길이 있으면 역전파 때 기울기가 수십 개 층을 곱셈으로 하나하나 통과하지 않고 이 길로 바로 흘러갈 수 있다. 층을 깊게 쌓아도 학습이 되는 이유다. 또 각 층은 "전체를 다시 만들기"가 아니라 "조금 고치기"만 하면 되므로, 앞 층이 알아낸 정보를 잃지 않는다.</p>
+      <h3>정규화는 크기를 고르게 맞춘다</h3>
+      <p>층을 지날 때마다 벡터의 크기가 들쑥날쑥해지면 학습이 불안정해진다. 그래서 각 단계에 들어가기 전에 토큰 벡터마다 크기를 일정하게 맞춘다. 이것이 <em>정규화</em>(LayerNorm)다. 현대 언어 모델은 더 단순한 RMSNorm을 쓰고, 그림처럼 각 단계의 입구에 둔다(pre-norm).</p>
+      <h3>MLP는 토큰마다 혼자 생각하는 자리다</h3>
+      <p>MLP는 03편의 기본 골격 그대로, 선형층 → 활성화 → 선형층이다. 벡터 길이를 4배로 늘렸다가 다시 줄인다(현대 모델은 SwiGLU라는 변형을 쓴다). attention과 달리 토큰끼리 섞지 않고, 토큰마다 따로 같은 계산을 한다. 모델 가중치의 약 3분의 2가 여기에 있고, "파리는 프랑스의 수도" 같은 사실 지식이 주로 여기에 저장된다고 보는 것이 일반적이다. 역할을 나누면, attention은 <strong>누구에게서 정보를 가져올지</strong>, MLP는 <strong>가져온 정보로 무엇을 할지</strong>를 맡는다.</p>
+
+      <h2>직접 짜 보는 미니 GPT</h2>
+      <p>아래는 위 그림을 그대로 옮긴 코드다. <code>Block</code>이 그림의 점선 상자 하나, <code>MiniGPT</code>가 그림 전체다. 학습 데이터는 짧은 문장 네 개를 반복한 글이고, 글자 하나를 토큰 하나로 쓴다.</p>
+      <pre><code class="language-python">import torch, torch.nn as nn, torch.nn.functional as F
+
+class Block(nn.Module):
+    def __init__(self, d, n_head):
+        super().__init__()
+        self.n_head = n_head
+        self.norm1, self.norm2 = nn.LayerNorm(d), nn.LayerNorm(d)
+        self.qkv = nn.Linear(d, 3 * d)       # q, k, v를 한 번에 만든다
+        self.proj = nn.Linear(d, d)          # head들을 합친 뒤 섞기
+        self.mlp = nn.Sequential(nn.Linear(d, 4 * d), nn.GELU(), nn.Linear(4 * d, d))
+
+    def attn(self, x):                       # x: (B, T, d)
+        B, T, d = x.shape
+        q, k, v = self.qkv(x).split(d, dim=-1)
+        # (B, T, d) -&gt; (B, head, T, d/head): head마다 따로 attention
+        q, k, v = [t.view(B, T, self.n_head, -1).transpose(1, 2) for t in (q, k, v)]
+        y = F.scaled_dot_product_attention(q, k, v, is_causal=True)  # 05편의 한 줄 수식
+        return self.proj(y.transpose(1, 2).reshape(B, T, d))
+
+    def forward(self, x):
+        x = x + self.attn(self.norm1(x))     # 정보 교환 + 잔차
+        x = x + self.mlp(self.norm2(x))      # 개별 가공 + 잔차
+        return x
+
+class MiniGPT(nn.Module):
+    def __init__(self, vocab, d=128, n_head=4, n_layer=4, max_len=256):
+        super().__init__()
+        self.tok = nn.Embedding(vocab, d)    # 04편의 임베딩 표
+        self.pos = nn.Embedding(max_len, d)  # 학습되는 위치 임베딩
+        self.blocks = nn.ModuleList([Block(d, n_head) for _ in range(n_layer)])
+        self.norm, self.head = nn.LayerNorm(d), nn.Linear(d, vocab)
+
+    def forward(self, ids=None, embeds=None, targets=None):
+        x = self.tok(ids) if embeds is None else embeds        # 11편의 복선: 벡터를 직접 넣는 구멍
+        x = x + self.pos(torch.arange(x.shape[1]))
+        for blk in self.blocks:
+            x = blk(x)
+        logits = self.head(self.norm(x))                       # (B, T, vocab)
+        loss = None if targets is None else F.cross_entropy(
+            logits.reshape(-1, logits.shape[-1]), targets.reshape(-1), ignore_index=-100)
+        return logits, loss
+
+# 학습: 입력과 정답은 한 칸 밀린 관계 (04편)
+text = "개가 짖는다. 고양이가 운다. 개가 운다. 고양이가 짖지 않는다. " * 50
+chars = sorted(set(text)); stoi = {c: i for i, c in enumerate(chars)}
+data = torch.tensor([stoi[c] for c in text])
+model = MiniGPT(vocab=len(chars))
+opt = torch.optim.AdamW(model.parameters(), lr=3e-3)
+for step in range(300):
+    i = torch.randint(0, len(data) - 65, (16,))
+    x = torch.stack([data[j:j + 64] for j in i])
+    y = torch.stack([data[j + 1:j + 65] for j in i])
+    _, loss = model(x, targets=y)
+    opt.zero_grad(); loss.backward(); opt.step()
+    if step % 100 == 0: print(step, round(loss.item(), 3))
+
+# 생성: 하나씩 뽑아 뒤에 붙이기 (자기회귀)
+ids = torch.tensor([[stoi["개"]]])
+for _ in range(20):
+    logits, _ = model(ids)
+    nxt = torch.multinomial(F.softmax(logits[0, -1], dim=-1), 1)
+    ids = torch.cat([ids, nxt.view(1, 1)], dim=1)
+print("".join(chars[i] for i in ids[0]))</code></pre>
+      <p>실제로 돌려 보면 손실이 2.8 안팎에서 시작한다. 이 글에 나오는 글자(빈칸과 마침표 포함)가 13종류이므로, 아무것도 모르는 모델의 손실은 \( \log 13 \approx 2.6 \) 근처여야 한다(04편의 "첫 손실" 감각). 처음 가중치가 완전히 고르지는 않아 조금 높게 나온다. 손실은 25걸음 만에 0.35, 100걸음 만에 0.03 아래로 떨어지고(노트북 CPU로 십수 초), 300걸음 뒤에는 "개"로 시작해 "개가 짖는다. 고양이가 운다." 같은 문장을 써 낸다. 네 문장을 외운 것이다.</p>
+      <h3>읽을 때 볼 줄</h3>
+      <ul>
+        <li><code>self.qkv = nn.Linear(d, 3 * d)</code>: 05편의 \( W_Q, W_K, W_V \) 세 행렬을 한 번에 만든다. 곱한 뒤 셋으로 나눈다.</li>
+        <li><code>.view(B, T, self.n_head, -1).transpose(1, 2)</code>: 벡터를 head 수만큼 조각내 head마다 따로 attention을 하게 한다(multi-head).</li>
+        <li><code>F.scaled_dot_product_attention(..., is_causal=True)</code>: 05편에서 직접 짠 attention 함수와 같은 일을 빠르게 한다. <code>is_causal=True</code>가 causal mask다.</li>
+        <li><code>forward</code>의 <code>embeds</code> 인자: 토큰 번호 대신 \( (B, T, d) \) 벡터를 직접 넣을 수 있게 뚫어 둔 구멍이다. Hugging Face 모델의 <code>inputs_embeds</code>가 정확히 이것이고, 11편에서 소리 벡터가 이 구멍으로 들어간다.</li>
+        <li><code>ignore_index=-100</code>: 정답이 −100인 위치는 손실에서 빠진다. 08편의 미세조정과 11편의 ALM에서 "질문이나 소리 부분은 맞히지 않아도 된다"고 표시하는 장치다.</li>
+      </ul>
+      <p>현대 언어 모델과의 차이는 부품 교체 수준이다. LayerNorm 대신 RMSNorm, GELU MLP 대신 SwiGLU, 학습되는 위치 임베딩 대신 RoPE(05편), 그리고 key와 value를 여러 query head가 나눠 쓰는 GQA. 구조의 뼈대는 그대로다. 미니 GPT와 70억 짜리 모델의 차이는 주로 크기와 데이터다.</p>
+
+      <h2>세 가지 Transformer</h2>
+      <p>같은 블록이라도 어떻게 가리고 어떻게 잇느냐에 따라 세 가지 모양이 나온다. ALM은 이 중 두 가지를 조립한 것이다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 270" role="img" aria-label="Transformer의 세 형태. 인코더만 있는 형태, 디코더만 있는 형태, 인코더와 디코더가 cross-attention으로 연결된 형태"><text class="t-tx" x="110" y="28" text-anchor="middle">인코더만</text><text class="t-lb" x="110" y="252" text-anchor="middle">BEATs · Whisper 인코더</text><rect class="s-ax" x="30" y="190" width="28" height="28" rx="2"/><rect class="s-ax" x="66" y="190" width="28" height="28" rx="2"/><rect class="s-ax" x="102" y="190" width="28" height="28" rx="2"/><rect class="s-ax" x="138" y="190" width="28" height="28" rx="2"/><rect class="s-ax" x="174" y="190" width="28" height="28" rx="2"/><rect class="s-win" x="30" y="70" width="28" height="28" rx="2"/><rect class="s-win" x="66" y="70" width="28" height="28" rx="2"/><rect class="s-win" x="102" y="70" width="28" height="28" rx="2"/><rect class="s-win" x="138" y="70" width="28" height="28" rx="2"/><rect class="s-win" x="174" y="70" width="28" height="28" rx="2"/><path class="s-dash" d="M44 188L44 100" opacity=".25"/><path class="s-dash" d="M44 188L80 100" opacity=".25"/><path class="s-dash" d="M44 188L116 100" opacity=".25"/><path class="s-dash" d="M44 188L152 100" opacity=".25"/><path class="s-dash" d="M44 188L188 100" opacity=".25"/><path class="s-dash" d="M80 188L44 100" opacity=".25"/><path class="s-dash" d="M80 188L80 100" opacity=".25"/><path class="s-dash" d="M80 188L116 100" opacity=".25"/><path class="s-dash" d="M80 188L152 100" opacity=".25"/><path class="s-dash" d="M80 188L188 100" opacity=".25"/><path class="s-dash" d="M116 188L44 100" opacity=".25"/><path class="s-dash" d="M116 188L80 100" opacity=".25"/><path class="s-dash" d="M116 188L116 100" opacity=".25"/><path class="s-dash" d="M116 188L152 100" opacity=".25"/><path class="s-dash" d="M116 188L188 100" opacity=".25"/><path class="s-dash" d="M152 188L44 100" opacity=".25"/><path class="s-dash" d="M152 188L80 100" opacity=".25"/><path class="s-dash" d="M152 188L116 100" opacity=".25"/><path class="s-dash" d="M152 188L152 100" opacity=".25"/><path class="s-dash" d="M152 188L188 100" opacity=".25"/><path class="s-dash" d="M188 188L44 100" opacity=".25"/><path class="s-dash" d="M188 188L80 100" opacity=".25"/><path class="s-dash" d="M188 188L116 100" opacity=".25"/><path class="s-dash" d="M188 188L152 100" opacity=".25"/><path class="s-dash" d="M188 188L188 100" opacity=".25"/><text class="t-tx" x="350" y="28" text-anchor="middle">디코더만</text><text class="t-lb" x="350" y="252" text-anchor="middle">GPT · Qwen · LLaMA</text><rect class="s-ax" x="270" y="190" width="28" height="28" rx="2"/><rect class="s-ax" x="306" y="190" width="28" height="28" rx="2"/><rect class="s-ax" x="342" y="190" width="28" height="28" rx="2"/><rect class="s-ax" x="378" y="190" width="28" height="28" rx="2"/><rect class="s-ax" x="414" y="190" width="28" height="28" rx="2"/><rect class="s-win" x="270" y="70" width="28" height="28" rx="2"/><rect class="s-win" x="306" y="70" width="28" height="28" rx="2"/><rect class="s-win" x="342" y="70" width="28" height="28" rx="2"/><rect class="s-win" x="378" y="70" width="28" height="28" rx="2"/><rect class="s-win" x="414" y="70" width="28" height="28" rx="2"/><path class="s-dash" d="M284 188L284 100" opacity=".35"/><path class="s-dash" d="M284 188L320 100" opacity=".35"/><path class="s-dash" d="M284 188L356 100" opacity=".35"/><path class="s-dash" d="M284 188L392 100" opacity=".35"/><path class="s-dash" d="M284 188L428 100" opacity=".35"/><path class="s-dash" d="M320 188L320 100" opacity=".35"/><path class="s-dash" d="M320 188L356 100" opacity=".35"/><path class="s-dash" d="M320 188L392 100" opacity=".35"/><path class="s-dash" d="M320 188L428 100" opacity=".35"/><path class="s-dash" d="M356 188L356 100" opacity=".35"/><path class="s-dash" d="M356 188L392 100" opacity=".35"/><path class="s-dash" d="M356 188L428 100" opacity=".35"/><path class="s-dash" d="M392 188L392 100" opacity=".35"/><path class="s-dash" d="M392 188L428 100" opacity=".35"/><path class="s-dash" d="M428 188L428 100" opacity=".35"/><text class="t-tx" x="590" y="28" text-anchor="middle">인코더-디코더</text><text class="t-lb" x="590" y="252" text-anchor="middle">Whisper 전체</text><rect class="s-ax" x="500" y="190" width="28" height="28" rx="2"/><rect class="s-ax" x="536" y="190" width="28" height="28" rx="2"/><rect class="s-ax" x="572" y="190" width="28" height="28" rx="2"/><rect class="s-win" x="600" y="190" width="28" height="28" rx="2"/><rect class="s-win" x="636" y="190" width="28" height="28" rx="2"/><rect class="s-win" x="672" y="190" width="28" height="28" rx="2"/><rect class="s-win" x="600" y="70" width="28" height="28" rx="2"/><rect class="s-win" x="636" y="70" width="28" height="28" rx="2"/><rect class="s-win" x="672" y="70" width="28" height="28" rx="2"/><rect class="s-ax" x="500" y="130" width="100" height="28" rx="2"/><text class="t-lb" x="550" y="149" text-anchor="middle">소리 벡터</text><path class="s-win" d="M514 188V160"/><path class="s-sig" d="M614 100L560 128" opacity=".6"/><path class="s-win" d="M550 188V160"/><path class="s-sig" d="M650 100L560 128" opacity=".6"/><path class="s-win" d="M586 188V160"/><path class="s-sig" d="M686 100L560 128" opacity=".6"/><text class="t-c" x="640" y="122">cross</text><path class="s-dash" d="M614 188L614 100" opacity=".35"/><path class="s-dash" d="M614 188L650 100" opacity=".35"/><path class="s-dash" d="M614 188L686 100" opacity=".35"/><path class="s-dash" d="M650 188L650 100" opacity=".35"/><path class="s-dash" d="M650 188L686 100" opacity=".35"/><path class="s-dash" d="M686 188L686 100" opacity=".35"/><path class="g-a" d="M240 40V230M480 40V230"/></svg></div>
+        <figcaption>세 가지 형태. 인코더만 있는 형태는 모든 토큰이 서로를 보고, 디코더만 있는 형태는 앞쪽만 본다. 인코더-디코더는 디코더가 cross-attention으로 인코더 출력에 질문한다</figcaption>
+      </figure>
+      <div class="tbl"><table>
+        <thead><tr><th>형태</th><th>가림</th><th>하는 일</th><th>소리 · ALM에서의 예</th></tr></thead>
+        <tbody>
+          <tr><td>인코더만</td><td>없음 (양방향)</td><td>입력 전체를 보고 위치마다 표현을 만듦</td><td>BEATs, AST, Whisper 인코더 = ALM의 귀</td></tr>
+          <tr><td>디코더만</td><td>causal</td><td>앞쪽만 보고 다음 토큰 생성</td><td>GPT, Qwen, LLaMA = ALM의 머리</td></tr>
+          <tr><td>인코더-디코더</td><td>디코더만 causal + cross-attention</td><td>디코더가 인코더 출력에 질문하며 생성</td><td>Whisper 전체</td></tr>
+        </tbody>
+      </table></div>
+      <p><em>cross-attention</em>은 05편의 attention에서 query만 디코더에서, key와 value는 인코더 출력에서 가져오는 것이다. 02편의 attention 디코더가 "지금 쓰는 글자에 맞는 소리가 어느 프레임에 있나?"를 매 글자마다 물었던 바로 그 장치다.</p>
+      <p>대부분의 ALM은 이렇게 생각하면 된다. <strong>Whisper에서 디코더를 떼어 내고, 그 자리에 거대한 디코더만 있는 언어 모델을 끼운다.</strong> 다만 cross-attention으로 질문하는 대신, 소리 벡터를 입력 줄의 앞에 그냥 붙여 넣는다. 그러면 언어 모델의 평범한 self-attention이 소리 토큰과 글 토큰을 구분 없이 함께 본다. 언어 모델의 구조를 하나도 고치지 않아도 된다는 것이 이 방식의 힘이다(11편).</p>
+
+      <h2>길이 제곱의 비용</h2>
+      <p>attention의 점수표는 \( T \times T \)다. 토큰이 2배면 점수표는 4배다. 이 비용이 ALM에서 얼마나 무거운지 01편의 프레임률로 계산해 보자.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>소리 길이</th><th>프레임률</th><th>토큰 수 T</th><th>점수표 칸 수 T² (head 하나, 층 하나)</th><th>30초 대비</th></tr></thead>
+        <tbody>
+          <tr><td>30초</td><td class="n">25 Hz</td><td class="n">750</td><td class="n">56만</td><td class="n">1배</td></tr>
+          <tr><td>5분</td><td class="n">25 Hz</td><td class="n">7,500</td><td class="n">5,600만</td><td class="n">100배</td></tr>
+          <tr><td>10분</td><td class="n">50 Hz (줄이지 않음)</td><td class="n">30,000</td><td class="n">9억</td><td class="n">1,600배</td></tr>
+        </tbody>
+      </table></div>
+      <p>길이는 20배인데 비용은 1,600배다. 7B 언어 모델이 학습 때 다룬 문맥 길이(보통 수천~수만 토큰)를 넘기거나 거의 채워, 질문을 쓸 자리도 부족해진다. 그래서 ALM은 어댑터에서 토큰을 줄이거나(12편), 소리를 구간으로 잘라 따로 처리하거나, 프레임률이 낮은 토큰(14편의 12.5Hz 코덱)을 쓴다. 긴 녹음을 다루는 ALM이 가장 먼저 부딪히는 벽이 이것이다.</p>
+
+      <h2>점검 질문</h2>
+      <p>먼저 답을 말로 해 본 뒤 펼쳐서 확인한다.</p>
+      <div class="qa"><details><summary><span>Q1</span>self-attention과 cross-attention의 Q, K, V는 각각 어디에서 오는가?</summary><div><p>self-attention은 Q, K, V 셋 모두 같은 줄(자기 자신)에서 만든다. cross-attention은 Q는 디코더(지금 쓰고 있는 글)에서, K와 V는 인코더 출력(소리)에서 만든다. 질문은 글이 던지고 답은 소리에서 가져온다.</p></div></details><details><summary><span>Q2</span>미니 GPT에서 임베딩 표를 거치지 않고 벡터를 직접 넣으려면 어느 줄을 바꿔야 하는가?</summary><div><p><code>x = self.tok(ids)</code> 한 줄이다. 위 코드는 이미 <code>embeds</code>를 받도록 바꿔 두었다. \( (B, T, d) \) 모양만 맞으면 나머지 블록은 그것이 글에서 왔는지 소리에서 왔는지 모른다. 글과 섞으려면 소리 벡터와 <code>self.tok(ids)</code>를 <code>torch.cat</code>으로 이어 붙여 넣으면 된다. 이것이 11편의 TinyALM이다.</p></div></details><details><summary><span>Q3</span>잔차 연결을 모두 없애면 28층 언어 모델은 어떻게 될까?</summary><div><p>기울기가 28개 층을 모두 곱셈으로 통과해야 해서 사라지거나 폭발하기 쉽고, 학습이 매우 불안정해진다. 또 각 층이 입력을 통째로 다시 만들어야 하므로 앞에서 알아낸 정보를 잃기 쉽다.</p></div></details><details><summary><span>Q4</span>d = 128, 4층인 미니 GPT의 블록 가중치는 대략 몇 개인가?</summary><div><p>블록 하나에 qkv \( 128 \times 384 \), proj \( 128 \times 128 \), MLP \( 128 \times 512 + 512 \times 128 \)으로 약 \( 12 \times 128^2 \approx 19.7 \)만 개다. 4개면 약 79만 개. 임베딩과 마지막 층을 더해도 80만 개 남짓이다.</p></div></details><details><summary><span>Q5</span>10분 소리를 50Hz 그대로(3만 개) 언어 모델에 넣으면 어떤 문제가 생기는가?</summary><div><p>점수표가 head 하나, 층 하나마다 9억 칸으로 30초의 1,600배 비용이다. 7B 언어 모델의 학습 문맥 길이를 넘기거나 거의 채워 질문이 들어갈 자리도 부족하다. 그래서 어댑터에서 줄이기, 구간 단위 처리, 낮은 프레임률의 토큰이 필요하다.</p></div></details></div>
+      <p>여기까지가 언어 모델의 구조다. 다음 편에서는 이 미니 GPT를 수십억 배 키우고 인터넷만 한 글을 읽히면 무슨 일이 일어나는지, 그리고 그 모델이 글을 쓸 때 다음 토큰을 어떻게 고르는지를 본다.</p>
+
+      <h2>자료</h2>
+      <ul class="files">
+        <li><a href="/blog/alm/files/minigpt.py">minigpt.py <span>이 편의 미니 GPT 전체 · PY</span></a></li>
+        <li><a href="/blog/alm/files/minigpt_def.py">minigpt_def.py <span>모델 정의만 · 11편에서 씀 · PY</span></a></li>
+      </ul>
+
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/alm/05-attention.html"><span>이전</span><b>Attention</b></a>
+    <a class="all" href="/blog/alm/">목차</a>
+    <a class="next" href="/blog/alm/07-pretraining.html"><span>다음</span><b>사전학습 &amp; 생성</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

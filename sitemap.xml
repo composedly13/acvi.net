@@ -20,4 +20,22 @@
   <url><loc>https://acvi.net/blog/dsp/09-stft.html</loc></url>
   <url><loc>https://acvi.net/blog/dsp/10-ola-cola.html</loc></url>
   <url><loc>https://acvi.net/blog/dsp/11-spectrogram.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/</loc></url>
+  <url><loc>https://acvi.net/blog/alm/00-preface.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/01-logmel.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/02-asr.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/03-neural-net.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/04-language-model.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/05-attention.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/06-transformer.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/07-pretraining.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/08-finetuning.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/09-ssl-encoder.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/10-whisper-clap.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/11-adapter.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/12-adapter-design.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/13-vq.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/14-codec.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/15-alm-listen.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/16-alm-speak-think.html</loc></url>
 </urlset>

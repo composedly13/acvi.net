@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뉴럴 코덱 — 오디오 언어 모델 원리 14편 — acvi</title>
+<meta name="description" content="오디오 언어 모델 원리 14편 — 뉴럴 코덱, 소리 단어로 말하는 모델의 부품">
+<link rel="canonical" href="https://acvi.net/blog/alm/14-codec.html">
+<meta property="og:title" content="뉴럴 코덱 — 오디오 언어 모델 원리 14편 — acvi">
+<meta property="og:description" content="오디오 언어 모델 원리 14편 — 뉴럴 코덱, 소리 단어로 말하는 모델의 부품">
+<meta property="og:url" content="https://acvi.net/blog/alm/14-codec.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/alm/">오디오 언어 모델 원리</a><span aria-hidden="true">/</span><span aria-current="page">14편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">오디오 언어 모델 원리 · 14편</p>
+    <h1>뉴럴 코덱</h1>
+    <p class="desc">소리 단어로 말하는 모델의 부품</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-15">2026.12.15</time></dd></div><div><dt>주제</dt><dd>뉴럴 코덱 · 의미/음향 토큰</dd></div><div><dt>실습</dt><dd>Python</dd></div><div><dt>앞 편</dt><dd><a href="/blog/alm/13-vq.html">이산 토큰</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>앞 편에서 벡터를 번호로 바꾸는 법(VQ)과, 코드북 여러 개로 오차를 차례로 줄이는 법(RVQ)을 익혔다. 이번 편은 그것으로 실제 소리를 토큰으로 바꾸는 <em>뉴럴 오디오 코덱</em>을 본다. 그다음 소리 토큰에는 성격이 다른 두 종류가 있다는 것, 프레임마다 여러 개씩 나오는 토큰을 언어 모델이 어떤 순서로 쓰는지, 그리고 ALM 설계자가 가장 먼저 따지는 숫자인 "초당 토큰 수"를 본다.</p>
+
+      <h2>뉴럴 코덱의 구조</h2>
+      <p>뉴럴 코덱은 <strong>오토인코더 한가운데에 RVQ를 끼운 것</strong>이다. 오토인코더는 입력을 작게 줄였다가(인코더) 다시 원래대로 되살리도록(디코더) 학습하는 신경망이다. 가운데의 작은 표현이 곧 압축된 소리다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 300" role="img" aria-label="뉴럴 코덱. 24kHz 파형을 합성곱 인코더가 320배 줄여 초당 75개 벡터로 만들고, RVQ가 프레임마다 코드북 8개의 번호로 바꾼다. 디코더는 번호에서 파형을 되살린다. 손실은 복원, 판별기, commitment 세 가지"><path class="s-sig" d="M24 110.0L26 111.0L28 111.0L30 108.0L32 107.2L34 110.0L36 113.5L38 115.2L40 107.7L42 99.0L44 110.0L46 123.3L48 112.3L50 100.6L52 106.4L54 110.0L56 113.5L58 120.6L60 107.9L62 93.1L64 110.0L66 126.0L68 112.3L70 101.1L72 106.2L74 110.0L76 113.8L78 116.0L80 107.7L82 102.9L84 110.0L86 114.5L88 111.4L90 108.7L92 109.1L94 110.0"/><text class="t-lb" x="24" y="160">24 kHz 파형</text><path class="s-win" d="M100 110H122M116 105L122 110L116 115"/><path class="s-ax" d="M124 60L224 85V135L124 160Z"/><text class="t-tx" x="170" y="106" text-anchor="middle">인코더</text><text class="t-lb" x="170" y="126" text-anchor="middle">×2·4·5·8</text><path class="s-win" d="M228 110H250M244 105L250 110L244 115"/><rect class="s-win" x="254" y="84" width="8" height="52" rx="1"/><rect class="s-win" x="266" y="84" width="8" height="52" rx="1"/><rect class="s-win" x="278" y="84" width="8" height="52" rx="1"/><rect class="s-win" x="290" y="84" width="8" height="52" rx="1"/><rect class="s-win" x="302" y="84" width="8" height="52" rx="1"/><rect class="s-win" x="314" y="84" width="8" height="52" rx="1"/><text class="t-lb" x="254" y="160">75 Hz 벡터</text><path class="s-win" d="M330 110H352M346 105L352 110L346 115"/><rect class="f-c" x="356" y="62" width="10" height="8" opacity="1.00"/><rect class="f-c" x="370" y="62" width="10" height="8" opacity="1.00"/><rect class="f-c" x="384" y="62" width="10" height="8" opacity="1.00"/><rect class="f-c" x="398" y="62" width="10" height="8" opacity="1.00"/><rect class="f-c" x="412" y="62" width="10" height="8" opacity="1.00"/><rect class="f-c" x="426" y="62" width="10" height="8" opacity="1.00"/><rect class="f-mi" x="356" y="74" width="10" height="8" opacity="0.81"/><rect class="f-mi" x="370" y="74" width="10" height="8" opacity="0.81"/><rect class="f-mi" x="384" y="74" width="10" height="8" opacity="0.81"/><rect class="f-mi" x="398" y="74" width="10" height="8" opacity="0.81"/><rect class="f-mi" x="412" y="74" width="10" height="8" opacity="0.81"/><rect class="f-mi" x="426" y="74" width="10" height="8" opacity="0.81"/><rect class="f-mi" x="356" y="86" width="10" height="8" opacity="0.72"/><rect class="f-mi" x="370" y="86" width="10" height="8" opacity="0.72"/><rect class="f-mi" x="384" y="86" width="10" height="8" opacity="0.72"/><rect class="f-mi" x="398" y="86" width="10" height="8" opacity="0.72"/><rect class="f-mi" x="412" y="86" width="10" height="8" opacity="0.72"/><rect class="f-mi" x="426" y="86" width="10" height="8" opacity="0.72"/><rect class="f-mi" x="356" y="98" width="10" height="8" opacity="0.63"/><rect class="f-mi" x="370" y="98" width="10" height="8" opacity="0.63"/><rect class="f-mi" x="384" y="98" width="10" height="8" opacity="0.63"/><rect class="f-mi" x="398" y="98" width="10" height="8" opacity="0.63"/><rect class="f-mi" x="412" y="98" width="10" height="8" opacity="0.63"/><rect class="f-mi" x="426" y="98" width="10" height="8" opacity="0.63"/><rect class="f-mi" x="356" y="110" width="10" height="8" opacity="0.54"/><rect class="f-mi" x="370" y="110" width="10" height="8" opacity="0.54"/><rect class="f-mi" x="384" y="110" width="10" height="8" opacity="0.54"/><rect class="f-mi" x="398" y="110" width="10" height="8" opacity="0.54"/><rect class="f-mi" x="412" y="110" width="10" height="8" opacity="0.54"/><rect class="f-mi" x="426" y="110" width="10" height="8" opacity="0.54"/><rect class="f-mi" x="356" y="122" width="10" height="8" opacity="0.45"/><rect class="f-mi" x="370" y="122" width="10" height="8" opacity="0.45"/><rect class="f-mi" x="384" y="122" width="10" height="8" opacity="0.45"/><rect class="f-mi" x="398" y="122" width="10" height="8" opacity="0.45"/><rect class="f-mi" x="412" y="122" width="10" height="8" opacity="0.45"/><rect class="f-mi" x="426" y="122" width="10" height="8" opacity="0.45"/><rect class="f-mi" x="356" y="134" width="10" height="8" opacity="0.36"/><rect class="f-mi" x="370" y="134" width="10" height="8" opacity="0.36"/><rect class="f-mi" x="384" y="134" width="10" height="8" opacity="0.36"/><rect class="f-mi" x="398" y="134" width="10" height="8" opacity="0.36"/><rect class="f-mi" x="412" y="134" width="10" height="8" opacity="0.36"/><rect class="f-mi" x="426" y="134" width="10" height="8" opacity="0.36"/><rect class="f-mi" x="356" y="146" width="10" height="8" opacity="0.27"/><rect class="f-mi" x="370" y="146" width="10" height="8" opacity="0.27"/><rect class="f-mi" x="384" y="146" width="10" height="8" opacity="0.27"/><rect class="f-mi" x="398" y="146" width="10" height="8" opacity="0.27"/><rect class="f-mi" x="412" y="146" width="10" height="8" opacity="0.27"/><rect class="f-mi" x="426" y="146" width="10" height="8" opacity="0.27"/><text class="t-c" x="356" y="44">RVQ 번호</text><text class="t-lb" x="356" y="174">코드북 8 × 프레임</text><path class="s-win" d="M446 110H468M462 105L468 110L462 115"/><path class="s-ax" d="M470 85L570 60V160L470 135Z"/><text class="t-tx" x="522" y="106" text-anchor="middle">디코더</text><text class="t-lb" x="522" y="126" text-anchor="middle">업샘플</text><path class="s-win" d="M574 110H596M590 105L596 110L590 115"/><path class="s-sig" d="M600 110.0L602 110.9L604 110.5L606 111.0L608 108.1L610 108.8L612 105.7L614 110.7L616 112.0L618 119.0L620 111.4L622 107.4L624 97.3L626 107.1L628 111.8L630 123.4L632 113.4L634 111.4L636 99.6L638 106.6L640 103.0L642 115.1L644 113.7L646 123.1L648 110.0L650 106.0L652 93.0L654 107.0L656 113.5L658 126.8L660 113.7L662 108.8L664 97.2L666 106.8L668 107.4L670 116.9L672 112.5L674 116.1L676 108.0L678 107.9L680 102.6L682 109.4L684 111.5L686 115.7L688 110.9L690 109.4L692 107.8L694 109.7L696 110.0"/><text class="t-lb" x="600" y="160">되살린 파형</text><path class="g-a" d="M24 200H696"/><text class="t-mi" x="24" y="236">복원 손실</text><text class="t-lb" x="24" y="260">파형 · 멜 스펙트럼이 비슷한가</text><text class="t-p" x="256" y="236">판별기 손실</text><text class="t-lb" x="256" y="260">진짜 소리처럼 들리나 (GAN)</text><text class="t-mi" x="488" y="236">commitment 손실</text><text class="t-lb" x="488" y="260">인코더와 코드북이 서로 가까운가</text></svg></div>
+        <figcaption>뉴럴 코덱. 인코더가 파형을 320배 줄여 프레임 벡터로 만들고, RVQ가 프레임마다 번호 여러 개로 바꾸고, 디코더가 번호에서 파형을 되살린다. 아래는 학습에 쓰는 세 가지 손실</figcaption>
+      </figure>
+      <ul>
+        <li><strong>인코더.</strong> 1차원 합성곱 층을 여러 개 쌓아, 층마다 건너뛰며 읽어 길이를 줄인다. EnCodec은 2, 4, 5, 8칸씩 건너뛰는 층을 차례로 써서 \( 2 \times 4 \times 5 \times 8 = 320 \)배 줄인다. 24 kHz 파형이 \( 24{,}000 / 320 = 75 \) Hz, 즉 13.3 ms마다 벡터 하나가 된다. 01편의 프레임 나누기를, 정해진 창과 FFT 대신 학습된 필터로 한 셈이다.</li>
+        <li><strong>RVQ.</strong> 프레임 벡터마다 코드북 N개의 번호로 바꾼다(13편).</li>
+        <li><strong>디코더.</strong> 번호로 꺼낸 대표 벡터들을 더해 프레임 벡터를 되살리고, 인코더를 거꾸로 한 구조(전치 합성곱)로 다시 320배 늘려 파형을 만든다.</li>
+      </ul>
+
+      <h3>"똑같이"가 아니라 "똑같이 들리게"</h3>
+      <p>학습은 세 가지 손실을 섞어 한다.</p>
+      <ul>
+        <li><strong>복원 손실.</strong> 되살린 파형이 원래 파형과, 그리고 되살린 멜 스펙트럼이 원래 멜 스펙트럼과 얼마나 다른지. 01편에서 봤듯 멜 스펙트럼은 귀가 느끼는 방식에 가까우므로, 멜 쪽 손실이 "듣기에 비슷함"을 많이 책임진다. 보통 창 길이를 여러 가지로 바꾼 스펙트럼에서 함께 잰다.</li>
+        <li><strong>판별기 손실(GAN).</strong> 따로 작은 신경망(판별기)을 두어 "진짜 소리인지, 코덱이 되살린 소리인지"를 가려내게 하고, 코덱은 판별기를 속이도록 학습한다. 판별기를 속이려면 진짜 소리가 가진 자연스러운 질감을 갖춰야 한다.</li>
+        <li><strong>commitment 손실.</strong> 13편에서 본 VQ 손실이다.</li>
+      </ul>
+      <p>판별기 손실이 핵심이다. 6 kbps로 줄이면 원래 파형을 똑같이 되살리는 것은 불가능하다. 특히 위상이나 고음역의 잡음 같은 세부는 정보가 없다. 복원 손실만 쓰면 모델은 "평균적으로 안전한" 답을 내서, 세부가 뭉개지고 먹먹한 소리가 난다. 판별기는 "그럴듯한 세부라면 원본과 달라도 된다"는 방향으로 밀어 준다. 그래서 파형의 숫자는 원본과 꽤 다른데도 귀에는 자연스럽다. 비교하면, 소리를 분리하는 모델을 파형 오차 지표(SI-SDR 등)로만 학습시키면 수치는 좋아도 들을 때 어색한 결과가 나오곤 한다. 코덱은 그 반대 방향을 골랐다.</p>
+      <p>SoundStream은 여기에 <em>quantizer dropout</em>을 더했다. 학습 중에 뒤쪽 코드북을 무작위로 몇 개씩 꺼 버린다. 그러면 모델은 앞쪽 코드북만으로도 되도록 좋은 소리를 내도록 배운다. 덕분에 모델 하나로 코드북 수만 바꿔 여러 비트레이트를 쓸 수 있다. 13편에서 본 "앞쪽은 거칠게, 뒤쪽은 세밀하게"라는 성질이 이 학습으로 굳어진다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>코덱</th><th>특징</th><th>주로 쓰인 곳</th></tr></thead>
+        <tbody>
+          <tr><td>SoundStream (2021)</td><td>RVQ 코덱의 출발점, quantizer dropout</td><td>AudioLM</td></tr>
+          <tr><td>EnCodec (2022)</td><td>공개 소스, 24 kHz · 48 kHz</td><td>VALL-E, MusicGen</td></tr>
+          <tr><td>DAC (2023)</td><td>44.1 kHz 고음질 범용, 코드북 활용 개선</td><td>음악·환경음 생성 연구</td></tr>
+          <tr><td>SpeechTokenizer (2023)</td><td>첫 코드북에 HuBERT의 "의미"를 증류</td><td>말소리 언어 모델</td></tr>
+          <tr><td>Mimi (2024)</td><td>12.5 Hz로 아주 낮은 프레임률, 첫 코드북에 WavLM의 의미를 증류</td><td>Moshi</td></tr>
+        </tbody>
+      </table></div>
+      <p>아래 두 줄이 이번 편 둘째 주제로 이어진다. 둘 다 "첫 코드북은 의미를, 나머지는 소리의 결을" 담도록 강제했다.</p>
+
+      <h2>의미 토큰과 음향 토큰</h2>
+      <p>소리 토큰은 만드는 법에 따라 성격이 아주 다른 두 종류로 나뉜다. 02편에서 본 "소리 속 정보의 다섯 층"이 여기서 다시 나온다. 무엇을 말했나(내용)와 어떻게 들리나(화자, 음색, 녹음 환경)다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>의미 토큰</th><th>음향 토큰</th></tr></thead>
+        <tbody>
+          <tr><td>만드는 법</td><td>자기지도 모델(HuBERT, w2v-BERT)의 중간층 벡터를 k-평균으로 양자화</td><td>코덱의 RVQ</td></tr>
+          <tr><td>담는 것</td><td>무엇을 말했나 (음소에 가까운 단위)</td><td>어떻게 들리나 (화자, 음색, 공간)</td></tr>
+          <tr><td>토큰만으로 되살리면</td><td>내용은 맞는데 목소리가 바뀐다</td><td>원본과 거의 같은 소리</td></tr>
+          <tr><td>그 토큰으로 언어 모델을 학습하면</td><td>말이 되는 문장을 이어 간다</td><td>소리는 자연스럽지만 내용이 옹알이처럼 흐트러진다</td></tr>
+        </tbody>
+      </table></div>
+      <p>왜 이렇게 될까. 09편의 원리 그대로다. <strong>학습 목표가 표현을 정한다.</strong> HuBERT는 가려진 구간의 "음소 같은 단위"를 맞히도록 배웠으니, 그 벡터를 양자화하면 누가 말했는지는 흐려지고 무엇을 말했는지가 남는다. 코덱은 "원래 소리를 되살리라"고 배웠으니, 숨소리와 방의 울림까지 담지만 그 정보가 너무 촘촘해서, 언어 모델이 몇 초에 걸친 "문장의 흐름"을 배우기 어렵다. 1초에 600개씩 쏟아지는 토큰 대부분이 음색과 잡음의 세부이기 때문이다.</p>
+      <p>AudioLM(2022)은 둘을 계층으로 쌓았다. 먼저 의미 토큰을 생성해 "무엇을 말할지"를 정하고, 그것을 조건으로 앞쪽 코드북의 음향 토큰(거친 결)을, 다시 뒤쪽 코드북(세밀한 결)을 생성한다. 작곡가가 악보를 쓰고, 편곡자가 악기를 정하고, 연주자가 음색을 입히는 것과 같다. 처음 3초를 들려주면 같은 목소리, 같은 방의 울림으로 말을 이어 간다.</p>
+      <p>그 뒤의 흐름은 두 토큰을 코덱 하나에 합치는 쪽이다. SpeechTokenizer와 Mimi는 코덱을 학습할 때 <strong>첫 코드북의 출력이 자기지도 모델의 벡터를 닮도록</strong> 손실을 하나 더했다(증류). 그러면 첫 코드북에는 의미가, 나머지 코드북에는 첫 코드북이 남긴 잔차, 즉 음향의 결이 담긴다. RVQ의 "앞은 거칠게, 뒤는 세밀하게"를 "앞은 의미, 뒤는 결"로 바꾼 것이다.</p>
+      <div class="note"><p><strong>말소리가 아닌 소리는?</strong> 의미 토큰은 주로 말소리를 위해 발전했다. 개 짖는 소리, 유리 깨지는 소리처럼 "어떤 소리 사건인가"를 담는 토큰으로는 BEATs가 학습에 쓴 음향 토크나이저(09편)가 가장 가깝지만, 생성용으로는 아직 정해진 표준이 없다. 열린 문제다.</p></div>
+
+      <h2>코드북 여러 개를 언어 모델이 쓰는 순서</h2>
+      <p>RVQ 코덱은 프레임마다 토큰을 여러 개 낸다. 시간 × 코드북의 2차원 격자다. 그런데 언어 모델은 한 걸음에 토큰 하나를 내는 1차원 기계다. 이 격자를 어떤 순서로 채울지 정해야 한다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 300" role="img" aria-label="코드북 4개, 프레임 3개를 언어 모델이 예측하는 세 순서. 평탄화는 12걸음, 지연 패턴은 6걸음이며 코드북마다 한 걸음씩 늦게 시작한다, 계층 생성은 큰 모델 3걸음 안에서 작은 모델이 코드북 4개를 채운다"><text class="t-mi" x="24" y="28">A · 평탄화</text><text class="t-lb" x="24" y="83">q1</text><rect class="f-c" x="54" y="62" width="34" height="24" rx="2" opacity="0.85"/><text class="t-tx" x="71.0" y="79" text-anchor="middle">1</text><rect class="f-c" x="94" y="62" width="34" height="24" rx="2" opacity="0.85"/><text class="t-tx" x="111.0" y="79" text-anchor="middle">5</text><rect class="f-c" x="134" y="62" width="34" height="24" rx="2" opacity="0.85"/><text class="t-tx" x="151.0" y="79" text-anchor="middle">9</text><text class="t-lb" x="24" y="115">q2</text><rect class="f-mi" x="54" y="94" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="71.0" y="111" text-anchor="middle">2</text><rect class="f-mi" x="94" y="94" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="111.0" y="111" text-anchor="middle">6</text><rect class="f-mi" x="134" y="94" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="151.0" y="111" text-anchor="middle">10</text><text class="t-lb" x="24" y="147">q3</text><rect class="f-mi" x="54" y="126" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="71.0" y="143" text-anchor="middle">3</text><rect class="f-mi" x="94" y="126" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="111.0" y="143" text-anchor="middle">7</text><rect class="f-mi" x="134" y="126" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="151.0" y="143" text-anchor="middle">11</text><text class="t-lb" x="24" y="179">q4</text><rect class="f-mi" x="54" y="158" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="71.0" y="175" text-anchor="middle">4</text><rect class="f-mi" x="94" y="158" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="111.0" y="175" text-anchor="middle">8</text><rect class="f-mi" x="134" y="158" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="151.0" y="175" text-anchor="middle">12</text><text class="t-lb" x="24" y="230">12걸음 = 프레임 × 코드북</text><text class="t-lb" x="24" y="252">칸의 숫자 = 예측 순서</text><text class="t-mi" x="260" y="28">B · 지연 패턴</text><text class="t-lb" x="260" y="83">q1</text><rect class="f-c" x="290" y="62" width="24" height="24" rx="2" opacity="0.85"/><text class="t-tx" x="302.0" y="79" text-anchor="middle">1</text><rect class="f-c" x="320" y="62" width="24" height="24" rx="2" opacity="0.85"/><text class="t-tx" x="332.0" y="79" text-anchor="middle">2</text><rect class="f-c" x="350" y="62" width="24" height="24" rx="2" opacity="0.85"/><text class="t-tx" x="362.0" y="79" text-anchor="middle">3</text><rect class="s-dash" x="380" y="62" width="24" height="24" rx="2"/><rect class="s-dash" x="410" y="62" width="24" height="24" rx="2"/><rect class="s-dash" x="440" y="62" width="24" height="24" rx="2"/><text class="t-lb" x="260" y="115">q2</text><rect class="f-mi" x="320" y="94" width="24" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="332.0" y="111" text-anchor="middle">2</text><rect class="f-mi" x="350" y="94" width="24" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="362.0" y="111" text-anchor="middle">3</text><rect class="f-mi" x="380" y="94" width="24" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="392.0" y="111" text-anchor="middle">4</text><rect class="s-dash" x="290" y="94" width="24" height="24" rx="2"/><rect class="s-dash" x="410" y="94" width="24" height="24" rx="2"/><rect class="s-dash" x="440" y="94" width="24" height="24" rx="2"/><text class="t-lb" x="260" y="147">q3</text><rect class="f-mi" x="350" y="126" width="24" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="362.0" y="143" text-anchor="middle">3</text><rect class="f-mi" x="380" y="126" width="24" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="392.0" y="143" text-anchor="middle">4</text><rect class="f-mi" x="410" y="126" width="24" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="422.0" y="143" text-anchor="middle">5</text><rect class="s-dash" x="290" y="126" width="24" height="24" rx="2"/><rect class="s-dash" x="320" y="126" width="24" height="24" rx="2"/><rect class="s-dash" x="440" y="126" width="24" height="24" rx="2"/><text class="t-lb" x="260" y="179">q4</text><rect class="f-mi" x="380" y="158" width="24" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="392.0" y="175" text-anchor="middle">4</text><rect class="f-mi" x="410" y="158" width="24" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="422.0" y="175" text-anchor="middle">5</text><rect class="f-mi" x="440" y="158" width="24" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="452.0" y="175" text-anchor="middle">6</text><rect class="s-dash" x="290" y="158" width="24" height="24" rx="2"/><rect class="s-dash" x="320" y="158" width="24" height="24" rx="2"/><rect class="s-dash" x="350" y="158" width="24" height="24" rx="2"/><text class="t-lb" x="260" y="230">6걸음 = 프레임 + 코드북 − 1</text><text class="t-lb" x="260" y="252">점선 = 빈칸</text><text class="t-mi" x="496" y="28">C · 계층 생성</text><text class="t-lb" x="496" y="83">q1</text><rect class="f-c" x="526" y="62" width="34" height="24" rx="2" opacity="0.85"/><text class="t-tx" x="543.0" y="79" text-anchor="middle">t1·1</text><rect class="f-c" x="566" y="62" width="34" height="24" rx="2" opacity="0.85"/><text class="t-tx" x="583.0" y="79" text-anchor="middle">t2·1</text><rect class="f-c" x="606" y="62" width="34" height="24" rx="2" opacity="0.85"/><text class="t-tx" x="623.0" y="79" text-anchor="middle">t3·1</text><text class="t-lb" x="496" y="115">q2</text><rect class="f-mi" x="526" y="94" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="543.0" y="111" text-anchor="middle">t1·2</text><rect class="f-mi" x="566" y="94" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="583.0" y="111" text-anchor="middle">t2·2</text><rect class="f-mi" x="606" y="94" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="623.0" y="111" text-anchor="middle">t3·2</text><text class="t-lb" x="496" y="147">q3</text><rect class="f-mi" x="526" y="126" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="543.0" y="143" text-anchor="middle">t1·3</text><rect class="f-mi" x="566" y="126" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="583.0" y="143" text-anchor="middle">t2·3</text><rect class="f-mi" x="606" y="126" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="623.0" y="143" text-anchor="middle">t3·3</text><text class="t-lb" x="496" y="179">q4</text><rect class="f-mi" x="526" y="158" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="543.0" y="175" text-anchor="middle">t1·4</text><rect class="f-mi" x="566" y="158" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="583.0" y="175" text-anchor="middle">t2·4</text><rect class="f-mi" x="606" y="158" width="34" height="24" rx="2" opacity="0.35"/><text class="t-tx" x="623.0" y="175" text-anchor="middle">t3·4</text><path class="s-sig" d="M526 56H560"/><path class="s-sig" d="M566 56H600"/><path class="s-sig" d="M606 56H640"/><text class="t-c" x="526" y="46">시간 모델 · 프레임마다 1번</text><path class="s-dash" d="M652 62V182"/><text class="t-lb" x="658" y="126">깊이</text><text class="t-lb" x="658" y="144">모델</text><text class="t-lb" x="496" y="230">큰 모델 3걸음 + 안쪽 작은 모델</text><path class="g-a" d="M250 40V260M486 40V260"/></svg></div>
+        <figcaption>코드북 4개, 프레임 3개를 채우는 세 순서. 칸의 숫자는 언어 모델이 그 칸을 몇 번째 걸음에 예측하는지</figcaption>
+      </figure>
+      <ul>
+        <li><strong>A · 평탄화.</strong> 격자를 한 줄로 편다. 프레임 1의 코드북 1, 2, 3, 4, 프레임 2의 코드북 1, 2, …. 가장 단순하고 정확하다. 모든 토큰이 앞의 모든 토큰을 보고 예측된다. 하지만 코드북 8개짜리 EnCodec이면 1초에 600걸음이다. 06편에서 본 대로 attention 비용은 길이의 제곱이라 금세 감당할 수 없게 된다.</li>
+        <li><strong>B · 지연 패턴.</strong> 한 걸음에 코드북 여러 개를 함께 예측하되, 코드북마다 한 걸음씩 늦게 시작한다. 그러면 코드북 2를 예측하는 시점에 같은 프레임의 코드북 1은 이미 나와 있다. 걸음 수는 프레임 수 + 코드북 수 − 1로, 거의 프레임 수와 같다. MusicGen의 방식이다.</li>
+        <li><strong>C · 계층 생성.</strong> 큰 "시간" Transformer는 프레임마다 한 번만 돌고, 작은 "깊이" Transformer가 그 프레임 안의 코드북을 1번부터 차례로 채운다. 큰 모델의 걸음 수는 프레임 수와 같고, 작은 모델은 짧은 줄(코드북 수)만 다루니 싸다. Moshi의 방식이다.</li>
+      </ul>
+      <p>왜 지연 패턴에서 코드북 1을 먼저 내야 할까. RVQ에서 코드북 2는 코드북 1이 남긴 잔차를 양자화한 것이다. 코드북 1이 무엇을 골랐는지 모르면 코드북 2의 번호는 의미가 없다. "앞 코드북을 보고 뒤 코드북을 예측한다"는 거친 것에서 세밀한 것으로의 순서를 지키는 것이 세 방식 모두의 핵심이다.</p>
+      <p>다른 길도 있다. VALL-E(2023)는 첫 코드북만 자기회귀로(한 걸음에 하나씩) 만들고, 나머지 일곱 코드북은 한 번에 채웠다. 첫 코드북이 말의 뼈대를 정하면, 나머지는 그에 맞춰 결을 입히기만 하면 되기 때문이다. Qwen2.5-Omni처럼 아예 코드북 하나짜리 토큰을 쓰고, 음질은 뒤에 붙인 별도의 생성 모델(flow matching 등)에 맡기는 설계도 있다. 이 경우 언어 모델은 격자 문제를 피하고 한 줄만 예측한다.</p>
+
+      <h2>설계자의 눈: 초당 토큰 수</h2>
+      <p>지금까지 배운 것을 ALM 설계자의 눈으로 묶자. 설계자가 가장 먼저 따지는 숫자는 <strong>초당 토큰 수</strong>다. attention 비용은 길이의 제곱이고, 언어 모델의 문맥 길이는 한정되어 있기 때문이다.</p>
+      <div class="math">\[ \text{초당 토큰} = \text{프레임률} \times \text{코드북 수}, \qquad \text{비트레이트} = \text{초당 토큰} \times \text{코드북 하나의 비트} \]</div>
+      <p>10초짜리 소리로 계산해 보자.</p>
+      <pre><code class="language-python">codecs = {  # 이름: (프레임률 Hz, 코드북 수, 코드북 하나의 비트 수)
+    "EnCodec 24kHz":   (75,   8, 10),   # 1,024개 = 10비트
+    "SpeechTokenizer": (50,   8, 10),
+    "DAC 44.1kHz":     (86,   9, 10),
+    "Mimi (Moshi)":    (12.5, 8, 11),   # 2,048개 = 11비트
+}
+clip = 10  # 10초 소리
+for name, (hz, nq, bits) in codecs.items():
+    flat = hz * nq * clip          # 평탄화했을 때 언어 모델 걸음 수
+    steps = hz * clip              # 지연 패턴·계층 생성의 걸음 수
+    kbps = hz * nq * bits / 1000
+    print(f"{name:16s} {hz*nq:4.0f} 토큰/초 | 10초 평탄화 {flat:5.0f} | 프레임 걸음 {steps:4.0f} | {kbps:.1f} kbps")</code></pre>
+      <pre><code class="language-plaintext">EnCodec 24kHz     600 토큰/초 | 10초 평탄화  6000 | 프레임 걸음  750 | 6.0 kbps
+SpeechTokenizer   400 토큰/초 | 10초 평탄화  4000 | 프레임 걸음  500 | 4.0 kbps
+DAC 44.1kHz       774 토큰/초 | 10초 평탄화  7740 | 프레임 걸음  860 | 7.7 kbps
+Mimi (Moshi)      100 토큰/초 | 10초 평탄화  1000 | 프레임 걸음  125 | 1.1 kbps</code></pre>
+      <p>여기에 비교 대상 두 개를 더 놓자. 11편의 Whisper 연속 특징은 둘씩 묶은 뒤 초당 25개, 10초에 250개다. 그 소리를 글로 적은 설명 "개가 짖고 차가 지나간다"는 10~20 토큰이다. 표에서 세 가지를 읽을 수 있다.</p>
+      <ul>
+        <li><strong>평탄화는 사실상 불가능하다.</strong> EnCodec으로 10초가 6,000토큰이다. 글로 쓴 설명의 수백 배이고, attention 비용으로는 \( (6{,}000 / 20)^2 = 90{,}000 \)배다. 그래서 지연 패턴이나 계층 생성이 필요하다.</li>
+        <li><strong>Mimi의 12.5 Hz가 왜 중요한지 보인다.</strong> 프레임 걸음이 125로 줄어, 큰 Transformer가 1초에 12.5번만 돌면 된다. 실시간 대화(16편의 Moshi)가 가능한 이유다.</li>
+        <li><strong>이해용 연속 특징은 이미 짧다.</strong> 10초에 250개. 11편의 어댑터가 하던 일이 바로 이것이다.</li>
+      </ul>
+
+      <h2>이해에는 연속, 생성에는 이산</h2>
+      <p>13편과 이번 편의 결론을 한 문장으로 쓰면 이렇다. <strong>소리를 들을 때는 연속 특징, 소리를 말할 때는 이산 토큰.</strong></p>
+      <ul>
+        <li><strong>이해(입력).</strong> 양자화는 정보를 버린다. 코덱의 코드북은 "되살리기 좋도록" 배웠지, "사이렌과 경보음을 구별하도록" 배우지 않았다. 반면 09·10편의 인코더는 수십만 시간의 소리로 이미 "무엇을 들을지"를 배운 연속 특징을 준다. 입력은 맞힐 필요가 없으니 이산일 이유가 없다. 그래서 SALMONN, Qwen2-Audio 같은 듣는 모델은 연속 특징 + 어댑터를 쓴다.</li>
+        <li><strong>생성(출력).</strong> 언어 모델의 출력은 어휘 위의 softmax다. 다음 토큰을 고르려면 고를 목록이 있어야 한다. 그래서 말하는 모델(Moshi, Qwen2.5-Omni의 Talker)은 코덱 토큰을 낸다.</li>
+        <li><strong>둘 다 하는 모델은 섞는다.</strong> Kimi-Audio는 입력에 Whisper 연속 특징과 12.5 Hz 의미 토큰을 함께 넣고, 출력은 이산 토큰으로 낸다. Qwen2.5-Omni는 Thinker가 연속 특징으로 듣고, Talker가 코덱 토큰으로 말한다. 16편에서 자세히 본다.</li>
+      </ul>
+      <p>소리를 분류하는 모델에 log-멜 대신 코덱 번호를 입력으로 넣는 사람은 거의 없다. 하지만 새 소리를 만들어 내야 한다면 이야기가 달라진다. 그때는 이산 토큰 위의 언어 모델이 가장 다루기 쉬운 생성기다.</p>
+
+      <h2>점검 질문</h2>
+      <p>먼저 답을 말로 해 본 뒤 펼쳐서 확인한다.</p>
+      <div class="qa"><details><summary><span>Q1</span>EnCodec 인코더가 2, 4, 5, 8칸씩 건너뛰는 층을 쓴다. 48 kHz 소리에 같은 인코더를 쓰면 프레임률은? 프레임 하나는 몇 ms?</summary><div><p>\( 48{,}000 / 320 = 150 \) Hz, 프레임 하나는 약 6.7 ms다. 실제 48 kHz용 EnCodec은 이를 고려해 구조와 설정이 다르다. 샘플률을 두 배로 올리면 같은 구조로는 토큰 수도 두 배가 된다는 점이 핵심이다.</p></div></details><details><summary><span>Q2</span>코덱을 복원 손실만으로 학습하면 왜 소리가 먹먹해지나? 판별기는 무엇을 바꾸나?</summary><div><p>낮은 비트레이트에서는 세부를 정확히 되살릴 정보가 없다. 복원 손실은 정답과의 평균 오차를 줄이므로, 모델은 가능한 세부들의 "평균"을 낸다. 여러 잡음 질감의 평균은 매끈해져 고음역이 뭉개진다. 판별기는 진짜 소리에 있는 자연스러운 질감을 요구하므로, 원본과 정확히 같지 않더라도 그럴듯한 세부를 만들어 넣게 한다.</p></div></details><details><summary><span>Q3</span>의미 토큰만으로 되살린 소리와 음향 토큰으로 되살린 소리는 어떻게 다른가?</summary><div><p>의미 토큰은 무엇을 말했나를 담고 화자의 음색, 녹음 환경, 잡음은 대부분 버린다. 되살리면 내용은 맞지만 목소리와 공간감이 바뀐다. 음향 토큰은 복원 손실로 배워 음색과 울림까지 원본에 가깝게 돌아오지만, 토큰만 봐서는 내용이 잘 드러나지 않아 언어 모델이 긴 흐름을 배우기 어렵다.</p></div></details><details><summary><span>Q4</span>코드북 8개, 75 Hz 코덱이면 초당 몇 토큰인가? 언어 모델이 이를 예측하려면 어떤 순서로 펴야 하나?</summary><div><p>75 × 8 = 600 토큰/초, 10초면 6,000토큰이다. 그대로 펴면 길이가 8배라 attention 비용은 64배가 된다. 실제로는 지연 패턴으로 한 걸음에 8개를 함께 예측해 걸음 수를 프레임 수(750)에 가깝게 만들거나, 큰 시간 모델이 프레임마다 한 번 돌고 작은 깊이 모델이 그 안에서 코드북 1부터 8까지 채운다.</p></div></details><details><summary><span>Q5</span>지연 패턴에서 코드북 k를 k − 1 걸음 늦게 시작하는 이유는?</summary><div><p>같은 프레임 안에서 코드북 2는 코드북 1의 잔차를 양자화한 것이라, 코드북 1이 정해져야 의미가 있다. 한 걸음 늦게 시작하면 코드북 2를 예측할 때 같은 프레임의 코드북 1이 이미 나와 있다. 대가는 시작과 끝에 빈칸이 생겨 걸음이 코드북 수 − 1만큼 늘어나는 것뿐이다.</p></div></details><details><summary><span>Q6</span>이해 과제에서 이산 토큰이 연속 특징보다 불리한 이유 세 가지는?</summary><div><p>첫째, 양자화가 정보를 버린다. 코덱은 되살리기 좋도록 배웠지 구별에 중요한 차이를 지키도록 배우지 않았다. 둘째, 토큰이 길다. 같은 10초가 연속 특징은 250개, 코덱은 수천 개다. 셋째, 큰 인코더가 이미 배운 표현을 그대로 쓸 수 있고, 입력은 맞힐 필요가 없으니 이산으로 바꿔 얻는 이득이 없다.</p></div></details></div>
+      <p>이제 부품이 다 모였다. 귀(인코더), 다리(어댑터), 머리(언어 모델), 입(코덱 토큰). 다음 편부터는 실제 ALM들이 이 부품을 어떻게 조립했는지 해부한다. 먼저 듣고 글로 답하는 모델들이다.</p>
+
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/alm/13-vq.html"><span>이전</span><b>이산 토큰</b></a>
+    <a class="all" href="/blog/alm/">목차</a>
+    <a class="next" href="/blog/alm/15-alm-listen.html"><span>다음</span><b>듣는 모델</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

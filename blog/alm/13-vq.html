@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이산 토큰 — 오디오 언어 모델 원리 13편 — acvi</title>
+<meta name="description" content="오디오 언어 모델 원리 13편 — 이산 토큰, 소리를 단어로 바꾸는 번호 붙이기">
+<link rel="canonical" href="https://acvi.net/blog/alm/13-vq.html">
+<meta property="og:title" content="이산 토큰 — 오디오 언어 모델 원리 13편 — acvi">
+<meta property="og:description" content="오디오 언어 모델 원리 13편 — 이산 토큰, 소리를 단어로 바꾸는 번호 붙이기">
+<meta property="og:url" content="https://acvi.net/blog/alm/13-vq.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/alm/">오디오 언어 모델 원리</a><span aria-hidden="true">/</span><span aria-current="page">13편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">오디오 언어 모델 원리 · 13편</p>
+    <h1>이산 토큰</h1>
+    <p class="desc">소리를 단어로 바꾸는 번호 붙이기</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-15">2026.12.15</time></dd></div><div><dt>주제</dt><dd>VQ · RVQ · 코드북</dd></div><div><dt>실습</dt><dd>Python · PyTorch</dd></div><div><dt>앞 편</dt><dd><a href="/blog/alm/12-adapter-design.html">어댑터 설계 &amp; 학습</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>앞 편까지의 ALM은 소리를 <em>듣기</em>만 했다. 소리를 듣고 글로 답했다. 이제 소리로 답하는 모델, 즉 <em>말하는</em> 모델로 가 보자. 그러려면 언어 모델이 소리를 "만들어야" 한다. 그런데 07편에서 봤듯 언어 모델이 할 수 있는 일은 하나뿐이다. 어휘 목록에서 다음 토큰 하나를 고르는 것. 그래서 소리를 <strong>셀 수 있는 단어 목록</strong>, 즉 이산 토큰으로 바꾸는 방법이 필요하다. 이번 편은 그 바탕인 <em>벡터 양자화</em>를 숫자로 따라가고, 다음 편에서 그것으로 만든 뉴럴 코덱을 본다.</p>
+
+      <h2>왜 이산 토큰인가</h2>
+      <p>언어 모델의 맨 위층은 softmax다(04편). 어휘가 V개라면, 다음 자리에 각 토큰이 올 확률 V개를 낸다. 학습은 정답 토큰의 확률을 높이는 cross-entropy로 한다. 이 구조는 "몇 번째 단어인가"라는 번호를 고르는 데 맞춰져 있다. 0.3721 같은 연속된 값을 직접 내놓도록 만들어지지 않았다.</p>
+      <p>그러니 언어 모델에게 소리를 쓰게 하려면 두 가지가 필요하다.</p>
+      <ol>
+        <li>소리를 정해진 크기의 어휘 안의 번호 줄로 바꾸는 장치</li>
+        <li>번호 줄을 다시 소리로 되돌리는 장치</li>
+      </ol>
+      <p>이 둘을 함께 하는 것이 다음 편의 뉴럴 오디오 코덱이다. 한편 듣기만 할 때는 사정이 다르다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>용도</th><th>편한 표현</th><th>이유</th></tr></thead>
+        <tbody>
+          <tr><td>소리 이해 (11·12편)</td><td>연속 벡터</td><td>정보를 덜 잃고, 어댑터로 바로 이을 수 있다. 입력은 맞힐 필요가 없다</td></tr>
+          <tr><td>소리 생성 (말하기, 음악)</td><td>이산 토큰</td><td>언어 모델이 다음 토큰을 고르는 방식을 그대로 쓸 수 있다</td></tr>
+        </tbody>
+      </table></div>
+      <p>글의 토큰화(04편의 BPE)와 비교하면 차이가 분명하다. 글은 처음부터 이산이다. 글자는 정해진 목록 안에 있으니 자르는 방법만 정하면 된다. 소리는 연속된 신호다. 이산으로 바꾸려면 반드시 무언가를 버려야 하고, <strong>무엇을 남기고 무엇을 버릴지</strong>를 정해야 한다. 이 선택이 토큰의 성격을 정한다. 01편에서 파형의 숫자 하나하나를 16비트, 즉 65,536단계 중 하나로 적은 것도 같은 종류의 일이었다. 숫자 하나를 정해진 단계 중 가장 가까운 값으로 반올림한 것이다. 이번 편은 그 반올림을 <strong>벡터</strong>에 대해 하는 것이다.</p>
+
+      <h2>벡터 양자화: 가장 가까운 대표의 번호</h2>
+      <p>방법은 단순하다. 대표 벡터 K개의 목록을 만들어 둔다. 이 목록을 <em>코드북</em>이라고 부른다. 인코더가 낸 벡터가 오면, 코드북에서 가장 가까운 대표를 찾아 그 번호를 토큰으로 쓴다. 되돌릴 때는 번호로 대표 벡터를 꺼내 쓴다. 원래 벡터와 대표 사이의 차이는 버려진다. 이것이 양자화 오차다.</p>
+      <p>손으로 해 보자. 2차원 코드북에 대표가 넷 있다. 입력은 \( x = (0.8,\ 0.3) \)이다. 각 대표까지의 거리의 제곱을 잰다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>번호</th><th>대표 벡터</th><th>\( x \)까지 거리²</th></tr></thead>
+        <tbody>
+          <tr><td class="n">0</td><td>(0, 0)</td><td class="n">0.64 + 0.09 = 0.73</td></tr>
+          <tr><td class="n">1</td><td>(1, 0)</td><td class="n">0.04 + 0.09 = 0.13</td></tr>
+          <tr><td class="n">2</td><td>(0, 1)</td><td class="n">0.64 + 0.49 = 1.13</td></tr>
+          <tr><td class="n">3</td><td>(1, 1)</td><td class="n">0.04 + 0.49 = 0.53</td></tr>
+        </tbody>
+      </table></div>
+      <p>가장 가까운 것은 1번이다. 토큰은 1, 되살린 값은 (1, 0), 버려진 오차는 \( (0.8, 0.3) - (1, 0) = (-0.2,\ 0.3) \)이다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 320" role="img" aria-label="2차원 코드북 대표 벡터 4개가 평면을 네 구역으로 나눈다. 입력 x = (0.8, 0.3)은 대표 1의 구역에 있어 토큰 1이 되고, 복원값 (1, 0)과의 차이가 오차다"><rect class="f-cw" x="190.0" y="27.00000000000003" width="0" height="0"/><rect class="f-cw" x="190.0" y="170.0" width="154.0" height="122.0"/><path class="g-a" d="M68 280H355.0M80 292V5.0"/><path class="s-dash" d="M190.0 292V16.0M68 170.0H344.0"/><circle class="f-mi" cx="80" cy="280" r="6"/><text class="t-lb" x="90" y="270">0 (0, 0)</text><circle class="f-c" cx="300" cy="280" r="6"/><text class="t-c" x="310" y="270">1 (1, 0)</text><circle class="f-mi" cx="80" cy="60" r="6"/><text class="t-lb" x="90" y="50">2 (0, 1)</text><circle class="f-mi" cx="300" cy="60" r="6"/><text class="t-lb" x="310" y="50">3 (1, 1)</text><path class="s-win" d="M256.0 214.0L300 280"/><circle class="f-p" cx="256.0" cy="214.0" r="6"/><text class="t-p" x="240.0" y="202.0" text-anchor="end">x (0.8, 0.3)</text><text class="t-lb" x="288.0" y="251.0">오차</text><text class="t-mi" x="440" y="60">코드북 K = 4 · 토큰 하나 = 2비트</text><text class="t-tx" x="440" y="100">대표 0까지</text><text class="t-tx" x="620" y="100" text-anchor="end">0.73</text><text class="t-c" x="440" y="130">대표 1까지</text><text class="t-c" x="620" y="130" text-anchor="end">0.13</text><text class="t-tx" x="440" y="160">대표 2까지</text><text class="t-tx" x="620" y="160" text-anchor="end">1.13</text><text class="t-tx" x="440" y="190">대표 3까지</text><text class="t-tx" x="620" y="190" text-anchor="end">0.53</text><text class="t-tx" x="440" y="250">토큰 = 1 · 복원 = (1, 0)</text><text class="t-lb" x="440" y="274">점선 = 구역의 경계</text></svg></div>
+        <figcaption>코드북의 대표 네 개는 평면을 네 구역으로 나눈다. 어느 구역에 떨어지느냐가 곧 토큰이다. 입력 x는 1번 구역에 있다</figcaption>
+      </figure>
+      <p>그림처럼 대표들은 공간을 구역으로 나눈다. 한 구역 안의 모든 벡터는 같은 번호를 받는다. 대표가 4개면 번호 하나는 \( \log_2 4 = 2 \)비트, 1,024개면 10비트다. 코드는 두 줄이다.</p>
+      <pre><code class="language-python">def vq(x, codebook):                      # x: (T, d), codebook: (K, d)
+    d2 = torch.cdist(x, codebook) ** 2     # (T, K) 모든 대표까지의 거리
+    ids = d2.argmin(dim=1)                 # (T,)   가장 가까운 대표의 번호 = 토큰
+    return ids, codebook[ids]              # 토큰과 되살린 벡터</code></pre>
+      <p>코드북의 대표는 어떻게 정할까. 가장 쉬운 방법은 k-평균(k-means)이다. 대표 K개를 아무렇게나 놓고, (1) 모든 벡터를 가장 가까운 대표에 배정하고, (2) 각 대표를 자기에게 배정된 벡터들의 평균으로 옮기는 일을 되풀이한다. 09편에서 HuBERT가 정답 라벨을 스스로 만들 때 쓴 바로 그 방법이다. HuBERT의 "의사 라벨"은 사실 MFCC나 중간층 벡터를 k-평균으로 양자화한 토큰이었다.</p>
+
+      <h3>신경망 안에서 학습할 때의 문제</h3>
+      <p>코덱처럼 인코더와 코드북을 함께 학습시키려면 한 가지 문제가 생긴다. <code>argmin</code>, 즉 "가장 가까운 것 고르기"는 미분할 수 없다. 입력을 아주 조금 움직여도 고른 번호는 대개 그대로이고, 어느 순간 갑자기 다른 번호로 뛴다. 기울기가 0이거나 정의되지 않으니, 03편의 역전파가 양자화를 지나 인코더까지 가지 못한다.</p>
+      <p>VQ-VAE(2017)는 두 장치로 이 문제를 풀었다.</p>
+      <ul>
+        <li><strong>그대로 통과(straight-through).</strong> 앞으로 계산할 때는 양자화한 값을 쓰고, 뒤로 기울기를 보낼 때는 양자화가 없었던 것처럼 기울기를 인코더 출력으로 그대로 넘긴다. 코드로는 <code>q = x + (q - x).detach()</code> 한 줄이다. 값은 \( q \)인데 기울기는 \( x \)로 흐른다.</li>
+        <li><strong>서로 당기는 손실.</strong> 코드북의 대표는 자기에게 배정된 인코더 출력 쪽으로, 인코더 출력은 자기가 고른 대표 쪽으로 당긴다.</li>
+      </ul>
+      <div class="math">\[ \mathcal{L}_{\mathrm{VQ}} = \big\lVert \mathrm{sg}[z] - e \big\rVert^2 + \beta\,\big\lVert z - \mathrm{sg}[e] \big\rVert^2 \]</div>
+      <p>\( z \)는 인코더 출력, \( e \)는 고른 대표, \( \mathrm{sg} \)는 "이쪽으로는 기울기를 보내지 마라"(stop-gradient)는 표시다. 첫 항은 대표만 움직이고, 둘째 항(commitment 손실, 보통 \( \beta = 0.25 \))은 인코더만 움직인다. 인코더 출력이 이리저리 떠돌지 말고 자기 대표 근처에 "머물기로 약속"하게 만든다는 뜻이다. 요즘 구현은 첫 항 대신 대표를 배정된 벡터들의 이동 평균으로 천천히 옮기는 방법(EMA)을 많이 쓴다. 앞에서 본 k-평균을 학습 중에 조금씩 하는 셈이다.</p>
+      <div class="note warn"><p><strong>코드북 붕괴.</strong> 학습 초기에 어떤 대표가 한 번도 뽑히지 않으면, 그 대표는 기울기를 받지 못해 영영 쓰이지 않는다. 1,024개 중 수십 개만 쓰이는 일이 흔하다. 쓰지 않는 대표를 자주 쓰이는 벡터 근처로 다시 옮겨 놓거나, 대표를 낮은 차원에서 찾는 등 여러 처방이 있다. 이 분야의 단골 문제라는 것만 기억해 두자.</p></div>
+
+      <h2>잔차 벡터 양자화: 남은 오차를 다음 코드북이</h2>
+      <p>코드북 하나로 좋은 음질을 내려면 얼마나 커야 할까. 뒤에서 보겠지만 쓸 만한 코덱은 프레임 하나에 80비트쯤 쓴다. 코드북 하나로 80비트를 내려면 대표가 \( 2^{80} \approx 10^{24} \)개 필요하다. 저장도 탐색도 불가능하다.</p>
+      <p><em>잔차 벡터 양자화</em>(Residual VQ, RVQ)는 코드북 여러 개를 줄지어 쓴다. 첫 코드북이 대충 근사하고, 남은 오차(잔차)를 둘째 코드북이 근사하고, 그래도 남은 것을 셋째가 근사한다. 화가가 큰 붓으로 밑그림을 그리고 점점 가는 붓으로 덧칠하는 것과 같다. 코드북 8개가 각각 1,024개(10비트)라면 프레임마다 80비트를 쓰면서도 대표는 8 × 1,024 = 8,192개만 저장하면 된다.</p>
+      <p>숫자 하나로 따라가 보자. 값 0.83을 코드북 세 개로 양자화한다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>단계</th><th>코드북</th><th>양자화할 값</th><th>고른 값</th><th>누적 복원</th><th>남은 오차</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td>{0, 0.5, 1.0}</td><td class="n">0.83</td><td class="n">1.0</td><td class="n">1.00</td><td class="n">−0.17</td></tr>
+          <tr><td class="n">2</td><td>{−0.25, 0, 0.25}</td><td class="n">−0.17</td><td class="n">−0.25</td><td class="n">0.75</td><td class="n">+0.08</td></tr>
+          <tr><td class="n">3</td><td>{−0.1, 0, 0.1}</td><td class="n">+0.08</td><td class="n">0.1</td><td class="n">0.85</td><td class="n">−0.02</td></tr>
+        </tbody>
+      </table></div>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 300" role="img" aria-label="잔차 벡터 양자화. 0.83을 첫 코드북이 1.0으로, 남은 −0.17을 둘째 코드북이 −0.25로, 남은 0.08을 셋째가 0.1로 근사해 누적 복원값이 0.85가 된다"><text class="t-lb" x="24" y="28">양자화할 값</text><text class="t-lb" x="360" y="28" text-anchor="middle">눈금 = 대표값 · 보라 = 입력 · 청록 = 고른 값</text><text class="t-lb" x="620" y="28" text-anchor="middle">복원</text><text class="t-lb" x="684" y="28" text-anchor="middle">오차</text><text class="t-mi" x="24" y="85">코드북 1</text><text class="t-p" x="24" y="107">입력 0.83</text><path class="g-a" d="M160 80H560"/><path class="s-ax" d="M193.3 72V88"/><text class="t-lb" x="193.3" y="106" text-anchor="middle">0</text><path class="s-ax" d="M360.0 72V88"/><text class="t-lb" x="360.0" y="106" text-anchor="middle">0.5</text><path class="s-ax" d="M526.7 72V88"/><text class="t-lb" x="526.7" y="106" text-anchor="middle">1</text><circle class="f-p" cx="470.0" cy="80" r="5"/><circle class="f-c" cx="526.7" cy="80" r="6"/><path class="s-sig" d="M470.0 66Q498.3 46 526.7 66"/><text class="t-c" x="620" y="85" text-anchor="middle">1.00</text><text class="t-tx" x="680" y="85" text-anchor="middle">−0.17</text><text class="t-mi" x="24" y="165">코드북 2</text><text class="t-p" x="24" y="187">잔차 −0.17</text><path class="g-a" d="M160 160H560"/><path class="s-ax" d="M193.3 152V168"/><text class="t-lb" x="193.3" y="186" text-anchor="middle">−0.25</text><path class="s-ax" d="M360.0 152V168"/><text class="t-lb" x="360.0" y="186" text-anchor="middle">0</text><path class="s-ax" d="M526.7 152V168"/><text class="t-lb" x="526.7" y="186" text-anchor="middle">0.25</text><circle class="f-p" cx="246.7" cy="160" r="5"/><circle class="f-c" cx="193.3" cy="160" r="6"/><path class="s-sig" d="M246.7 146Q220.0 126 193.3 146"/><text class="t-c" x="620" y="165" text-anchor="middle">0.75</text><text class="t-tx" x="680" y="165" text-anchor="middle">+0.08</text><text class="t-mi" x="24" y="245">코드북 3</text><text class="t-p" x="24" y="267">잔차 +0.08</text><path class="g-a" d="M160 240H560"/><path class="s-ax" d="M193.3 232V248"/><text class="t-lb" x="193.3" y="266" text-anchor="middle">−0.1</text><path class="s-ax" d="M360.0 232V248"/><text class="t-lb" x="360.0" y="266" text-anchor="middle">0</text><path class="s-ax" d="M526.7 232V248"/><text class="t-lb" x="526.7" y="266" text-anchor="middle">0.1</text><circle class="f-p" cx="493.3" cy="240" r="5"/><circle class="f-c" cx="526.7" cy="240" r="6"/><path class="s-sig" d="M493.3 226Q510.0 206 526.7 226"/><text class="t-c" x="620" y="245" text-anchor="middle">0.85</text><text class="t-tx" x="680" y="245" text-anchor="middle">−0.02</text></svg></div>
+        <figcaption>잔차 벡터 양자화. 단계마다 코드북의 눈금이 촘촘해지고, 각 단계는 앞 단계가 남긴 오차만 다룬다</figcaption>
+      </figure>
+      <p>값 하나가 토큰 세 개 (2, 0, 2)가 되었다(각 코드북에서 고른 번호). 프레임마다 코드북 수만큼 토큰이 나온다는 점을 기억하자. 다음 편에서 언어 모델이 이 여러 토큰을 어떤 순서로 쓸지가 큰 문제가 된다.</p>
+      <p>RVQ에는 중요한 성질이 하나 있다. <strong>앞쪽 코드북일수록 거친 정보를, 뒤쪽일수록 세밀한 정보를 담는다.</strong> 위의 예에서 첫 코드북만 써도 1.0으로, 이미 0.83에 꽤 가깝다. 소리에서는 앞쪽 코드북이 "무엇이 들리나, 음높이, 대략의 음색"을, 뒤쪽이 "잡음의 질감, 미세한 음색"을 담는다. 그래서 뒤쪽 코드북을 버리면 음질은 떨어지지만 소리는 여전히 알아들을 수 있다. 같은 모델로 여러 비트레이트를 지원할 수 있는 이유다.</p>
+
+      <h3>직접 확인: RVQ 단계를 늘리면 오차가 어떻게 줄어드나</h3>
+      <p>k-평균으로 코드북을 만들어 RVQ를 직접 해 보자. 인코더 출력을 흉내 낸 8차원 벡터 4,000개를, 대표 16개(4비트)짜리 코드북을 하나씩 늘려 가며 양자화한다. 비교를 위해 대표 256개(8비트)짜리 코드북 하나로도 해 본다.</p>
+      <pre><code class="language-python">import torch
+torch.manual_seed(0)
+
+def kmeans(x, K, iters=20):
+    c = x[torch.randperm(len(x))[:K]].clone()          # 무작위 점 K개로 시작
+    for _ in range(iters):
+        ids = torch.cdist(x, c).argmin(1)              # 가장 가까운 대표 찾기
+        for k in range(K):
+            if (ids == k).any(): c[k] = x[ids == k].mean(0)   # 대표를 구역의 평균으로
+    return c
+
+def vq(x, codebook):
+    ids = torch.cdist(x, codebook).argmin(1)
+    return ids, codebook[ids]
+
+x = torch.randn(4000, 8) @ torch.randn(8, 8) * 0.5     # "인코더 출력" 흉내
+
+residual, recon = x.clone(), torch.zeros_like(x)
+for stage in range(4):
+    cb = kmeans(residual, K=16)                       # 이 단계의 코드북 (16개 = 4비트)
+    ids, q = vq(residual, cb)
+    recon += q                                        # 누적 복원
+    residual = x - recon                              # 남은 오차를 다음 단계로
+    print(f"코드북 {stage+1}개 ({4*(stage+1):2d}비트) 오차 {residual.pow(2).mean():.3f}")
+
+cb = kmeans(x, K=256)                                 # 비교: 한 번에 256개 (8비트)
+print(f"코드북 1개 256개 (8비트) 오차 {(x - vq(x, cb)[1]).pow(2).mean():.3f}")</code></pre>
+      <p>이 글을 쓰며 돌린 결과다(CPU 2초).</p>
+      <pre><code class="language-plaintext">양자화 전          오차 2.309
+코드북 1개 ( 4비트) 오차 0.913
+코드북 2개 ( 8비트) 오차 0.461
+코드북 3개 (12비트) 오차 0.243
+코드북 4개 (16비트) 오차 0.135
+코드북 1개 256개 (8비트) 오차 0.351</code></pre>
+      <p>두 가지를 읽을 수 있다. 첫째, 코드북을 하나 더할 때마다 오차가 거의 절반씩 준다. 비트를 더할 때마다 오차가 일정한 비율로 주는 모습은 보통의 PCM 양자화와 닮았다. PCM은 비트 하나를 늘릴 때마다 반올림 단계가 반으로 촘촘해져 오차의 크기가 반으로(제곱으로는 4분의 1로, 약 6 dB) 준다. 둘째, 같은 8비트라도 코드북 하나(256개)가 RVQ 두 단계(16 + 16개)보다 오차가 작다(0.351 대 0.461). RVQ가 공짜는 아니라는 뜻이다. 대신 RVQ는 대표 32개만 저장하고 32번만 비교하면 된다. 16비트로 가면 차이는 극단적이 된다. 코드북 하나로는 대표가 65,536개 필요하지만 RVQ는 64개면 된다. 비트가 커질수록 RVQ만이 현실적인 길이다.</p>
+
+      <h2>비트레이트 계산</h2>
+      <p>RVQ 코덱의 크기는 세 숫자로 정해진다.</p>
+      <div class="math">\[ \text{비트레이트} = \text{프레임률} \times \text{코드북 수} \times \log_2(\text{코드북 크기}) \]</div>
+      <div class="tbl"><table>
+        <thead><tr><th>코덱</th><th>프레임률</th><th>코드북 수</th><th>코드북 크기</th><th>초당 토큰</th><th>비트레이트</th></tr></thead>
+        <tbody>
+          <tr><td>EnCodec 24 kHz</td><td class="n">75 Hz</td><td class="n">8</td><td class="n">1,024 (10비트)</td><td class="n">600</td><td class="n">6 kbps</td></tr>
+          <tr><td>EnCodec 24 kHz</td><td class="n">75 Hz</td><td class="n">32</td><td class="n">1,024 (10비트)</td><td class="n">2,400</td><td class="n">24 kbps</td></tr>
+          <tr><td>Mimi (Moshi)</td><td class="n">12.5 Hz</td><td class="n">8</td><td class="n">2,048 (11비트)</td><td class="n">100</td><td class="n">1.1 kbps</td></tr>
+        </tbody>
+      </table></div>
+      <p>감을 잡기 위해 01편의 숫자와 비교하자. 16 kHz, 16비트 PCM은 \( 16{,}000 \times 16 = 256 \) kbps다. 6 kbps면 약 40분의 1이다. 이렇게 세게 줄였는데도 사람 귀에는 자연스럽게 들린다. 손실 함수가 "파형이 똑같은가"가 아니라 "듣기에 같은가"를 목표로 하기 때문이다. 다음 편에서 그 방법을 본다.</p>
+
+      <h2>점검 질문</h2>
+      <p>먼저 답을 말로 해 본 뒤 펼쳐서 확인한다.</p>
+      <div class="qa"><details><summary><span>Q1</span>언어 모델에게 소리를 "듣게" 할 때는 연속 벡터를 쓰면서, "말하게" 할 때는 왜 이산 토큰이 필요한가?</summary><div><p>입력은 맞힐 필요가 없으니 어떤 벡터든 어댑터로 넣으면 된다. 출력은 다르다. 언어 모델의 맨 위층은 어휘 위의 softmax이고 학습은 cross-entropy로 한다. 다음에 올 것을 "고르려면" 고를 목록, 즉 코드북이 있어야 한다.</p></div></details><details><summary><span>Q2</span>입력 (0.2, 0.9)는 위 코드북의 몇 번 토큰이 되나? 오차는?</summary><div><p>거리²는 0번 0.04 + 0.81 = 0.85, 1번 0.64 + 0.81 = 1.45, 2번 0.04 + 0.01 = 0.05, 3번 0.64 + 0.01 = 0.65. 2번이 가장 가깝다. 되살린 값은 (0, 1), 오차는 (0.2, −0.1)이다.</p></div></details><details><summary><span>Q3</span>straight-through 기법 <code>q = x + (q - x).detach()</code>는 앞으로 계산할 때와 뒤로 기울기를 보낼 때 각각 어떻게 동작하나?</summary><div><p>앞으로는 \( x + q - x = q \)이므로 양자화한 값이 그대로 쓰인다. 뒤로는 <code>detach()</code>한 부분에 기울기가 흐르지 않으니, \( q \)에 대한 기울기가 \( x \)에 대한 기울기로 그대로 넘어간다. 양자화를 "없던 일"로 치고 기울기를 통과시키는 것이다.</p></div></details><details><summary><span>Q4</span>코드북 크기가 1,024인 RVQ에서 75 Hz 기준으로 코드북 4개를 더 쓰면 비트레이트가 얼마나 늘어나나?</summary><div><p>코드북 하나는 10비트, 초당 75번이므로 750 bps씩 늘어난다. 4개면 3 kbps다. EnCodec이 1.5, 3, 6, 12, 24 kbps를 고를 수 있는 것은 코드북을 2, 4, 8, 16, 32개 쓰는 것과 같다.</p></div></details><details><summary><span>Q5</span>RVQ에서 뒤쪽 코드북을 버려도 소리를 알아들을 수 있는 이유는?</summary><div><p>각 단계는 앞 단계가 남긴 오차만 다룬다. 첫 단계가 가장 큰 덩어리(무엇이 들리나, 음높이, 대략의 음색)를 가져가고, 뒤로 갈수록 남은 오차가 작아져 세밀한 부분만 담긴다. 뒤쪽을 버리면 세밀한 질감만 잃는다.</p></div></details><details><summary><span>Q6</span>실습 결과에서 같은 8비트인데 코드북 하나(256개)가 RVQ 두 단계(16 + 16개)보다 오차가 작았다. 그런데도 코덱이 RVQ를 쓰는 이유는?</summary><div><p>코드북 하나는 비트를 늘릴수록 대표 수가 2의 거듭제곱으로 늘어난다. 80비트라면 \( 2^{80} \)개가 필요해 불가능하다. RVQ는 비트를 늘려도 대표 수가 코드북 수에 비례해서만 늘어난다. 같은 비트에서 약간 손해를 보는 대신 큰 비트레이트를 현실적으로 만든다. 또 뒤쪽 코드북을 버려 비트레이트를 고를 수 있다는 장점도 있다.</p></div></details></div>
+      <p>벡터를 번호로 바꾸는 법을 익혔다. 다음 편에서는 이 RVQ를 오토인코더 한가운데에 끼운 <em>뉴럴 코덱</em>을 보고, 그렇게 얻은 토큰을 언어 모델이 어떤 순서로 쓰는지, 그리고 "무엇을 말했나"와 "어떻게 들리나"를 담는 두 종류의 토큰을 본다.</p>
+
+      <h2>자료</h2>
+      <ul class="files">
+        <li><a href="/blog/alm/files/rvq_demo.py">rvq_demo.py <span>이 편의 RVQ 실험 · PY</span></a></li>
+      </ul>
+
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/alm/12-adapter-design.html"><span>이전</span><b>어댑터 설계 &amp; 학습</b></a>
+    <a class="all" href="/blog/alm/">목차</a>
+    <a class="next" href="/blog/alm/14-codec.html"><span>다음</span><b>뉴럴 코덱</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

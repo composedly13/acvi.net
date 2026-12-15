@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>말하는 모델 &amp; 생각하는 모델 — 오디오 언어 모델 원리 16편 — acvi</title>
+<meta name="description" content="오디오 언어 모델 원리 16편 — 말하는 모델 & 생각하는 모델, 듣고 말하고 생각하는 모델">
+<link rel="canonical" href="https://acvi.net/blog/alm/16-alm-speak-think.html">
+<meta property="og:title" content="말하는 모델 &amp; 생각하는 모델 — 오디오 언어 모델 원리 16편 — acvi">
+<meta property="og:description" content="오디오 언어 모델 원리 16편 — 말하는 모델 & 생각하는 모델, 듣고 말하고 생각하는 모델">
+<meta property="og:url" content="https://acvi.net/blog/alm/16-alm-speak-think.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/alm/">오디오 언어 모델 원리</a><span aria-hidden="true">/</span><span aria-current="page">16편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">오디오 언어 모델 원리 · 16편</p>
+    <h1>말하는 모델 &amp; 생각하는 모델</h1>
+    <p class="desc">듣고 말하고 생각하는 모델</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-15">2026.12.15</time></dd></div><div><dt>주제</dt><dd>대화형 ALM · 오디오 추론</dd></div><div><dt>실습</dt><dd>Python</dd></div><div><dt>앞 편</dt><dd><a href="/blog/alm/15-alm-listen.html">듣는 모델</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>마지막 편이다. 앞 편에서 듣고 글로 답하는 모델을 해부했다. 이번 편은 나머지 두 갈래, <em>말하는 모델</em>과 <em>생각하는 모델</em>을 본다. 말하는 모델에서는 13·14편의 코덱 토큰이 드디어 쓰이고, 생각하는 모델에서는 08편의 강화학습이 소리를 만난다. 끝으로 아직 열려 있는 문제들을 정리하며 연재를 마친다.</p>
+
+      <h2>말하는 모델</h2>
+      <h3>출발점: 세 모델을 잇는 방식의 한계</h3>
+      <p>가장 쉬운 음성 비서는 세 모델을 잇는 것이다. 받아쓰기(02편) → 언어 모델 → 음성 합성. 이것을 <em>캐스케이드</em>라고 부른다. 잘 동작하지만 아쉬운 점이 셋 있다.</p>
+      <ul>
+        <li><strong>지연.</strong> 말이 끝나야 받아쓰기가 끝나고, 언어 모델이 답을 어느 정도 써야 음성 합성이 시작된다. 합치면 흔히 1초가 넘는다. 사람끼리의 대화에서 말을 주고받는 간격은 보통 0.2초 남짓이다.</li>
+        <li><strong>정보 손실.</strong> 글을 거치면서 말투, 감정, 웃음, 배경 소리가 사라진다. 02편의 "소리 속 정보의 다섯 층" 중 맨 위층만 남는 셈이다. 화난 목소리로 한 "괜찮아"도 그냥 "괜찮아"가 된다.</li>
+        <li><strong>한 번에 한 사람.</strong> 상대가 말을 마칠 때까지 기다렸다가 답한다. 끼어들기나 "음", "응" 같은 맞장구가 없다.</li>
+      </ul>
+      <p>말하는 ALM은 언어 모델이 직접 코덱 토큰을 내게 해서 이 셋을 풀려고 한다.</p>
+
+      <h3>대표 모델 해부</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>모델 (연도)</th><th>입력</th><th>출력</th><th>글과 말을 어떻게 엮나</th></tr></thead>
+        <tbody>
+          <tr><td>SpeechGPT (2023)</td><td>HuBERT 이산 단위</td><td>같은 단위 → 단위 보코더</td><td>단위를 언어 모델 어휘에 추가. "들은 말 → 글 → 답 글 → 답 말" 순서</td></tr>
+          <tr><td>Moshi (2024)</td><td>Mimi 토큰 (사용자 줄)</td><td>Mimi 토큰 (자기 줄) + 글</td><td>두 줄을 동시에 모델링(전이중). 자기가 할 말의 글을 소리보다 살짝 먼저 예측</td></tr>
+          <tr><td>Qwen2.5-Omni (2025)</td><td>연속 특징 (소리 + 영상)</td><td>글 + 음성 토큰</td><td>Thinker(언어 모델)가 글을 쓰고, Talker가 Thinker의 은닉 상태를 받아 음성 토큰을 흘려 내보냄</td></tr>
+          <tr><td>Kimi-Audio (2025)</td><td>Whisper 연속 특징 + 12.5 Hz 의미 토큰</td><td>글 + 의미 토큰</td><td>언어 모델 몸통 하나에 글 머리와 소리 머리를 나란히. 의미 토큰은 flow matching으로 파형 복원</td></tr>
+          <tr><td>Qwen3-Omni (2025)</td><td>자체 학습 인코더(AuT) 연속 특징</td><td>글 + 여러 코드북 토큰</td><td>Thinker-Talker를 MoE로 키우고, Talker가 코드북을 직접 예측. 가벼운 코덱 디코더로 지연을 줄임</td></tr>
+        </tbody>
+      </table></div>
+      <p>표를 세로로 읽으면 두 가지 설계 축이 보인다.</p>
+      <p><strong>축 1. 글과 말을 차례로 낼까, 나란히 낼까.</strong> SpeechGPT는 차례로(글을 다 쓴 뒤 말) 내서 지연이 길다. Moshi, Kimi-Audio, Qwen-Omni는 나란히 낸다. 그런데 나란히 낼 때도 <strong>글이 조금 앞서가게</strong> 만든다는 공통점이 있다. 14편에서 본 이유 그대로다. 코덱 토큰만으로는 "무엇을 말할지"를 계획하기 어렵다. 1초에 수백 개씩 나오는 토큰 대부분이 음색과 잡음의 세부이기 때문이다. 글은 그 계획을 적는 짧고 똑똑한 표현이다. 사람이 말하기 직전에 머릿속에서 문장을 만드는 것과 비슷해서, Moshi는 이것을 "속말(inner monologue)"이라고 부른다.</p>
+      <p><strong>축 2. 차례로 주고받을까, 동시에 들을까.</strong> 대부분은 "사용자 말이 끝남 → 모델이 답함"의 차례 방식이다. Moshi는 사용자의 소리와 자기 소리를 12.5 Hz 프레임마다 <strong>동시에</strong> 모델링한다. 그래서 듣는 중에도 말할 수 있고, 끼어들 수도, 끼어들면 멈출 수도 있다. 이것을 <em>전이중</em>(full-duplex)이라고 한다. 전화가 양쪽에서 동시에 말할 수 있는 것과 같다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 240" role="img" aria-label="전이중 대화. 80 ms 프레임마다 모델은 사용자 스트림을 듣고 자기 스트림에 말하거나 침묵을 낸다. 사용자가 말하는 중에도 모델이 맞장구를 칠 수 있다"><text class="t-mi" x="24" y="76">사용자</text><text class="t-mi" x="24" y="136">모델</text><text class="t-lb" x="24" y="156">(속말 글)</text><rect class="f-p" x="110" y="58" width="24" height="26" rx="2" opacity="0.7"/><rect class="s-dash" x="110" y="118" width="24" height="26" rx="2" opacity="1"/><rect class="f-p" x="139" y="58" width="24" height="26" rx="2" opacity="0.7"/><rect class="s-dash" x="139" y="118" width="24" height="26" rx="2" opacity="1"/><rect class="f-p" x="168" y="58" width="24" height="26" rx="2" opacity="0.7"/><rect class="s-dash" x="168" y="118" width="24" height="26" rx="2" opacity="1"/><rect class="f-p" x="197" y="58" width="24" height="26" rx="2" opacity="0.7"/><rect class="s-dash" x="197" y="118" width="24" height="26" rx="2" opacity="1"/><rect class="f-p" x="226" y="58" width="24" height="26" rx="2" opacity="0.7"/><rect class="f-pk" x="226" y="118" width="24" height="26" rx="2" opacity="0.8"/><rect class="f-p" x="255" y="58" width="24" height="26" rx="2" opacity="0.7"/><rect class="s-dash" x="255" y="118" width="24" height="26" rx="2" opacity="1"/><rect class="s-dash" x="284" y="58" width="24" height="26" rx="2" opacity="1"/><rect class="s-dash" x="284" y="118" width="24" height="26" rx="2" opacity="1"/><rect class="s-dash" x="313" y="58" width="24" height="26" rx="2" opacity="1"/><rect class="f-c" x="313" y="118" width="24" height="26" rx="2" opacity="0.8"/><rect class="s-dash" x="342" y="58" width="24" height="26" rx="2" opacity="1"/><rect class="f-c" x="342" y="118" width="24" height="26" rx="2" opacity="0.8"/><rect class="s-dash" x="371" y="58" width="24" height="26" rx="2" opacity="1"/><rect class="f-c" x="371" y="118" width="24" height="26" rx="2" opacity="0.8"/><rect class="s-dash" x="400" y="58" width="24" height="26" rx="2" opacity="1"/><rect class="f-c" x="400" y="118" width="24" height="26" rx="2" opacity="0.8"/><rect class="s-dash" x="429" y="58" width="24" height="26" rx="2" opacity="1"/><rect class="f-c" x="429" y="118" width="24" height="26" rx="2" opacity="0.8"/><rect class="s-dash" x="458" y="58" width="24" height="26" rx="2" opacity="1"/><rect class="f-c" x="458" y="118" width="24" height="26" rx="2" opacity="0.8"/><rect class="f-p" x="487" y="58" width="24" height="26" rx="2" opacity="0.7"/><rect class="f-c" x="487" y="118" width="24" height="26" rx="2" opacity="0.8"/><rect class="f-p" x="516" y="58" width="24" height="26" rx="2" opacity="0.7"/><rect class="s-dash" x="516" y="118" width="24" height="26" rx="2" opacity="1"/><rect class="s-dash" x="545" y="58" width="24" height="26" rx="2" opacity="1"/><rect class="f-c" x="545" y="118" width="24" height="26" rx="2" opacity="0.8"/><rect class="s-dash" x="574" y="58" width="24" height="26" rx="2" opacity="1"/><rect class="f-c" x="574" y="118" width="24" height="26" rx="2" opacity="0.8"/><rect class="s-dash" x="603" y="58" width="24" height="26" rx="2" opacity="1"/><rect class="f-c" x="603" y="118" width="24" height="26" rx="2" opacity="0.8"/><rect class="s-dash" x="632" y="58" width="24" height="26" rx="2" opacity="1"/><rect class="f-c" x="632" y="118" width="24" height="26" rx="2" opacity="0.8"/><rect class="s-dash" x="661" y="58" width="24" height="26" rx="2" opacity="1"/><rect class="s-dash" x="661" y="118" width="24" height="26" rx="2" opacity="1"/><text class="t-lb" x="226" y="176" text-anchor="middle">맞장구 "응"</text><text class="t-lb" x="487" y="40" text-anchor="middle">끼어들기 · 모델은 곧 멈춘다</text><path class="g-a" d="M110 200H690"/><path class="g-a" d="M110 196V204M139 196V204"/><text class="t-lb" x="145" y="222">한 칸 = 80 ms (12.5 Hz)</text><text class="t-lb" x="690" y="222" text-anchor="end">점선 = 침묵</text></svg></div>
+        <figcaption>전이중 대화. 모델은 80 ms 프레임마다 사용자 줄을 듣고 자기 줄에 무언가를 낸다. "지금은 침묵"도 하나의 선택이다. 사용자가 말하는 중에도 맞장구를 칠 수 있다</figcaption>
+      </figure>
+      <p>그림에서 "침묵"도 하나의 출력이라는 점이 중요하다. 모델은 매 프레임 "지금 말할까, 가만히 있을까"를 고른다. 그래서 따로 "상대가 말을 끝냈나"를 판단하는 장치가 필요 없다. 언제 말할지까지 언어 모델이 다음 토큰 예측으로 배운다.</p>
+
+      <h3>Thinker-Talker: 머리와 입의 분업</h3>
+      <p>Qwen2.5-Omni의 구조는 머리와 입에 비유된다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 300" role="img" aria-label="Thinker-Talker 구조. Thinker는 듣고 글로 답을 쓰고, Talker는 Thinker의 글과 은닉 상태를 받아 코덱 토큰을 내며, 코덱 디코더가 이를 말소리로 바꾼다"><rect class="s-ax" x="24" y="60" width="90" height="44" rx="3"/><text class="t-tx" x="69" y="87" text-anchor="middle">소리</text><path class="s-win" d="M118 82H140M134 77L140 82L134 87"/><rect class="s-sig" x="144" y="40" width="200" height="84" rx="3"/><text class="t-c" x="244" y="76" text-anchor="middle">Thinker</text><text class="t-lb" x="244" y="98" text-anchor="middle">인코더 + 언어 모델</text><path class="s-win" d="M348 82H380M374 77L380 82L374 87"/><text class="t-tx" x="388" y="78">글 답</text><text class="t-lb" x="388" y="98">"괜찮아요, 천천히…"</text><path class="s-win" d="M244 128V180H262"/><path class="s-win" d="M256 175L262 180L256 185"/><text class="t-lb" x="236" y="160" text-anchor="end">글 + 은닉 상태</text><rect class="s-ax" x="264" y="158" width="160" height="44" rx="3"/><text class="t-tx" x="344" y="185" text-anchor="middle">Talker</text><path class="s-win" d="M428 180H450M444 175L450 180L444 185"/><rect class="f-c" x="454" y="168" width="10" height="24" opacity=".8"/><rect class="f-c" x="468" y="168" width="10" height="24" opacity=".8"/><rect class="f-c" x="482" y="168" width="10" height="24" opacity=".8"/><rect class="f-c" x="496" y="168" width="10" height="24" opacity=".8"/><rect class="f-c" x="510" y="168" width="10" height="24" opacity=".8"/><text class="t-lb" x="454" y="216">코덱 토큰</text><path class="s-win" d="M528 180H550M544 175L550 180L544 185"/><rect class="s-ax" x="554" y="158" width="80" height="44" rx="3"/><text class="t-tx" x="594" y="185" text-anchor="middle">디코더</text><path class="s-win" d="M638 180H660M654 175L660 180L654 185"/><text class="t-c" x="664" y="185">말</text><text class="t-lb" x="24" y="270">Thinker가 몇 토큰 앞서 쓰면 Talker가 곧바로 따라가며 말을 시작한다</text></svg></div>
+        <figcaption>Thinker-Talker. Thinker는 듣는 모델 그대로 글을 쓰고, Talker는 글과 함께 Thinker의 은닉 상태를 받아 코덱 토큰을 낸다</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Thinker.</strong> 15편의 듣는 모델 그대로다. 인코더 + 언어 모델이 들은 것을 이해하고 답을 글로 쓴다.</li>
+        <li><strong>Talker.</strong> 따로 있는 작은 자기회귀 모델이다. Thinker가 쓴 글뿐 아니라 <strong>은닉 상태</strong>까지 받아 음성 토큰을 낸다. 은닉 상태에는 "이 문장을 어떤 말투로 해야 하는지" 같은, 글에는 없는 정보가 남아 있다. 그래서 글만 넘기는 캐스케이드보다 자연스럽다.</li>
+      </ul>
+      <p>둘은 함께 학습되고, Thinker가 글을 몇 토큰 쓰면 Talker가 곧바로 따라가며 말을 시작한다. 장점은 분업이다. Thinker는 듣는 모델의 레시피(연속 특징, 글 출력)를 그대로 쓰므로 이해 성능이 떨어지지 않고, 말을 만드는 부담은 Talker가 진다. 14편의 결론 "들을 때는 연속, 말할 때는 이산"을 모델 구조로 옮긴 것이다.</p>
+
+      <h3>손계산: Moshi의 지연은 어디서 오나</h3>
+      <p>Mimi는 12.5 Hz라 프레임 하나가 \( 1 / 12.5 = 80 \) ms다. 모델은 프레임 하나를 다 들어야 그 프레임에 대한 응답을 낼 수 있다. 여기서 80 ms. 또 Moshi는 음향 코드북을 의미 코드북보다 한 프레임 늦게 예측한다(14편의 지연 패턴). 여기서 다시 80 ms. 그래서 이론상 최소 지연은</p>
+      <div class="math">\[ 80\ \text{ms} + 80\ \text{ms} = 160\ \text{ms} \]</div>
+      <p>이고, 논문이 보고한 실제 지연은 약 200 ms다. 사람끼리 대화할 때 말을 주고받는 간격과 비슷하다. 만약 EnCodec 75 Hz 토큰을 평탄화해 썼다면, 1초를 말하는 데 큰 모델이 600번 돌아야 해서 실시간이 불가능하다. 14편에서 Mimi의 12.5 Hz가 중요하다고 한 이유다.</p>
+
+      <h2>생각하는 모델</h2>
+      <p>08편에서 언어 모델이 "생각한 뒤 답하게" 만드는 법을 봤다. 소리에서도 같은 두 길이 있다.</p>
+      <ul>
+        <li><strong>생각 데이터로 미세조정.</strong> 문제마다 단계별 풀이를 만들어 SFT를 한다. 풀이는 보통 큰 언어 모델이 소리의 설명문과 라벨을 보고 써 준다(12편의 데이터 만들기와 같다). Audio Flamingo 3의 생각 모드 등이 이 방식이다.</li>
+        <li><strong>규칙 보상으로 강화학습(GRPO).</strong> 객관식은 정답이 분명하니, 사람의 선호를 배운 채점 모델 없이 "맞으면 1점"으로 보상을 줄 수 있다. 2025년 초 Qwen2-Audio에 GRPO를 적용한 연구가 적은 데이터로도 MMAU 점수를 올리면서 이 방식이 퍼졌다.</li>
+      </ul>
+
+      <h3>손계산: 소리 문제의 GRPO</h3>
+      <p>08편의 GRPO를 소리 객관식에 그대로 써 보자. 같은 질문에 답을 네 개 뽑고, 형식을 지키면 0.2점, 정답이면 1점을 준다. 각 답의 <em>어드밴티지</em>는 그룹 안에서 표준화한 보상이다.</p>
+      <div class="math">\[ A_i = \frac{r_i - \mathrm{mean}(r)}{\mathrm{std}(r)} \]</div>
+      <pre><code class="language-python">import re, statistics as st
+
+def reward(output: str, answer: str) -&gt; float:
+    """소리 객관식 문제용 규칙 보상: 형식 0.2 + 정답 1.0"""
+    fmt = bool(re.search(r"&lt;think&gt;.*&lt;/think&gt;\s*&lt;answer&gt;.*&lt;/answer&gt;", output, re.S))
+    m = re.search(r"&lt;answer&gt;\s*(.*?)\s*&lt;/answer&gt;", output, re.S)
+    correct = m is not None and m.group(1).strip() == answer
+    return 0.2 * fmt + 1.0 * correct
+
+# 질문: "개 짖는 소리 다음에 들린 소리는?"  정답: "(B) 자동차 경적"
+group = [
+    "&lt;think&gt;짖는 소리 뒤 2초쯤 짧고 높은 경적&lt;/think&gt;&lt;answer&gt;(B) 자동차 경적&lt;/answer&gt;",
+    "&lt;think&gt;개가 있으니 고양이도 있을 것&lt;/think&gt;&lt;answer&gt;(C) 고양이&lt;/answer&gt;",
+    "(B) 자동차 경적",                       # 맞혔지만 형식을 어겨 답을 읽을 수 없음
+    "&lt;think&gt;뒤에 사이렌 같은 소리&lt;/think&gt;&lt;answer&gt;(A) 사이렌&lt;/answer&gt;",
+]
+r = [reward(o, "(B) 자동차 경적") for o in group]
+mu, sd = st.mean(r), st.pstdev(r)
+adv = [(x - mu) / sd for x in r]
+print("보상      ", r)
+print("어드밴티지", [round(a, 2) for a in adv])</code></pre>
+      <pre><code class="language-plaintext">보상       [1.2, 0.2, 0.0, 0.2]
+어드밴티지 [1.71, -0.43, -0.85, -0.43]</code></pre>
+      <p>손으로 확인해 보자. 평균은 \( (1.2 + 0.2 + 0 + 0.2) / 4 = 0.4 \), 편차는 0.8, −0.2, −0.4, −0.2, 편차 제곱의 평균은 \( (0.64 + 0.04 + 0.16 + 0.04) / 4 = 0.22 \), 표준편차는 \( \sqrt{0.22} \approx 0.469 \)다. 첫 답은 \( 0.8 / 0.469 \approx 1.71 \)이다. 첫 번째 답만 평균보다 높아 확률이 올라가고, 나머지는 내려간다.</p>
+      <p>두 번째 답의 생각을 보자. "개가 있으니 고양이도 있을 것." 소리를 듣지 않고 상식으로 추측했다. 이것이 다음 문제로 이어진다.</p>
+
+      <h3>함정: 길게 생각할수록 덜 듣는다</h3>
+      <p>글만 다루는 언어 모델에서는 생각이 길수록 대체로 정답률이 오른다. 그런데 소리에서는 초기 연구들이 반대 현상을 보고했다. 생각을 길게 시키면 점수가 오히려 떨어지거나 그대로였다. 생각이 소리가 아니라 질문의 글과 상식에 기대어 흘러가기 때문이다. 15편의 "글 지름길"이 생각 과정 안에서 일어나는 셈이다.</p>
+      <p>2025년 말 발표된 Step-Audio-R1은 이 문제를 정면으로 다뤘다. 생각 과정이 실제 소리의 성질(높이, 리듬, 음색, 시간 순서)을 근거로 삼도록 만드는 학습 방식을 써서, 소리에서도 "생각할수록 좋아지는" 모델을 만들었다고 보고한다. 메시지는 하나다. <strong>추론은 지각 위에 쌓여야 한다.</strong> 잘 듣지 못하는 모델에게 오래 생각하라고 하면, 들은 것이 아니라 아는 것으로 답을 지어낸다.</p>
+
+      <h2>전용 모델이 아직 이기는 곳</h2>
+      <p>ALM은 무엇이든 말로 답할 수 있지만, 모든 일을 잘하지는 않는다. 정밀한 신호 수준의 일은 아직 그 일만 하는 전용 모델이 낫다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>과제</th><th>왜 ALM이 약한가</th><th>연재 연결</th></tr></thead>
+        <tbody>
+          <tr><td>소리 사건의 시작·끝 찾기</td><td>학습 데이터에 시각 정보가 거의 없고, 답을 글로 쓰니 초 단위 숫자가 부정확</td><td>12·15편</td></tr>
+          <tr><td>겹친 소리 세기·분리</td><td>큰 소리에 집중, 출력이 글이라 파형을 낼 수 없음</td><td>14편 코덱도 분리 품질까지는 부족</td></tr>
+          <tr><td>방향·거리</td><td>대부분 모노(채널 하나)로 학습</td><td>01편의 다채널 정보가 인코더에서 빠짐</td></tr>
+          <tr><td>미세한 소리 구별</td><td>말로 구별하기 어려운 음색 차이</td><td>09·10편 인코더의 한계</td></tr>
+        </tbody>
+      </table></div>
+      <p>현실적인 설계는 분업이다. 사건 검출이나 분리 같은 전용 모델이 정밀한 신호 수준의 일을 하고, ALM은 그 결과를 받아 "그래서 이 장면은 무슨 상황인가"를 추론한다. 언어 모델이 계산기를 도구로 쓰듯, ALM이 소리 분석 모델을 도구로 불러 쓰는 연구도 이 방향이다.</p>
+
+      <h2>열린 문제</h2>
+      <ul>
+        <li><strong>시간에 근거한 답.</strong> "개가 3.2~4.1초에 짖는다"처럼 답에 구간을 붙이도록 학습하기. 시작과 끝 시각이 적힌 라벨이 그대로 정답이 된다.</li>
+        <li><strong>겹침에 강한 인코더.</strong> 분리 모델의 표현을 인코더로 쓰거나, 분리된 소리마다 따로 토큰을 만들어 언어 모델에 넣기.</li>
+        <li><strong>환각 줄이기.</strong> 규칙 보상 강화학습에 "없는 소리에 아니오라고 답하면 보상"을 넣기. 정답 라벨이 있는 데이터는 이런 보상을 공짜로 만든다.</li>
+        <li><strong>열린 답의 채점.</strong> 자유롭게 쓴 설명을 어떻게 채점할까. 언어 모델을 채점자로 쓰는 방식이 많지만, 채점자도 소리를 듣지 못하니 글 상식에 기대는 문제가 남는다.</li>
+        <li><strong>말소리 아닌 소리의 의미 토큰.</strong> 14편에서 본 빈칸이다. 환경음과 음악을 "무엇이 들리나" 단위로 담는 생성용 토큰은 아직 표준이 없다.</li>
+      </ul>
+      <p>눈치챘겠지만 이 목록은 신호처리와 소리 분석에서 오래 쌓아 온 자산, 즉 <strong>시각까지 정확한 라벨</strong>과 <strong>겹친 소리를 다루는 감각</strong>이 지금 ALM에 가장 부족한 부분과 정확히 겹친다.</p>
+
+      <h2>점검 질문</h2>
+      <p>먼저 답을 말로 해 본 뒤 펼쳐서 확인한다.</p>
+      <div class="qa"><details><summary><span>Q1</span>Thinker-Talker에서 Talker에게 글만 주지 않고 Thinker의 은닉 상태를 주는 이유는?</summary><div><p>글은 무엇을 말할지만 담는다. 은닉 상태에는 문맥, 감정, 강조처럼 어떻게 말할지에 필요한 정보가 남아 있다. 글만 넘기면 캐스케이드와 같은 정보 손실이 생긴다. 또 Thinker가 문장을 끝까지 쓰기 전에 Talker가 따라 시작할 수 있어 지연이 줄어든다.</p></div></details><details><summary><span>Q2</span>말하는 모델이 글과 말을 나란히 낼 때도 글을 조금 앞세우는 이유는?</summary><div><p>코덱 토큰은 대부분 음색과 잡음의 세부라 그것만으로는 "무엇을 말할지"를 길게 계획하기 어렵다. 글은 내용을 짧게 담는 표현이라, 글이 먼저 나와 있으면 소리 토큰은 그 내용을 어떻게 소리 낼지만 정하면 된다.</p></div></details><details><summary><span>Q3</span>Mimi가 12.5 Hz가 아니라 25 Hz였다면 Moshi의 이론상 지연과 비용은 어떻게 바뀔까?</summary><div><p>프레임이 40 ms가 되니 지연은 40 + 40 = 80 ms로 준다. 대신 큰 시간 Transformer가 1초에 25번 돌아야 하고, 같은 대화의 줄이 두 배로 길어져 attention 비용은 최대 네 배가 된다. 지연과 비용의 교환이다. 12.5 Hz는 사람이 느끼기에 충분히 빠르면서 감당할 수 있는 길이를 고른 지점이다.</p></div></details><details><summary><span>Q4</span>GRPO에서 그룹 네 개가 모두 정답(보상 1.2)이면 어드밴티지는? 학습에 무슨 뜻인가?</summary><div><p>모두 평균과 같으니 어드밴티지는 전부 0이다(표준편차도 0이라 보통 작은 값을 더해 나눈다). 기울기가 없어 배우는 것이 없다. 다 틀려도 마찬가지다. 너무 쉬운 문제와 너무 어려운 문제는 배울 것을 주지 못하므로, 실제 연구들은 모델이 가끔 맞히는 난이도의 문제를 골라 쓴다.</p></div></details><details><summary><span>Q5</span>소리 문제에서 생각을 길게 시켰더니 점수가 떨어졌다. 무엇을 의심해야 하나?</summary><div><p>생각이 소리가 아니라 질문의 글과 상식에 기대고 있을 가능성이다. 생각 과정에 실제 소리의 성질(높이, 리듬, 시간 순서)에 대한 언급이 있는지 보고, 15편의 대조군처럼 무음을 넣었을 때도 같은 생각과 답이 나오는지 확인한다.</p></div></details><details><summary><span>Q6</span>(설계 문제) 녹음된 장면을 설명하고 소리 사건의 순서를 답하는 도우미를 만든다면 세 갈래 중 무엇을, 인코더는 무엇을 고를까?</summary><div><p>정답이 하나는 아니다. 한 예로, 출력은 글이면 충분하니 듣는 모델에, 순서 추론이 필요하면 생각 학습을 더한다. 인코더는 환경음에 강한 BEATs나 환경음까지 학습된 통합 인코더를 고르고, 시간 해상도를 지키도록 어댑터의 풀링을 약하게(초당 25개 이상) 둔다. 학습 데이터는 시작·끝 시각이 적힌 라벨을 "몇 초에 무슨 소리" 문장으로 바꾼 질의응답으로 만든다. 더 나아가 사건 검출 모델의 결과를 글로 함께 넣어 줄 수도 있다.</p></div></details></div>
+
+      <h2>연재를 마치며</h2>
+      <p>01편의 log-멜에서 출발해 받아쓰기, 신경망, 언어 모델, Attention과 Transformer, 사전학습과 미세조정, 인코더, 어댑터, 이산 토큰과 코덱을 거쳐 실제 ALM까지 왔다. 이제 어떤 ALM 논문을 펼쳐도 해부표 여섯 칸을 채울 수 있을 것이다. 모르는 말이 나오면 해당 편으로 돌아가면 된다.</p>
+      <p>다음 걸음으로 두 가지를 권한다.</p>
+      <ul>
+        <li><strong>논문 한 편을 끝까지.</strong> Qwen2-Audio 기술 보고서나 Audio Flamingo 3 논문을 해부표를 채우며 읽어 보자.</li>
+        <li><strong>15편 실습을 내 녹음으로.</strong> 녹음 20개쯤으로 환각률과 대조군 결과를 표로 만들어 보면, 이 연재의 내용이 숫자로 내 것이 된다.</li>
+      </ul>
+
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/alm/15-alm-listen.html"><span>이전</span><b>듣는 모델</b></a>
+    <a class="all" href="/blog/alm/">목차</a>
+    <span class="next"></span>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

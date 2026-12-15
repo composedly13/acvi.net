@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>받아쓰기의 두 방식 — 오디오 언어 모델 원리 02편 — acvi</title>
+<meta name="description" content="오디오 언어 모델 원리 02편 — 받아쓰기의 두 방식, 길이가 다른 소리와 글자를 맞추는 법">
+<link rel="canonical" href="https://acvi.net/blog/alm/02-asr.html">
+<meta property="og:title" content="받아쓰기의 두 방식 — 오디오 언어 모델 원리 02편 — acvi">
+<meta property="og:description" content="오디오 언어 모델 원리 02편 — 받아쓰기의 두 방식, 길이가 다른 소리와 글자를 맞추는 법">
+<meta property="og:url" content="https://acvi.net/blog/alm/02-asr.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/alm/">오디오 언어 모델 원리</a><span aria-hidden="true">/</span><span aria-current="page">02편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">오디오 언어 모델 원리 · 02편</p>
+    <h1>받아쓰기의 두 방식</h1>
+    <p class="desc">길이가 다른 소리와 글자를 맞추는 법</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-15">2026.12.15</time></dd></div><div><dt>주제</dt><dd>CTC · attention 디코더 · 정보의 층</dd></div><div><dt>실습</dt><dd>Python</dd></div><div><dt>앞 편</dt><dd><a href="/blog/alm/01-logmel.html">소리에서 log-멜까지</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>앞 편에서 30초 소리를 3,000개 프레임의 줄로 바꿨다. 이번 편은 이 줄로 가장 오래된 과제, 받아쓰기(음성 인식, <em>ASR</em>)를 해 본다. 받아쓰기는 ALM의 직계 조상이다. 받아쓰기 모델이 어떤 구조로 진화했는지를 따라가면, 왜 ALM이 "소리 인코더 + 언어 모델"이라는 지금의 모양을 갖게 되었는지가 자연스럽게 보인다.</p>
+
+      <h2>길이가 맞지 않는다: 정렬 문제</h2>
+      <p>"cat"이라고 말한 1초짜리 녹음을 생각해 보자. 프레임은 100개인데 글자는 3개다. 입력과 출력의 길이가 다르다. 게다가 어느 프레임이 어느 글자에 해당하는지 알려 주는 정답은 없다. 학습 데이터에 있는 것은 녹음 파일과 "cat"이라는 글자뿐이다. 사람이 프레임마다 "여기서부터 여기까지 c"라고 표시해 주는 일은 너무 비싸서, 수만 시간 분량의 데이터에는 할 수 없다.</p>
+      <p>게다가 같은 "cat"이라도 사람마다, 말할 때마다 길이가 다르다. 천천히 말하면 a가 40프레임을 차지하고, 빨리 말하면 10프레임이다. 앞뒤로 침묵도 붙어 있다. 100개의 입력을 3개의 출력에 맞추는 방법, 즉 <em>정렬</em>(alignment)을 모델이 스스로 찾아야 한다.</p>
+      <p>이 문제에는 대표적인 해법이 두 가지 있다. 하나는 가능한 정렬을 모두 고려해 더하는 방법(CTC)이고, 다른 하나는 정렬을 따로 다루지 않고 글자를 하나씩 생성하는 방법(attention 디코더)이다.</p>
+
+      <h2>CTC: 빈칸을 끼워 길이를 맞추기</h2>
+      <p><em>CTC</em>(Connectionist Temporal Classification)의 발상은 단순하다. 출력을 입력과 같은 길이로 만들어 버리는 것이다. 프레임마다 "어떤 글자인지, 또는 아무 글자도 아닌지"를 하나씩 고르게 한다. "아무 글자도 아님"을 뜻하는 특별한 기호를 <em>빈칸</em>(blank)이라 하고, 여기서는 –로 쓴다. 그러면 프레임 수만큼의 긴 출력이 나오는데, 이를 두 규칙으로 줄여 최종 글자를 얻는다.</p>
+      <ol>
+        <li>연달아 나온 같은 글자는 하나로 합친다.</li>
+        <li>그다음 빈칸을 모두 지운다.</li>
+      </ol>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 300" role="img" aria-label="CTC 출력 줄이기: 같은 글자 합치기, 빈칸 지우기. c c 빈칸 a t t는 cat, l 빈칸 l 빈칸 o o는 llo"><rect class="s-win" x="62.0" y="30" width="36" height="40" rx="2"/><text class="t-tx" x="80.0" y="56" text-anchor="middle">c</text><rect class="s-win" x="102.0" y="30" width="36" height="40" rx="2"/><text class="t-tx" x="120.0" y="56" text-anchor="middle">c</text><rect class="s-win" x="142.0" y="30" width="36" height="40" rx="2"/><text class="t-lb" x="160.0" y="56" text-anchor="middle">–</text><rect class="s-win" x="182.0" y="30" width="36" height="40" rx="2"/><text class="t-tx" x="200.0" y="56" text-anchor="middle">a</text><rect class="s-win" x="222.0" y="30" width="36" height="40" rx="2"/><text class="t-tx" x="240.0" y="56" text-anchor="middle">t</text><rect class="s-win" x="262.0" y="30" width="36" height="40" rx="2"/><text class="t-tx" x="280.0" y="56" text-anchor="middle">t</text><rect class="s-win" x="102.0" y="130" width="36" height="40" rx="2"/><text class="t-tx" x="120.0" y="156" text-anchor="middle">c</text><rect class="s-win" x="142.0" y="130" width="36" height="40" rx="2"/><text class="t-lb" x="160.0" y="156" text-anchor="middle">–</text><rect class="s-win" x="182.0" y="130" width="36" height="40" rx="2"/><text class="t-tx" x="200.0" y="156" text-anchor="middle">a</text><rect class="s-win" x="222.0" y="130" width="36" height="40" rx="2"/><text class="t-tx" x="240.0" y="156" text-anchor="middle">t</text><text class="t-c" x="180" y="262" text-anchor="middle" style="font-size:22px">cat</text><path class="s-dash" d="M180 74V124"/><path class="s-win" d="M175 118L180 124L185 118"/><text class="t-p" x="192" y="105">같은 글자 합치기</text><path class="s-dash" d="M180 174V232"/><path class="s-win" d="M175 226L180 232L185 226"/><text class="t-p" x="192" y="209">빈칸 지우기</text><rect class="s-win" x="422.0" y="30" width="36" height="40" rx="2"/><text class="t-tx" x="440.0" y="56" text-anchor="middle">l</text><rect class="s-win" x="462.0" y="30" width="36" height="40" rx="2"/><text class="t-lb" x="480.0" y="56" text-anchor="middle">–</text><rect class="s-win" x="502.0" y="30" width="36" height="40" rx="2"/><text class="t-tx" x="520.0" y="56" text-anchor="middle">l</text><rect class="s-win" x="542.0" y="30" width="36" height="40" rx="2"/><text class="t-lb" x="560.0" y="56" text-anchor="middle">–</text><rect class="s-win" x="582.0" y="30" width="36" height="40" rx="2"/><text class="t-tx" x="600.0" y="56" text-anchor="middle">o</text><rect class="s-win" x="622.0" y="30" width="36" height="40" rx="2"/><text class="t-tx" x="640.0" y="56" text-anchor="middle">o</text><rect class="s-win" x="442.0" y="130" width="36" height="40" rx="2"/><text class="t-tx" x="460.0" y="156" text-anchor="middle">l</text><rect class="s-win" x="482.0" y="130" width="36" height="40" rx="2"/><text class="t-lb" x="500.0" y="156" text-anchor="middle">–</text><rect class="s-win" x="522.0" y="130" width="36" height="40" rx="2"/><text class="t-tx" x="540.0" y="156" text-anchor="middle">l</text><rect class="s-win" x="562.0" y="130" width="36" height="40" rx="2"/><text class="t-lb" x="580.0" y="156" text-anchor="middle">–</text><rect class="s-win" x="602.0" y="130" width="36" height="40" rx="2"/><text class="t-tx" x="620.0" y="156" text-anchor="middle">o</text><text class="t-c" x="540" y="262" text-anchor="middle" style="font-size:22px">llo</text><path class="s-dash" d="M540 74V124"/><path class="s-win" d="M535 118L540 124L545 118"/><text class="t-p" x="552" y="105">같은 글자 합치기</text><path class="s-dash" d="M540 174V232"/><path class="s-win" d="M535 226L540 232L545 226"/><text class="t-p" x="552" y="209">빈칸 지우기</text><path class="g-a" d="M360 20V280"/></svg></div>
+        <figcaption>CTC의 두 규칙. 왼쪽은 "cat", 오른쪽은 가운데 빈칸이 두 l을 갈라 놓아 "llo"가 된다</figcaption>
+      </figure>
+      <p>규칙 1은 같은 글자가 여러 프레임에 걸쳐 길게 발음되는 경우를 처리한다. a를 10프레임 동안 말했다면 "a a a a a a a a a a"가 나오고, 이것이 a 하나로 합쳐진다. 빈칸은 두 가지 역할을 한다. 첫째, 글자와 글자 사이나 침묵 구간처럼 "여기는 아무 글자도 아니다"라고 말할 자리를 준다. 둘째, 같은 글자가 연속되는 단어를 가능하게 한다. 그림 오른쪽처럼 빈칸이 없다면 "ll"은 규칙 1에 의해 l 하나로 뭉쳐 버린다. 사이에 빈칸이 끼면 두 l은 따로 살아남는다.</p>
+
+      <h2>모든 정렬을 더하기: 작은 예로 손계산</h2>
+      <p>같은 "cat"으로 줄어드는 프레임별 출력은 여러 가지다. "c c – a t t"도, "c a a – – t"도, "– c – a – t"도 모두 cat이 된다. 정답 정렬을 모르니, CTC는 <strong>정답으로 줄어드는 모든 출력의 확률을 더한 값</strong>을 정답의 확률로 삼고, 이 값을 키우는 방향으로 학습한다.</p>
+      <p>아주 작은 예로 직접 계산해 보자. 프레임이 3개이고, 쓸 수 있는 기호는 a와 빈칸 두 개뿐이며, 정답은 "a"다. 모델이 프레임마다 다음 확률을 냈다고 하자.</p>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>프레임 1</th><th>프레임 2</th><th>프레임 3</th></tr></thead>
+        <tbody>
+          <tr><td>a</td><td class="n">0.6</td><td class="n">0.5</td><td class="n">0.2</td></tr>
+          <tr><td>빈칸 –</td><td class="n">0.4</td><td class="n">0.5</td><td class="n">0.8</td></tr>
+        </tbody>
+      </table></div>
+      <p>세 프레임에서 고를 수 있는 출력은 \( 2^3 = 8 \)가지다. 이 중 규칙을 적용해 "a"가 되는 것을 골라 확률을 구한다. 프레임마다 고르는 일은 서로 독립이라고 가정하므로, 출력 하나의 확률은 프레임별 확률의 곱이다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>프레임별 출력</th><th>줄인 결과</th><th>확률</th></tr></thead>
+        <tbody>
+          <tr><td>a a a</td><td>a</td><td class="n">0.6 × 0.5 × 0.2 = 0.06</td></tr>
+          <tr><td>a a –</td><td>a</td><td class="n">0.6 × 0.5 × 0.8 = 0.24</td></tr>
+          <tr><td>a – –</td><td>a</td><td class="n">0.6 × 0.5 × 0.8 = 0.24</td></tr>
+          <tr><td>– a a</td><td>a</td><td class="n">0.4 × 0.5 × 0.2 = 0.04</td></tr>
+          <tr><td>– a –</td><td>a</td><td class="n">0.4 × 0.5 × 0.8 = 0.16</td></tr>
+          <tr><td>– – a</td><td>a</td><td class="n">0.4 × 0.5 × 0.2 = 0.04</td></tr>
+          <tr><td>a – a</td><td>aa (오답)</td><td class="n">0.06</td></tr>
+          <tr><td>– – –</td><td>빈 글자 (오답)</td><td class="n">0.16</td></tr>
+        </tbody>
+      </table></div>
+      <p>정답 "a"로 줄어드는 여섯 줄의 확률을 더하면 \( 0.06 + 0.24 + 0.24 + 0.04 + 0.16 + 0.04 = 0.78 \)이다. 오답 두 줄(0.06 + 0.16 = 0.22)과 합치면 정확히 1이 된다. 학습은 이 0.78을 1에 가깝게 만드는 방향, 정확히는 \( -\log 0.78 \approx 0.25 \)를 줄이는 방향으로 모델을 고친다. 그러면 모델은 "a – a"나 "– – –" 쪽의 확률을 줄이게 된다. 어느 프레임이 a인지는 아무도 알려 주지 않았지만, 정답으로 가는 길들의 확률을 키우다 보면 그럴듯한 정렬이 저절로 생긴다.</p>
+      <p>이 계산을 식으로 쓰면 다음과 같다.</p>
+      <div class="math">\[ P(y \mid x) = \sum_{\pi \in \mathcal{B}^{-1}(y)} \prod_{t=1}^{T} p_t(\pi_t \mid x) \]</div>
+      <p>\( x \)는 소리, \( y \)는 정답 글자, \( \pi \)는 프레임별 출력 한 줄, \( \mathcal{B} \)는 "합치고 빈칸 지우기" 규칙이다. \( \mathcal{B}^{-1}(y) \)는 규칙을 적용하면 \( y \)가 되는 모든 줄의 모음이다. 오른쪽의 곱이 표의 "확률" 열이고, 왼쪽의 합이 그 열을 더한 0.78이다.</p>
+      <p>문제는 경우의 수다. 기호가 30개, 프레임이 100개면 가능한 줄은 \( 30^{100} \)개로, 하나씩 세는 것은 불가능하다. 다행히 이 합은 앞에서부터 차례로 누적하며 계산할 수 있다. "프레임 \( t \)까지 보았을 때 정답의 앞부분 몇 글자까지 만들어졌을 확률"을 표로 채워 나가면, 표의 각 칸은 바로 앞 프레임의 몇 칸만 보고 구할 수 있다. 이런 방식을 <em>동적 계획법</em>이라 하고, 계산량은 프레임 수 × 정답 길이 정도로 줄어든다. 실제로는 <code>torch.nn.CTCLoss</code> 한 줄이 이 일을 해 준다.</p>
+
+      <h2>CTC로 받아쓰기, 그리고 약점</h2>
+      <p>학습이 끝난 CTC 모델로 받아쓸 때는 가장 간단하게, 프레임마다 확률이 가장 높은 기호를 고른 뒤 두 규칙을 적용한다. 위 예에서는 a, a(또는 빈칸, 동률), 빈칸을 골라 "a"가 된다.</p>
+      <pre><code class="language-python">def ctc_greedy(frame_probs, blank=0):
+    best = frame_probs.argmax(dim=-1).tolist()   # 프레임마다 가장 높은 기호
+    out, prev = [], None
+    for s in best:
+        if s != prev and s != blank:             # 규칙 1(합치기) + 규칙 2(빈칸 지우기)
+            out.append(s)
+        prev = s
+    return out</code></pre>
+      <p>CTC는 빠르고 단순하며, 덤으로 어느 프레임이 어느 글자인지(정렬)를 알려 준다. 그러나 분명한 약점이 있다. 식의 곱 부분에서 보이듯, CTC는 <strong>각 프레임이 다른 프레임의 선택을 보지 않고</strong> 자기 기호를 고른다고 가정한다. 그래서 영어의 "there"와 "their"처럼 소리는 같고 문맥으로만 갈리는 단어를 구분할 근거가 모델 안에 없다. "나는 학교에 갔다"의 "갔다"인지 "갓다"인지도 소리만으로는 정하기 어렵다. 이를 보완하려고 문장의 자연스러움을 따로 판단하는 언어 모델을 뒤에 붙여 후보를 다시 고르곤 한다.</p>
+
+      <h2>Attention 디코더: 한 글자씩 써 나가기</h2>
+      <p>두 번째 방법은 사람이 받아쓰는 방식에 더 가깝다. 두 부분으로 나뉜다. <em>인코더</em>가 소리 전체를 읽어 벡터의 줄로 바꿔 두면, <em>디코더</em>가 지금까지 쓴 글자를 보면서 <strong>다음 글자를 하나씩</strong> 써 나간다. "c"를 쓰고, "c"를 본 상태에서 "a"를 쓰고, "c a"를 본 상태에서 "t"를 쓰고, 마지막에 "끝"이라는 특별한 기호를 써서 멈춘다.</p>
+      <p>다음 글자를 쓸 때 소리의 어느 부분을 봐야 할지는 <em>attention</em>(주의)이라는 장치가 정한다. "t"를 쓸 차례라면 attention은 녹음의 끝 무렵 프레임에 높은 가중치를 주고, 그 부분의 정보를 가져와 판단한다. 어디를 볼지도 학습으로 배운다. attention은 05편의 주제이고, 여기서는 "필요한 곳을 골라 보는 장치" 정도로 이해하면 충분하다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 320" role="img" aria-label="왼쪽 CTC는 프레임마다 동시에 글자를 고르고, 오른쪽 attention 디코더는 앞서 쓴 글자를 보며 다음 글자를 하나씩 쓴다"><text class="t-mi" x="24" y="28">CTC · 프레임마다 동시에</text><text class="t-mi" x="384" y="28">Attention 디코더 · 한 글자씩 차례로</text><path class="g-a" d="M360 16V304"/><rect class="s-ax" x="36" y="232" width="40" height="40" rx="2"/><path class="s-win" d="M56 230V180M51 186L56 180L61 186"/><rect class="s-win" x="36" y="136" width="40" height="40" rx="2"/><text class="t-c" x="56" y="162" text-anchor="middle">c</text><rect class="s-ax" x="88" y="232" width="40" height="40" rx="2"/><path class="s-win" d="M108 230V180M103 186L108 180L113 186"/><rect class="s-win" x="88" y="136" width="40" height="40" rx="2"/><text class="t-c" x="108" y="162" text-anchor="middle">c</text><rect class="s-ax" x="140" y="232" width="40" height="40" rx="2"/><path class="s-win" d="M160 230V180M155 186L160 180L165 186"/><rect class="s-win" x="140" y="136" width="40" height="40" rx="2"/><text class="t-lb" x="160" y="162" text-anchor="middle">–</text><rect class="s-ax" x="192" y="232" width="40" height="40" rx="2"/><path class="s-win" d="M212 230V180M207 186L212 180L217 186"/><rect class="s-win" x="192" y="136" width="40" height="40" rx="2"/><text class="t-c" x="212" y="162" text-anchor="middle">a</text><rect class="s-ax" x="244" y="232" width="40" height="40" rx="2"/><path class="s-win" d="M264 230V180M259 186L264 180L269 186"/><rect class="s-win" x="244" y="136" width="40" height="40" rx="2"/><text class="t-c" x="264" y="162" text-anchor="middle">t</text><rect class="s-ax" x="296" y="232" width="40" height="40" rx="2"/><path class="s-win" d="M316 230V180M311 186L316 180L321 186"/><rect class="s-win" x="296" y="136" width="40" height="40" rx="2"/><text class="t-c" x="316" y="162" text-anchor="middle">t</text><text class="t-lb" x="36" y="296">오디오 프레임</text><text class="t-lb" x="36" y="122">프레임별 선택 (서로 안 봄)</text><rect class="s-ax" x="396" y="232" width="40" height="40" rx="2"/><rect class="s-ax" x="448" y="232" width="40" height="40" rx="2"/><rect class="s-ax" x="500" y="232" width="40" height="40" rx="2"/><rect class="s-ax" x="552" y="232" width="40" height="40" rx="2"/><rect class="s-ax" x="604" y="232" width="40" height="40" rx="2"/><rect class="s-ax" x="656" y="232" width="40" height="40" rx="2"/><rect class="s-win" x="420" y="72" width="44" height="40" rx="2"/><text class="t-tx" x="442" y="98" text-anchor="middle">c</text><path class="s-win" d="M466 92H488M482 87L488 92L482 97"/><rect class="s-win" x="490" y="72" width="44" height="40" rx="2"/><text class="t-tx" x="512" y="98" text-anchor="middle">a</text><path class="s-win" d="M536 92H558M552 87L558 92L552 97"/><rect class="s-win" x="560" y="72" width="44" height="40" rx="2"/><text class="t-tx" x="582" y="98" text-anchor="middle">t</text><path class="s-win" d="M606 92H628M622 87L628 92L622 97"/><rect class="s-sig" x="630" y="72" width="44" height="40" rx="2"/><text class="t-c" x="652" y="98" text-anchor="middle">?</text><path class="s-dash" d="M652 114L416 230" opacity="0.15"/><path class="s-dash" d="M652 114L468 230" opacity="0.2"/><path class="s-dash" d="M652 114L520 230" opacity="0.35"/><path class="s-dash" d="M652 114L572 230" opacity="0.9"/><path class="s-dash" d="M652 114L624 230" opacity="1"/><path class="s-dash" d="M652 114L676 230" opacity="0.5"/><text class="t-lb" x="396" y="296">오디오 프레임 (인코더 출력)</text><text class="t-lb" x="420" y="60">앞서 쓴 글자 → 다음 글자</text></svg></div>
+        <figcaption>왼쪽 CTC는 모든 프레임이 동시에, 서로를 보지 않고 기호를 고른다. 오른쪽 디코더는 앞서 쓴 글자를 보며 다음 글자를 쓰고, 소리의 어느 프레임을 볼지 스스로 고른다(선이 진할수록 많이 봄)</figcaption>
+      </figure>
+      <p>이 구조에서는 정렬 문제가 사라진다. 출력 길이는 디코더가 "끝"을 쓰는 시점이 정하고, 어느 프레임을 볼지는 attention이 정하므로 프레임과 글자를 짝지을 필요가 없다. 또 디코더는 앞서 쓴 글자를 보므로 문맥을 반영한다. "there"와 "their" 중 어느 것을 쓸지 앞 단어를 보고 정할 수 있다.</p>
+      <p>Whisper가 이 방식이다. 그리고 여기서 중요한 사실이 하나 드러난다. "지금까지 쓴 글자를 보고 다음 글자를 고르는 모델"은 바로 언어 모델의 정의다(04편). Whisper의 디코더는 소리를 참고하는 작은 언어 모델인 셈이다. 그렇다면 이 자리에 작은 디코더 대신 수십억 개의 숫자로 이루어진 <strong>거대한 언어 모델</strong>(LLM)을 넣으면 어떨까. 받아쓰기뿐 아니라 "이 소리를 설명해 줘", "화자의 기분은 어때?", "두 번째로 들린 소리는 뭐야?" 같은 요청에도 답할 수 있게 된다. 이것이 ALM의 출발점이다.</p>
+
+      <h2>두 방식 비교</h2>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>CTC</th><th>Attention 디코더</th></tr></thead>
+        <tbody>
+          <tr><td>출력 방식</td><td>프레임마다 동시에 고름</td><td>글자를 순서대로 하나씩 씀</td></tr>
+          <tr><td>출력 길이</td><td>프레임 수 이하</td><td>제한 없음</td></tr>
+          <tr><td>문맥 반영</td><td>약함 (프레임끼리 서로 안 봄)</td><td>강함</td></tr>
+          <tr><td>속도</td><td>빠름 (한 번에 계산)</td><td>느림 (글자 수만큼 반복)</td></tr>
+          <tr><td>시간 위치</td><td>어느 프레임이 어느 글자인지 덤으로 알 수 있음</td><td>드러나지 않고, 불안정할 수 있음</td></tr>
+          <tr><td>대표 예</td><td>wav2vec 2.0 미세조정</td><td>Whisper, 거의 모든 ALM</td></tr>
+        </tbody>
+      </table></div>
+      <p>표의 "시간 위치" 줄은 기억해 둘 만하다. 오늘날의 ALM이 "그 소리가 정확히 몇 초에 났나?"라는 질문에 약한 이유 중 하나가 여기 있다. 글자를 차례로 생성하는 방식은 어느 프레임이 어느 단어에 해당하는지를 따로 배우지 않는다. attention이 어디를 보는지가 대략의 단서가 되지만, 그것은 정확한 시각을 내도록 학습된 것이 아니다. 05편에서 이 약점의 또 다른 원인(위치 정보)을 보게 된다.</p>
+
+      <h2>소리 속 정보의 다섯 층</h2>
+      <p>받아쓰기는 소리에서 "무엇을 말했나"만 꺼내는 일이다. 그러나 소리에는 그보다 훨씬 많은 정보가 겹쳐 있다. 누군가 회의실에서 짜증 섞인 목소리로 "문 닫아"라고 말한 녹음을 떠올려 보자. 이 짧은 녹음에도 다섯 종류의 정보가 들어 있다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>층</th><th>질문</th><th>예</th><th>주로 담는 모델</th></tr></thead>
+        <tbody>
+          <tr><td>언어 내용</td><td>무엇을 말했나</td><td>"문 닫아"</td><td>음성 인식 모델 (Whisper)</td></tr>
+          <tr><td>말투 (준언어)</td><td>어떻게 말했나</td><td>짜증 섞인 톤, 빠른 속도</td><td>감정 인식 모델</td></tr>
+          <tr><td>화자</td><td>누가 말했나</td><td>30대 여성</td><td>화자 인식 모델</td></tr>
+          <tr><td>음향 장면 · 사건</td><td>주변에 무엇이 있나</td><td>문 쾅, 빗소리, 실내 울림</td><td>음향 사건 인식 모델 (BEATs 등)</td></tr>
+          <tr><td>녹음 상태</td><td>어떻게 녹음됐나</td><td>잡음, 소리 깨짐, 압축 왜곡</td><td>오디오 코덱</td></tr>
+        </tbody>
+      </table></div>
+      <p>ALM 논문을 읽을 때는 이 표를 옆에 두고 "이 모델의 인코더는 어느 층을 담는가"를 계속 묻게 된다. 인코더 하나가 다섯 층을 모두 잘 담기는 어렵다. 인코더는 학습할 때 주어진 목표에 쓸모 있는 정보만 남기고 나머지는 걸러 내도록 자라기 때문이다(9편의 주제). 받아쓰기로 학습한 Whisper 인코더에게는 "누가", "어떤 방에서"가 받아쓰기에 방해가 되는 정보다. 같은 문장이면 누가 어디서 말했든 같은 글자를 내야 하기 때문이다. 그래서 Whisper 인코더의 출력에서 빗소리나 방의 울림 같은 장면 정보는 상당 부분 지워져 있다. 반대로 빗소리와 개 짖는 소리를 구별하도록 학습한 모델은 말의 내용을 거의 모른다.</p>
+      <div class="note"><b>핵심</b>ALM의 한계는 대개 "인코더가 무엇을 버렸나"에서 시작한다. 뒤에 붙은 언어 모델이 아무리 똑똑해도, 인코더가 이미 버린 정보는 되살릴 수 없다.</div>
+      <p>그래서 많은 ALM은 성격이 다른 인코더 두 개를 함께 쓴다. 말 내용에 강한 Whisper와 주변 소리에 강한 BEATs를 나란히 붙이는 식이다. 15편에서 실제 모델들이 이 선택을 어떻게 했는지 본다.</p>
+
+      <h2>점검 질문</h2>
+      <p>먼저 답을 말로 해 본 뒤 펼쳐서 확인한다.</p>
+      <div class="qa"><details><summary><span>Q1</span>CTC 출력 "– h h e – l l – l o –"를 글자로 바꾸면?</summary><div><p>같은 글자 합치기 → "– h e – l – l o –", 빈칸 지우기 → "hello". 가운데 빈칸이 l 두 개를 갈라 놓았기 때문에 "helo"가 되지 않는다.</p></div></details><details><summary><span>Q2</span>손계산 예에서 프레임 3의 a 확률이 0.2에서 0.9로 바뀌면 정답 "a"의 확률은 어떻게 되는가?</summary><div><p>빈칸 확률은 0.1이 된다. 여섯 줄은 0.27, 0.03, 0.03, 0.18, 0.02, 0.18로 합은 0.71이다. 오히려 줄었다. 마지막 프레임이 a를 강하게 원하면 "a – a"(0.27)처럼 a가 두 번 나오는 오답의 확률이 커지기 때문이다. 정답을 키우려면 a가 한 덩어리로 이어지게 고르는 것이 유리하다.</p></div></details><details><summary><span>Q3</span>CTC에서 "프레임끼리 서로 안 본다"는 가정이 왜 약점인가?</summary><div><p>각 프레임의 선택이 다른 프레임의 선택과 상관없이 정해지므로, "there / their"처럼 소리는 같고 문맥으로만 구별되는 단어를 가를 근거가 모델 안에 없다. 그래서 외부 언어 모델을 붙이거나, 앞서 쓴 글자를 보며 다음 글자를 쓰는 attention 디코더를 쓴다.</p></div></details><details><summary><span>Q4</span>attention 디코더는 출력을 언제 멈추는가?</summary><div><p>"끝"을 뜻하는 특별한 기호를 다음 글자로 고르면 멈춘다. 이 기호도 학습 데이터의 문장 끝마다 붙여 두어, 언제 끝내야 하는지를 다른 글자처럼 배운다.</p></div></details><details><summary><span>Q5</span>"회의실에서 화난 목소리로 '문 닫아'라고 말했다"를 다섯 층으로 나누면?</summary><div><p>"문 닫아" = 언어 내용, 화난 목소리 = 말투, 회의실(울림) = 음향 장면. 화자가 누구인지는 이 문장에 없다. Whisper 인코더만 쓰는 ALM은 첫 번째는 잘 맞히고 세 번째는 놓치기 쉽다.</p></div></details></div>
+      <p>다음 편부터 네 편에 걸쳐 언어 모델이라는 기계를 바닥부터 만든다. 출발점은 숫자 하나짜리 신경망이다.</p>
+
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/alm/01-logmel.html"><span>이전</span><b>소리에서 log-멜까지</b></a>
+    <a class="all" href="/blog/alm/">목차</a>
+    <a class="next" href="/blog/alm/03-neural-net.html"><span>다음</span><b>신경망과 학습</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

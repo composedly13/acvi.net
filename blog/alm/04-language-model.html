@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>언어 모델 — 오디오 언어 모델 원리 04편 — acvi</title>
+<meta name="description" content="오디오 언어 모델 원리 04편 — 언어 모델, 다음 토큰을 고르는 분류기">
+<link rel="canonical" href="https://acvi.net/blog/alm/04-language-model.html">
+<meta property="og:title" content="언어 모델 — 오디오 언어 모델 원리 04편 — acvi">
+<meta property="og:description" content="오디오 언어 모델 원리 04편 — 언어 모델, 다음 토큰을 고르는 분류기">
+<meta property="og:url" content="https://acvi.net/blog/alm/04-language-model.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/alm/">오디오 언어 모델 원리</a><span aria-hidden="true">/</span><span aria-current="page">04편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">오디오 언어 모델 원리 · 04편</p>
+    <h1>언어 모델</h1>
+    <p class="desc">다음 토큰을 고르는 분류기</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-15">2026.12.15</time></dd></div><div><dt>주제</dt><dd>BPE · 임베딩 · cross-entropy</dd></div><div><dt>실습</dt><dd>Python · PyTorch</dd></div><div><dt>앞 편</dt><dd><a href="/blog/alm/03-neural-net.html">신경망과 학습</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>ChatGPT 같은 언어 모델은 질문을 이해하고, 생각하고, 답을 쓰는 것처럼 보인다. 그러나 안에서 실제로 일어나는 일은 놀라울 만큼 단순하다. <strong>지금까지 나온 글을 보고, 다음에 올 조각이 무엇인지 고르는 분류</strong>를 한 번에 하나씩 반복할 뿐이다. 이번 편은 이 분류기가 글을 어떤 모양으로 받고, 어떻게 답을 내고, 무엇으로 학습하는지를 숫자로 따라간다.</p>
+
+      <h2>언어 모델은 분류기다</h2>
+      <p>앞 편에서 소리를 527개 종류 중 하나로 분류하는 모델을 잠깐 언급했다. 언어 모델도 분류기다. 다만 고르는 대상이 소리의 종류가 아니라 <strong>다음에 올 글 조각</strong>이고, 후보가 수만에서 십오만 개쯤 된다. "멍멍 짖는 건"이라는 글이 주어지면, 모든 후보 조각에 대해 "이것이 다음에 올 확률"을 낸다. "개"에 높은 확률을, "냉장고"에 낮은 확률을 주면 잘한 것이다.</p>
+      <p>문장 전체의 확률도 이 분류를 이어 붙여 구할 수 있다. "개가 짖는다"의 확률은 "개"로 시작할 확률 × "개" 다음에 "가"가 올 확률 × "개가" 다음에 "짖"이 올 확률 × …이다.</p>
+      <div class="math">\[ P(x_1, x_2, \ldots, x_T) = \prod_{t=1}^{T} P(x_t \mid x_1, \ldots, x_{t-1}) \]</div>
+      <p>이렇게 앞의 것을 보고 다음 것을 예측하는 모델을 <em>자기회귀</em>(autoregressive) 모델이라 한다. 다음 조각을 잘 맞히려면 문법도, 상식도, 문맥도 알아야 한다. "파리는 프랑스의"까지 보고 "수도"를 맞히려면 지리를 알아야 하고, "그는 우산을 챙겼다. 밖에"까지 보고 "비가"를 맞히려면 인과를 알아야 한다. 다음 조각 맞히기라는 단순한 과제가 이렇게 깊은 능력을 요구한다는 것이 언어 모델의 핵심이다.</p>
+
+      <h2>글을 조각으로: 토큰</h2>
+      <p>먼저 "글 조각"이 무엇인지 정해야 한다. 글자 하나씩으로 하면 후보가 적어 간단하지만, 문장이 너무 길어진다. 단어 하나씩으로 하면 문장은 짧아지지만, 세상의 모든 단어(활용형, 신조어, 오타 포함)를 후보로 둘 수 없다. 그래서 그 중간인 <em>토큰</em>을 쓴다. 흔한 단어는 통째로 한 토큰, 드문 단어는 여러 조각으로 쪼갠다.</p>
+      <p>토큰을 정하는 대표적인 방법이 <em>BPE</em>(Byte Pair Encoding)다. 글자에서 출발해, 자주 붙어 나오는 두 조각을 하나로 합치는 일을 반복한다. 작은 예로 따라가 보자. 말뭉치에 다음 단어들이 괄호 안의 횟수만큼 있다고 하자.</p>
+      <div class="math">\[ \text{low}\,(5),\quad \text{lower}\,(2),\quad \text{newest}\,(6),\quad \text{widest}\,(3) \]</div>
+      <p>처음에는 모든 단어를 글자로 쪼갠다. 그리고 이웃한 두 조각의 쌍이 몇 번 나오는지 센다. e와 s는 newest에서 6번, widest에서 3번, 모두 9번 붙어 나온다. 이것이 가장 많으므로 둘을 합쳐 "es"라는 새 조각을 만든다. 다시 세면 es와 t가 9번으로 가장 많아 "est"가 된다. 다음은 l과 o(low 5번 + lower 2번 = 7번)가 "lo"가 되고, 이어서 lo와 w가 "low"가 된다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>합친 순서</th><th>합친 쌍</th><th>횟수</th><th>새 조각</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td>e + s</td><td class="n">9</td><td>es</td></tr>
+          <tr><td class="n">2</td><td>es + t</td><td class="n">9</td><td>est</td></tr>
+          <tr><td class="n">3</td><td>l + o</td><td class="n">7</td><td>lo</td></tr>
+          <tr><td class="n">4</td><td>lo + w</td><td class="n">7</td><td>low</td></tr>
+        </tbody>
+      </table></div>
+      <p>이렇게 정해진 횟수(보통 수만~십수만 번)만큼 합치면 어휘가 완성된다. 흔한 단어 "low"는 한 토큰이 되고, 처음 보는 단어 "lowest"는 "low" + "est" 두 토큰으로 쪼개진다. 어떤 글이든 최악의 경우 글자(정확히는 바이트) 단위까지 쪼갤 수 있으므로 "모르는 단어"가 없다.</p>
+      <p>토크나이저를 거친 글은 <strong>정수의 줄</strong>이 된다. 어휘의 각 조각에 번호가 붙어 있어서, "개가 짖는다"는 예를 들어 [4021, 88, 1530] 같은 번호 열이 된다. 한국어는 영어보다 한 글자당 토큰이 많이 드는 편이다. 13편에서 만들 "오디오 토큰"은 소리를 바로 이런 정수의 줄로 바꾸는 일이다.</p>
+
+      <h2>번호를 벡터로: 임베딩</h2>
+      <p>정수 4021은 그냥 번호라서 크고 작음에 의미가 없다. 4021번 토큰이 4020번과 비슷한 뜻이라는 보장은 없다. 그래서 번호마다 숫자 묶음(벡터) 하나를 대응시킨다. 크기가 (어휘 수) × (벡터 길이)인 큰 표를 두고, 토큰 번호가 곧 표의 행 번호가 된다. 4021번 토큰이 오면 표의 4021번째 행을 꺼낸다. 이 표를 <em>임베딩 테이블</em>이라 하고, 꺼낸 벡터를 그 토큰의 <em>임베딩</em>이라 한다.</p>
+      <p>임베딩 테이블도 학습되는 가중치다. 처음에는 무작위 숫자지만, 다음 토큰 맞히기를 학습하는 동안 비슷한 자리에 쓰이는 토큰끼리는 벡터도 비슷해진다. "개"와 "고양이"는 "___가 짖는다", "___를 키운다"처럼 비슷한 문맥에 나오므로 벡터가 가까워진다. 벡터 길이(<em>은닉 차원</em>)를 \( d \)라 쓰는데, 큰 모델에서는 수천이다. 예를 들어 Qwen2.5-7B는 어휘 약 15만 2천 개, \( d = 3{,}584 \)로, 이 표 하나에만 숫자가 5억 개 넘게 들어 있다.</p>
+      <pre><code class="language-python">import torch
+emb = torch.nn.Embedding(num_embeddings=152_000, embedding_dim=3584)
+ids = torch.tensor([[4021, 88, 1530]])   # (문장 1개, 토큰 3개)
+x = emb(ids)                              # (1, 3, 3584): 토큰마다 벡터 하나
+print(x.shape)</code></pre>
+      <div class="note"><b>복선</b>언어 모델의 몸통은 정수를 보지 않는다. 이 표에서 나온 (토큰 수 × \( d \)) 벡터만 본다. 그렇다면 소리를 같은 모양의 벡터로 만들어 이 자리에 끼워 넣으면, 언어 모델은 그것을 글처럼 "읽는다". 이것이 11편 어댑터의 전부다.</div>
+
+      <h2>점수에서 확률로: softmax</h2>
+      <p>임베딩은 몸통(다음 두 편의 주제)을 지나 마지막 위치에서 벡터 하나가 된다. 이 벡터를 선형층에 넣어 어휘 크기만큼의 점수를 낸다. 이 점수를 <em>logit</em>이라 한다. logit은 아무 실수나 될 수 있어서 바로 확률로 쓸 수 없다. 그래서 <em>softmax</em>로 바꾼다.</p>
+      <div class="math">\[ p_i = \frac{e^{z_i}}{\sum_j e^{z_j}} \]</div>
+      <p>각 점수에 지수함수를 씌워 모두 양수로 만들고, 전체 합으로 나눠 합이 1이 되게 한다. 지수함수 덕분에 점수 차이가 확률에서는 더 크게 벌어진다. 점수가 1만큼 크면 확률은 약 2.7배다. 어휘가 네 개뿐인 장난감 예를 보자. 문맥은 "멍멍 짖는 건"이다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 290" role="img" aria-label="후보 네 개의 점수(logit)가 softmax를 거쳐 확률이 되는 모습. 고양이 0.61, 개 0.22, 소리 0.14, 가 0.03"><text class="t-mi" x="24" y="28">점수 (logit)</text><text class="t-mi" x="400" y="28">확률 (softmax)</text><path class="g-a" d="M180 44V266M520 44V266"/><text class="t-tx" x="24" y="82">고양이</text><rect class="s-win" x="180.0" y="66" width="120.0" height="22" rx="2"/><text class="t-lb" x="308.0" y="82">+2.0</text><text class="t-tx" x="400" y="82">고양이</text><rect class="s-win" x="520" y="66" width="182.8" height="22" rx="2"/><text class="t-lb" x="710.8" y="82">0.61</text><text class="t-tx" x="24" y="134">개</text><rect class="s-sig" x="180.0" y="118" width="60.0" height="22" rx="2"/><text class="t-lb" x="248.0" y="134">+1.0</text><text class="t-tx" x="400" y="134">개</text><rect class="s-sig" x="520" y="118" width="67.3" height="22" rx="2"/><text class="t-c" x="595.3" y="134">0.22</text><text class="t-tx" x="24" y="186">소리</text><rect class="s-win" x="180.0" y="170" width="30.0" height="22" rx="2"/><text class="t-lb" x="218.0" y="186">+0.5</text><text class="t-tx" x="400" y="186">소리</text><rect class="s-win" x="520" y="170" width="40.8" height="22" rx="2"/><text class="t-lb" x="568.8" y="186">0.14</text><text class="t-tx" x="24" y="238">가</text><rect class="s-win" x="120.0" y="222" width="60.0" height="22" rx="2"/><text class="t-lb" x="186.0" y="238">-1.0</text><text class="t-tx" x="400" y="238">가</text><rect class="s-win" x="520" y="222" width="9.1" height="22" rx="2"/><text class="t-lb" x="537.1" y="238">0.03</text><text class="t-c" x="24" y="282">정답 "개" → 손실 −log 0.22 = 1.50</text><path class="s-win" d="M330 140H370M364 135L370 140L364 145"/></svg></div>
+        <figcaption>점수가 softmax를 거쳐 확률이 된다. 점수 2.0과 1.0은 한 칸 차이지만 확률은 0.61과 0.22로 약 2.7배 차이가 난다</figcaption>
+      </figure>
+      <div class="tbl"><table>
+        <thead><tr><th>후보 토큰</th><th>logit</th><th>exp(logit)</th><th>확률</th></tr></thead>
+        <tbody>
+          <tr><td>고양이</td><td class="n">2.0</td><td class="n">7.39</td><td class="n">0.61</td></tr>
+          <tr><td>개</td><td class="n">1.0</td><td class="n">2.72</td><td class="n">0.22</td></tr>
+          <tr><td>소리</td><td class="n">0.5</td><td class="n">1.65</td><td class="n">0.14</td></tr>
+          <tr><td>가</td><td class="n">−1.0</td><td class="n">0.37</td><td class="n">0.03</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>얼마나 틀렸나: cross-entropy</h2>
+      <p>정답 토큰에 준 확률을 \( p_{\text{정답}} \)이라 하면 손실은 다음과 같다.</p>
+      <div class="math">\[ L = -\log p_{\text{정답}} \]</div>
+      <p>이것이 <em>cross-entropy</em> 손실이다. 정답이 "개"면 손실은 \( -\log 0.22 = 1.50 \)이다. 모델이 "고양이"에 확률을 몰아 둬서 벌을 크게 받는다. 정답에 확률 1을 주면 손실은 0이고, 확률이 0에 가까워질수록 손실은 끝없이 커진다. 확신하고 틀리는 것을 특히 크게 벌하는 셈이다.</p>
+      <p>역전파는 이 손실을 줄이는 방향으로 기울기를 보낸다. softmax와 cross-entropy를 함께 미분하면 결과가 아주 깔끔하다. logit \( z_i \)에 대한 기울기는 \( p_i - y_i \)다(\( y_i \)는 정답이면 1, 아니면 0). 위 예에서 "개"의 기울기는 \( 0.22 - 1 = -0.78 \), "고양이"는 \( 0.61 - 0 = 0.61 \)이다. 경사하강은 기울기의 반대로 움직이므로 "개"의 점수는 올리고 "고양이"의 점수는 내린다. 정답과 예측의 차이만큼 정확히 밀어 주는 것이다.</p>
+      <p>유용한 감각 하나. 학습 전 모델은 어휘 전체에 거의 고른 확률을 준다. 어휘가 5만 개면 정답 확률은 1/50,000이고, 처음 손실은 \( \log 50{,}000 \approx 10.8 \)이다. 직접 학습시킬 때 첫 손실이 이 근처가 아니면 무언가 잘못 연결된 것이다. 학습이 잘 된 큰 언어 모델은 이 값을 2 안팎까지 낮춘다. 평균적으로 정답 토큰에 꽤 높은 확률을 준다는 뜻이다.</p>
+
+      <h2>한 문장은 여러 개의 분류 문제</h2>
+      <p>문장 하나로 어떻게 학습할까. "개 가 짖 는 다"라는 다섯 토큰 문장이 있으면, 입력과 정답은 한 칸 밀린 관계가 된다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 250" role="img" aria-label="입력 개 가 짖 는 과 정답 가 짖 는 다가 한 칸씩 밀려 있고, 위치마다 앞쪽만 보고 다음 토큰을 맞힌다"><text class="t-mi" x="24" y="64">정답</text><text class="t-mi" x="24" y="200">입력</text><rect class="s-ax" x="140" y="172" width="96" height="40" rx="3"/><text class="t-tx" x="188" y="198" text-anchor="middle">개</text><rect class="s-sig" x="140" y="38" width="96" height="40" rx="3"/><text class="t-c" x="188" y="64" text-anchor="middle">가</text><path class="s-win" d="M188 168V84M183 90L188 84L193 90"/><text class="t-lb" x="188" y="236" text-anchor="middle">위치 1</text><rect class="s-ax" x="270" y="172" width="96" height="40" rx="3"/><text class="t-tx" x="318" y="198" text-anchor="middle">가</text><rect class="s-sig" x="270" y="38" width="96" height="40" rx="3"/><text class="t-c" x="318" y="64" text-anchor="middle">짖</text><path class="s-win" d="M318 168V84M313 90L318 84L323 90"/><path class="s-dash" d="M188 168Q253.0 120 314 96" opacity=".55"/><text class="t-lb" x="318" y="236" text-anchor="middle">위치 2</text><rect class="s-ax" x="400" y="172" width="96" height="40" rx="3"/><text class="t-tx" x="448" y="198" text-anchor="middle">짖</text><rect class="s-sig" x="400" y="38" width="96" height="40" rx="3"/><text class="t-c" x="448" y="64" text-anchor="middle">는</text><path class="s-win" d="M448 168V84M443 90L448 84L453 90"/><path class="s-dash" d="M188 168Q318.0 120 444 96" opacity=".55"/><path class="s-dash" d="M318 168Q383.0 120 444 96" opacity=".55"/><text class="t-lb" x="448" y="236" text-anchor="middle">위치 3</text><rect class="s-ax" x="530" y="172" width="96" height="40" rx="3"/><text class="t-tx" x="578" y="198" text-anchor="middle">는</text><rect class="s-sig" x="530" y="38" width="96" height="40" rx="3"/><text class="t-c" x="578" y="64" text-anchor="middle">다</text><path class="s-win" d="M578 168V84M573 90L578 84L583 90"/><path class="s-dash" d="M188 168Q383.0 120 574 96" opacity=".55"/><path class="s-dash" d="M318 168Q448.0 120 574 96" opacity=".55"/><path class="s-dash" d="M448 168Q513.0 120 574 96" opacity=".55"/><text class="t-lb" x="578" y="236" text-anchor="middle">위치 4</text></svg></div>
+        <figcaption>입력과 정답은 한 칸 밀려 있다. 위치마다 자기와 그 앞쪽만 보고(점선) 다음 토큰을 맞힌다</figcaption>
+      </figure>
+      <div class="tbl"><table>
+        <thead><tr><th>위치</th><th>모델이 보는 것</th><th>맞혀야 할 것</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td>개</td><td>가</td></tr>
+          <tr><td class="n">2</td><td>개 가</td><td>짖</td></tr>
+          <tr><td class="n">3</td><td>개 가 짖</td><td>는</td></tr>
+          <tr><td class="n">4</td><td>개 가 짖 는</td><td>다</td></tr>
+        </tbody>
+      </table></div>
+      <p>문장 하나가 네 개의 분류 문제가 된다. 언어 모델은 이 네 문제를 한 번의 계산으로 동시에 풀고, 네 손실을 평균한다. 그래서 학습이 효율적이다. 1조 토큰짜리 글 묶음은 1조 개의 분류 문제가 된다. 사람이 정답을 달 필요도 없다. 글 자체가 문제이자 정답이다.</p>
+      <p>단, 조건이 하나 있다. 위치 2가 "짖"을 맞혀야 하는데, 계산 중에 위치 3의 "짖"을 들여다볼 수 있으면 답을 베끼면 끝이다. 각 위치가 <strong>자기보다 앞쪽만 보도록</strong> 막는 장치가 필요하다. 그 장치(causal mask)는 다음 편에서 만든다.</p>
+
+      <h2>글을 쓰는 법: 하나씩 뽑아 뒤에 붙이기</h2>
+      <p>학습된 언어 모델로 글을 쓰는 방법은 단순하다. 시작 글을 넣으면 마지막 위치에서 다음 토큰의 확률이 나온다. 그 확률에 따라 토큰 하나를 고르고, 그것을 입력 끝에 붙여 다시 넣는다. 이것을 "끝" 토큰이 나올 때까지 반복한다.</p>
+      <pre><code class="language-python">ids = 시작_토큰들
+for _ in range(최대_길이):
+    probs = softmax(model(ids)[-1])     # 마지막 위치의 다음 토큰 확률
+    nxt = 하나_고르기(probs)             # 가장 높은 것, 또는 확률대로 뽑기
+    ids = ids + [nxt]                    # 뒤에 붙여 다시 넣기
+    if nxt == 끝_토큰: break</code></pre>
+      <p>확률대로 어떻게 고를지(가장 높은 것만 고를지, 무작위로 뽑을지, 얼마나 과감하게 뽑을지)가 글의 성격을 크게 바꾼다. 이것은 07편에서 자세히 다룬다.</p>
+
+      <h2>점검 질문</h2>
+      <p>먼저 답을 말로 해 본 뒤 펼쳐서 확인한다.</p>
+      <div class="qa"><details><summary><span>Q1</span>위 softmax 예에서 정답이 "고양이"였다면 손실은 얼마인가? "가"였다면?</summary><div><p>"고양이": \( -\log 0.61 \approx 0.50 \). "가": \( -\log 0.03 \approx 3.5 \). 낮은 확률을 준 후보가 정답일수록 손실이 가파르게 커진다.</p></div></details><details><summary><span>Q2</span>모든 logit에 똑같이 10을 더하면 softmax 확률은 어떻게 되는가?</summary><div><p>변하지 않는다. 분자와 분모에 모두 \( e^{10} \)이 곱해져 약분된다. softmax는 점수의 차이만 본다. 실제 구현은 이 성질을 이용해, 계산 전에 가장 큰 점수를 빼서 지수함수가 너무 커지지 않게 한다.</p></div></details><details><summary><span>Q3</span>어휘가 15만 개인 모델의 학습 첫 손실은 대략 얼마로 예상되는가?</summary><div><p>\( \log 150{,}000 \approx 11.9 \)이다.</p></div></details><details><summary><span>Q4</span>BPE 예에서 "newer"라는 단어는 어떻게 쪼개질까? (위 네 번의 합치기만 했다고 하자)</summary><div><p>"n e w e r"이다. 네 번의 합치기(es, est, lo, low) 중 이 단어에 적용되는 것이 없으므로 글자 단위로 남는다. 합치기를 더 진행했다면 newest에서 자주 나온 n+e, w+e 같은 쌍이 합쳐져 더 큰 조각이 됐을 것이다.</p></div></details><details><summary><span>Q5</span>임베딩 테이블을 거치지 않고 벡터를 직접 언어 모델에 넣는 것이 가능한 이유는?</summary><div><p>임베딩 테이블은 번호를 벡터로 바꾸는 입구일 뿐이고, 그 뒤의 몸통은 (토큰 수 × \( d \)) 모양의 벡터만 다룬다. 모양만 맞으면 벡터가 테이블에서 왔는지 다른 곳(예: 소리 인코더)에서 왔는지 몸통은 구분하지 않는다.</p></div></details></div>
+      <p>다음 편에서는 언어 모델의 몸통 안으로 들어간다. 임베딩을 거친 토큰들은 아직 서로를 모른다. 토큰들이 서로를 읽게 만드는 장치, attention이 주제다.</p>
+
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/alm/03-neural-net.html"><span>이전</span><b>신경망과 학습</b></a>
+    <a class="all" href="/blog/alm/">목차</a>
+    <a class="next" href="/blog/alm/05-attention.html"><span>다음</span><b>Attention</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
