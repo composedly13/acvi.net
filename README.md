@@ -38,6 +38,7 @@ https://acvi.net
 | `blog/` | 연재(블로그). 아래 '연재 글 쓰기' |
 | `404.html`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `site.webmanifest`, `assets/img/icon-*.png`, `assets/img/og.png` | 기타. 404 = 커서가 궤적 밖에 있어 측정점 0. **쪽을 추가하면 `sitemap.xml`에도 한 줄 추가.** |
 | 방문 분석 | Cloudflare Web Analytics(쿠키 없음). 모든 쪽 `</body>` 바로 앞 한 줄(`_template.html` 두 틀에도 있음). **새 쪽에도 그 줄 넣기.** 보는 곳: Cloudflare 대시보드 → Web Analytics → acvi.net |
+| 주소 형식 | 링크 · canonical · sitemap은 `.html` 없이 (`/projects/drrk`, `/blog/alm/05-attention`). GitHub Pages가 같은 파일로 열어 주고, `.html` 붙은 옛 주소도 그대로 열림. |
 | `CNAME` | `acvi.net` 도메인 연결. **지우면 도메인 연결 해제.** |
 
 소리 계측 시연: 마이크 소리는 방문자 기기 안에서만 처리, 저장 · 전송 없음. 문의 입력란은 서버 없이 방문자의 메일 앱에 내용을 채워 여는 방식.
