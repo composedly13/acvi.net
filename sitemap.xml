@@ -1,41 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://acvi.net/</loc></url>
-  <url><loc>https://acvi.net/projects/go-no-go.html</loc></url>
-  <url><loc>https://acvi.net/projects/drrk.html</loc></url>
-  <url><loc>https://acvi.net/projects/lm-1gb.html</loc></url>
-  <url><loc>https://acvi.net/projects/safewave.html</loc></url>
-  <url><loc>https://acvi.net/projects/aitkoo.html</loc></url>
+  <url><loc>https://acvi.net/projects/go-no-go</loc></url>
+  <url><loc>https://acvi.net/projects/drrk</loc></url>
+  <url><loc>https://acvi.net/projects/lm-1gb</loc></url>
+  <url><loc>https://acvi.net/projects/safewave</loc></url>
+  <url><loc>https://acvi.net/projects/aitkoo</loc></url>
   <url><loc>https://acvi.net/blog/</loc></url>
   <url><loc>https://acvi.net/blog/dsp/</loc></url>
-  <url><loc>https://acvi.net/blog/dsp/00-preface.html</loc></url>
-  <url><loc>https://acvi.net/blog/dsp/01-sinusoid.html</loc></url>
-  <url><loc>https://acvi.net/blog/dsp/02-euler.html</loc></url>
-  <url><loc>https://acvi.net/blog/dsp/03-orthogonality.html</loc></url>
-  <url><loc>https://acvi.net/blog/dsp/04-fourier.html</loc></url>
-  <url><loc>https://acvi.net/blog/dsp/05-sampling.html</loc></url>
-  <url><loc>https://acvi.net/blog/dsp/06-dft.html</loc></url>
-  <url><loc>https://acvi.net/blog/dsp/07-fft.html</loc></url>
-  <url><loc>https://acvi.net/blog/dsp/08-spectrum.html</loc></url>
-  <url><loc>https://acvi.net/blog/dsp/09-stft.html</loc></url>
-  <url><loc>https://acvi.net/blog/dsp/10-ola-cola.html</loc></url>
-  <url><loc>https://acvi.net/blog/dsp/11-spectrogram.html</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/00-preface</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/01-sinusoid</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/02-euler</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/03-orthogonality</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/04-fourier</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/05-sampling</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/06-dft</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/07-fft</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/08-spectrum</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/09-stft</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/10-ola-cola</loc></url>
+  <url><loc>https://acvi.net/blog/dsp/11-spectrogram</loc></url>
   <url><loc>https://acvi.net/blog/alm/</loc></url>
-  <url><loc>https://acvi.net/blog/alm/00-preface.html</loc></url>
-  <url><loc>https://acvi.net/blog/alm/01-logmel.html</loc></url>
-  <url><loc>https://acvi.net/blog/alm/02-asr.html</loc></url>
-  <url><loc>https://acvi.net/blog/alm/03-neural-net.html</loc></url>
-  <url><loc>https://acvi.net/blog/alm/04-language-model.html</loc></url>
-  <url><loc>https://acvi.net/blog/alm/05-attention.html</loc></url>
-  <url><loc>https://acvi.net/blog/alm/06-transformer.html</loc></url>
-  <url><loc>https://acvi.net/blog/alm/07-pretraining.html</loc></url>
-  <url><loc>https://acvi.net/blog/alm/08-finetuning.html</loc></url>
-  <url><loc>https://acvi.net/blog/alm/09-ssl-encoder.html</loc></url>
-  <url><loc>https://acvi.net/blog/alm/10-whisper-clap.html</loc></url>
-  <url><loc>https://acvi.net/blog/alm/11-adapter.html</loc></url>
-  <url><loc>https://acvi.net/blog/alm/12-adapter-design.html</loc></url>
-  <url><loc>https://acvi.net/blog/alm/13-vq.html</loc></url>
-  <url><loc>https://acvi.net/blog/alm/14-codec.html</loc></url>
-  <url><loc>https://acvi.net/blog/alm/15-alm-listen.html</loc></url>
-  <url><loc>https://acvi.net/blog/alm/16-alm-speak-think.html</loc></url>
+  <url><loc>https://acvi.net/blog/alm/00-preface</loc></url>
+  <url><loc>https://acvi.net/blog/alm/01-logmel</loc></url>
+  <url><loc>https://acvi.net/blog/alm/02-asr</loc></url>
+  <url><loc>https://acvi.net/blog/alm/03-neural-net</loc></url>
+  <url><loc>https://acvi.net/blog/alm/04-language-model</loc></url>
+  <url><loc>https://acvi.net/blog/alm/05-attention</loc></url>
+  <url><loc>https://acvi.net/blog/alm/06-transformer</loc></url>
+  <url><loc>https://acvi.net/blog/alm/07-pretraining</loc></url>
+  <url><loc>https://acvi.net/blog/alm/08-finetuning</loc></url>
+  <url><loc>https://acvi.net/blog/alm/09-ssl-encoder</loc></url>
+  <url><loc>https://acvi.net/blog/alm/10-whisper-clap</loc></url>
+  <url><loc>https://acvi.net/blog/alm/11-adapter</loc></url>
+  <url><loc>https://acvi.net/blog/alm/12-adapter-design</loc></url>
+  <url><loc>https://acvi.net/blog/alm/13-vq</loc></url>
+  <url><loc>https://acvi.net/blog/alm/14-codec</loc></url>
+  <url><loc>https://acvi.net/blog/alm/15-alm-listen</loc></url>
+  <url><loc>https://acvi.net/blog/alm/16-alm-speak-think</loc></url>
 </urlset>

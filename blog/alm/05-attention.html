@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Attention — 오디오 언어 모델 원리 05편 — acvi</title>
 <meta name="description" content="오디오 언어 모델 원리 05편 — Attention, 토큰이 서로를 읽는 방법">
-<link rel="canonical" href="https://acvi.net/blog/alm/05-attention.html">
+<link rel="canonical" href="https://acvi.net/blog/alm/05-attention">
 <meta property="og:title" content="Attention — 오디오 언어 모델 원리 05편 — acvi">
 <meta property="og:description" content="오디오 언어 모델 원리 05편 — Attention, 토큰이 서로를 읽는 방법">
-<meta property="og:url" content="https://acvi.net/blog/alm/05-attention.html">
+<meta property="og:url" content="https://acvi.net/blog/alm/05-attention">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -56,7 +56,7 @@
     <h1>Attention</h1>
     <p class="desc">토큰이 서로를 읽는 방법</p>
   </header>
-  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-15">2026.12.15</time></dd></div><div><dt>주제</dt><dd>attention · mask · 위치 인코딩</dd></div><div><dt>실습</dt><dd>Python · PyTorch</dd></div><div><dt>앞 편</dt><dd><a href="/blog/alm/04-language-model.html">언어 모델</a></dd></div></dl>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-15">2026.12.15</time></dd></div><div><dt>주제</dt><dd>attention · mask · 위치 인코딩</dd></div><div><dt>실습</dt><dd>Python · PyTorch</dd></div><div><dt>앞 편</dt><dd><a href="/blog/alm/04-language-model">언어 모델</a></dd></div></dl>
 
   <div class="abody">
     <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
@@ -159,7 +159,7 @@ print(attention(x, x, x, causal=True)[1])        # tensor([0.3302, 0.6698])</cod
         <figcaption>사인파 위치 인코딩. 위쪽 차원은 빠르게, 아래쪽 차원은 느리게 진동한다. 한 위치에서 읽은 값들의 조합이 그 위치의 고유한 번호표가 된다</figcaption>
       </figure>
       <p>빠르게 진동하는 차원은 이웃한 위치를 구별하고, 느리게 진동하는 차원은 먼 위치를 구별한다. 시계의 초침, 분침, 시침이 함께 시각을 나타내는 것과 같다. 위치를 "여러 주파수 성분의 위상"으로 적은 셈이다.</p>
-      <p><strong>RoPE</strong>는 같은 아이디어를 더하기가 아니라 회전으로 넣는다. <a href="/blog/dsp/02-euler.html">회전과 진동 &amp; 오일러 공식</a> 편의 도구가 그대로 쓰인다. q의 성분 두 개를 복소수 하나로 보고, 위치 \( m \)에 있는 토큰의 q를 각도 \( m\theta \)만큼, 위치 \( n \)의 k를 \( n\theta \)만큼 돌린다. 그러면 둘의 내적은 다음과 같이 된다.</p>
+      <p><strong>RoPE</strong>는 같은 아이디어를 더하기가 아니라 회전으로 넣는다. <a href="/blog/dsp/02-euler">회전과 진동 &amp; 오일러 공식</a> 편의 도구가 그대로 쓰인다. q의 성분 두 개를 복소수 하나로 보고, 위치 \( m \)에 있는 토큰의 q를 각도 \( m\theta \)만큼, 위치 \( n \)의 k를 \( n\theta \)만큼 돌린다. 그러면 둘의 내적은 다음과 같이 된다.</p>
       <div class="math">\[ \mathrm{Re}\!\left[ (q\,e^{i m\theta}) \, \overline{(k\,e^{i n\theta})} \right] = \mathrm{Re}\!\left[ q\,\bar{k}\; e^{i (m-n)\theta} \right] \]</div>
       <p>두 회전이 곱해지면 각도가 빼져, 결과는 절대 위치 \( m, n \)이 아니라 <strong>거리 \( m - n \)</strong>에만 의존한다. "3칸 앞의 토큰"은 문장의 처음에 있든 끝에 있든 같은 방식으로 보인다. 회전 속도 \( \theta \)를 차원마다 다르게 두는 것은 사인파 인코딩의 여러 주파수와 같은 역할이다.</p>
       <div class="note warn"><b>ALM에서 생기는 문제</b>오디오 토큰 750개가 언어 모델에 들어가면, 모델은 그것들을 "1번째, 2번째, …" 위치로만 구분한다. "이 토큰은 12.4초"라는 정보는 어디에도 적혀 있지 않다. 토큰 하나가 40ms라는 사실을 모델이 데이터에서 스스로 배워야 한다. ALM이 순서는 비교적 잘 맞히면서도 "몇 초에 일어났나"에 약한 이유가 여기에도 있다. 그래서 Qwen2.5-Omni처럼 위치 번호를 실제 시간에 맞춰 매기는 방식(TMRoPE)이 등장했다.</div>
@@ -173,9 +173,9 @@ print(attention(x, x, x, causal=True)[1])        # tensor([0.3302, 0.6698])</cod
   </div>
 
   <nav class="pnav" aria-label="다른 편">
-    <a class="prev" href="/blog/alm/04-language-model.html"><span>이전</span><b>언어 모델</b></a>
+    <a class="prev" href="/blog/alm/04-language-model"><span>이전</span><b>언어 모델</b></a>
     <a class="all" href="/blog/alm/">목차</a>
-    <a class="next" href="/blog/alm/06-transformer.html"><span>다음</span><b>Transformer &amp; 미니 GPT</b></a>
+    <a class="next" href="/blog/alm/06-transformer"><span>다음</span><b>Transformer &amp; 미니 GPT</b></a>
   </nav>
 
 </main>
