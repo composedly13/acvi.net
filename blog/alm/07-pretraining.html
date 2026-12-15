@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사전학습 &amp; 생성 — 오디오 언어 모델 원리 07편 — acvi</title>
+<meta name="description" content="오디오 언어 모델 원리 07편 — 사전학습 & 생성, 거대한 자동완성기가 만들어지는 과정">
+<link rel="canonical" href="https://acvi.net/blog/alm/07-pretraining.html">
+<meta property="og:title" content="사전학습 &amp; 생성 — 오디오 언어 모델 원리 07편 — acvi">
+<meta property="og:description" content="오디오 언어 모델 원리 07편 — 사전학습 & 생성, 거대한 자동완성기가 만들어지는 과정">
+<meta property="og:url" content="https://acvi.net/blog/alm/07-pretraining.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/alm/">오디오 언어 모델 원리</a><span aria-hidden="true">/</span><span aria-current="page">07편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">오디오 언어 모델 원리 · 07편</p>
+    <h1>사전학습 &amp; 생성</h1>
+    <p class="desc">거대한 자동완성기가 만들어지는 과정</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-15">2026.12.15</time></dd></div><div><dt>주제</dt><dd>사전학습 · 샘플링</dd></div><div><dt>실습</dt><dd>Python</dd></div><div><dt>앞 편</dt><dd><a href="/blog/alm/06-transformer.html">Transformer &amp; 미니 GPT</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>06편의 미니 GPT는 네 문장을 외웠다. 같은 구조로 만든 거대한 언어 모델은 번역을 하고, 코드를 짜고, 소리에 대한 질문에 답한다. 둘의 차이는 구조가 아니라 <strong>크기와 학습 단계</strong>다. 이번 편과 다음 편은 언어 모델이 만들어지는 세 단계를 따라간다. 이번 편은 첫 단계인 사전학습과, 학습된 모델이 실제로 글을 써 내는 방법(디코딩)을 다룬다.</p>
+      <p>이 두 편이 중요한 이유가 있다. ALM의 학습 과정은 언어 모델의 학습 단계를 거의 그대로 가져왔다. 여기를 이해하면 ALM 논문의 "학습" 절이 바로 읽힌다.</p>
+
+      <h2>세 단계, 세 가지 변화</h2>
+      <p>언어 모델은 세 단계를 거쳐 만들어진다. 놀라운 점은 세 단계 내내 <strong>모델의 구조가 그대로</strong>라는 것이다. 바뀌는 것은 데이터와 손실뿐이다. 첫 두 단계는 손실마저 같은 "다음 토큰 cross-entropy"다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 300" role="img" aria-label="LLM 학습 3단계. 사전학습은 수조 토큰의 글로 지식을, 미세조정은 질문과 답 쌍으로 답하는 형식을, 선호학습은 답의 비교로 더 나은 답 쪽으로 분포를 옮긴다"><rect class="s-sig" x="24" y="40" width="200" height="44" rx="3"/><text class="t-c" x="124" y="68" text-anchor="middle">사전학습</text><text class="t-lb" x="24" y="118">데이터</text><text class="t-tx" x="24" y="138">수조 토큰의 글</text><text class="t-lb" x="24" y="160">손실</text><text class="t-tx" x="24" y="180">다음 토큰 맞히기</text><text class="t-lb" x="24" y="202">바뀌는 것</text><text class="t-tx" x="24" y="222">지식 · 언어 능력</text><text class="t-lb" x="24" y="244">결과</text><text class="t-tx" x="24" y="264">base 모델</text><path class="s-win" d="M228 62H250M244 57L250 62L244 67"/><text class="t-p" x="220" y="30" text-anchor="end">7편</text><rect class="s-ax" x="256" y="40" width="200" height="44" rx="3"/><text class="t-tx" x="356" y="68" text-anchor="middle">미세조정 (SFT)</text><text class="t-lb" x="256" y="118">데이터</text><text class="t-tx" x="256" y="138">질문 · 답 수만 쌍</text><text class="t-lb" x="256" y="160">손실</text><text class="t-tx" x="256" y="180">답 부분만 맞히기</text><text class="t-lb" x="256" y="202">바뀌는 것</text><text class="t-tx" x="256" y="222">답하는 형식</text><text class="t-lb" x="256" y="244">결과</text><text class="t-tx" x="256" y="264">지시 모델</text><path class="s-win" d="M460 62H482M476 57L482 62L476 67"/><text class="t-p" x="452" y="30" text-anchor="end">8편</text><rect class="s-ax" x="488" y="40" width="200" height="44" rx="3"/><text class="t-tx" x="588" y="68" text-anchor="middle">선호학습 · RL</text><text class="t-lb" x="488" y="118">데이터</text><text class="t-tx" x="488" y="138">답의 비교 · 채점</text><text class="t-lb" x="488" y="160">손실</text><text class="t-tx" x="488" y="180">좋은 답 확률 올리기</text><text class="t-lb" x="488" y="202">바뀌는 것</text><text class="t-tx" x="488" y="222">어떤 답을 고를지</text><text class="t-lb" x="488" y="244">결과</text><text class="t-tx" x="488" y="264">대화 모델</text><text class="t-p" x="684" y="30" text-anchor="end">8편</text></svg></div>
+        <figcaption>언어 모델 학습 3단계. 단계마다 데이터와 손실이 다르고, 그래서 모델의 다른 부분이 바뀐다</figcaption>
+      </figure>
+      <p>비유하자면 사전학습은 도서관의 책을 모두 읽는 일, 미세조정은 질문에 답하는 예절을 배우는 일, 선호학습은 여러 답 중 더 나은 답을 고르는 감각을 기르는 일이다. 지식의 대부분은 첫 단계에서 들어오고, 뒤의 두 단계는 그 지식을 어떻게 꺼낼지를 다듬는다.</p>
+
+      <h2>사전학습: 거대한 자동완성기</h2>
+      <p>사전학습은 06편의 미니 GPT 학습과 똑같다. 글을 넣고, 한 칸 밀린 다음 토큰을 맞히고, 손실을 줄인다. 다른 것은 규모뿐이다. 2023년의 LLaMA 1은 최대 1.4조 토큰으로 학습했고, 최근의 공개 모델들은 수십조 토큰을 쓴다. 책 한 권을 10만 토큰으로 치면 수억 권이고, 사람이 평생 읽는 양의 수만 배다. 이 정도 규모의 학습에는 수천 개의 GPU가 몇 주에서 몇 달 동안 돌아간다.</p>
+      <p><strong>왜 다음 토큰만 맞히는데 지식이 생길까.</strong> "대한민국의 수도는 ___"을 맞히려면 사실을 알아야 한다. "그러므로 x = ___"를 맞히려면 앞의 계산을 따라가야 한다. "그녀는 화가 났지만 ___"을 맞히려면 사람의 감정을 이해해야 한다. 수조 개의 서로 다른 빈칸을, 그보다 훨씬 적은 수의 가중치로 맞혀야 한다. 문장을 하나하나 외우기에는 가중치가 턱없이 모자라므로, 문장들 밑에 깔린 규칙(문법, 사실, 추론의 패턴)을 압축해 넣는 쪽이 손실을 더 낮춘다. 지식은 이 압축의 부산물이다.</p>
+      <p>소리 모델에도 같은 일이 있다. 수백만 개의 녹음으로 먼저 학습한 소리 인코더는, 라벨이 얼마 안 되는 새 과제에서도 처음부터 학습한 모델보다 훨씬 잘한다. 먼저 넓게 배운 표현이 새 과제에 필요한 것을 이미 상당 부분 담고 있기 때문이다. 이것이 <em>사전학습</em>이라는 이름의 뜻이다. 9편에서 다시 본다.</p>
+
+      <h2>사전학습만 한 모델은 대답하지 않는다</h2>
+      <p>사전학습만 끝난 모델을 <em>base 모델</em>이라 한다. base 모델에 "프랑스의 수도는?"을 넣으면 "파리입니다"라고 답하지 않을 수 있다. 대신 "독일의 수도는? 이탈리아의 수도는?"처럼 퀴즈 목록을 이어 쓸 수도 있다. 웹에는 그런 문서가 흔하고, base 모델은 "이 글이 웹에 있었다면 다음에 무엇이 왔을까"를 맞히도록 배웠을 뿐이기 때문이다. 질문에 답하는 것은 base 모델에게 여러 가능한 이어 쓰기 중 하나일 뿐이다.</p>
+      <p>그래도 base 모델은 이미 많은 일을 할 수 있다. 예시 몇 개를 앞에 넣어 주면 그 패턴을 따라 한다.</p>
+      <pre><code class="language-plaintext">영어: cat → 한국어: 고양이
+영어: dog → 한국어: 개
+영어: bird → 한국어:</code></pre>
+      <p>이 글 다음에는 "새"가 올 확률이 가장 높다. 모델의 가중치는 하나도 바뀌지 않았는데, 입력에 놓인 예시만으로 새 과제를 수행한다. 이것을 <em>in-context learning</em>이라 하고, GPT-3가 처음 크게 보여 주었다. 다음 편의 미세조정은 이런 예시 없이도 질문에 바로 답하게 만드는 단계다.</p>
+
+      <h2>가중치 수 어림하기</h2>
+      <p>모델 크기를 말할 때 "7B"(70억), "124M"(1억 2,400만) 같은 숫자를 쓴다. 이 숫자를 직접 어림할 수 있으면 논문을 읽기가 편하다. 06편의 점검 질문에서 본 것처럼, Transformer 블록 하나의 가중치는 대략 \( 12d^2 \)개다. attention의 q, k, v, 출력 행렬이 \( 4d^2 \), MLP의 \( d \to 4d \to d \)가 \( 8d^2 \)이다. GPT-2 small(12층, \( d = 768 \), 어휘 50,257개)로 확인해 보자.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>부분</th><th>계산</th><th>가중치 수</th></tr></thead>
+        <tbody>
+          <tr><td>블록 12개</td><td class="n">12 × 12 × 768²</td><td class="n">약 8,500만</td></tr>
+          <tr><td>임베딩 표</td><td class="n">50,257 × 768</td><td class="n">약 3,900만</td></tr>
+          <tr><td>합계</td><td></td><td class="n">약 1.24억 (공식 값 124M)</td></tr>
+        </tbody>
+      </table></div>
+      <p>현대 언어 모델(LLaMA 계열)은 이 구조에서 부품 네 개를 바꾼다. ALM의 머리로 쓰이는 Qwen, LLaMA, Vicuna가 모두 이 계열이다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>미니 GPT</th><th>LLaMA 계열</th><th>이유</th></tr></thead>
+        <tbody>
+          <tr><td>LayerNorm</td><td>RMSNorm</td><td>평균 빼기를 생략해 더 단순하고 빠름</td></tr>
+          <tr><td>GELU MLP</td><td>SwiGLU MLP</td><td>문을 여닫는 값(게이트)이 있는 MLP, 같은 크기에서 성능이 조금 더 좋음</td></tr>
+          <tr><td>학습되는 위치 임베딩</td><td>RoPE</td><td>상대 위치, 긴 문맥으로 늘리기 쉬움 (05편)</td></tr>
+          <tr><td>head마다 자기 K, V</td><td>GQA</td><td>여러 query head가 K, V를 나눠 써서 생성할 때 메모리를 줄임 (아래 KV 캐시)</td></tr>
+        </tbody>
+      </table></div>
+      <p>구조도는 06편의 그림 그대로다. 새 언어 모델 논문을 볼 때는 "무엇을 바꿨나"만 찾으면 된다.</p>
+
+      <h2>확률에서 문장으로: 디코딩</h2>
+      <p>언어 모델이 내놓는 것은 다음 토큰의 확률 분포뿐이다. 그중 무엇을 고를지는 <em>디코딩 규칙</em>이 정한다. 같은 ALM에 같은 소리를 들려줘도 답이 매번 조금씩 다른 이유가 여기에 있다. 04편의 "멍멍 짖는 건" 예(logit 2.0, 1.0, 0.5, −1.0)로 규칙들을 비교해 보자.</p>
+      <dl class="kv">
+        <dt>Greedy</dt><dd>항상 확률이 가장 높은 토큰을 고른다. 여기서는 늘 "고양이". 결과가 매번 같아 객관식 평가에 쓴다. 긴 글에서는 같은 말을 되풀이하는 함정에 빠지기 쉽다.</dd>
+        <dt>샘플링</dt><dd>확률대로 뽑는다. 61%는 "고양이", 22%는 "개", 14%는 "소리", 3%는 "가". 다양하지만 가끔 엉뚱한 토큰이 나온다.</dd>
+        <dt>온도 (temperature)</dt><dd>logit을 온도 \( T \)로 나눈 뒤 softmax를 한다. \( T \)가 작으면 분포가 뾰족해지고(greedy에 가까워짐), 크면 평평해진다(더 과감해짐).</dd>
+        <dt>Top-p</dt><dd>확률이 높은 순서로 더해 가다가 \( p \)(예: 0.9)에 닿을 때까지의 후보만 남기고, 그 안에서 다시 확률을 맞춰 뽑는다. 드문 토큰을 잘라 내는 장치다.</dd>
+      </dl>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 300" role="img" aria-label="같은 점수에 온도 0.5, 1, 2를 적용한 확률. 온도가 낮으면 고양이에 몰리고, 높으면 고르게 퍼진다"><text class="t-mi" x="24" y="28">온도 T = 0.5</text><path class="g-a" d="M24 250H234"/><rect class="s-sig" x="32" y="90.0" width="34" height="160.0" rx="2"/><text class="t-lb" x="49" y="84.0" text-anchor="middle">0.84</text><text class="t-tx" x="49" y="272" text-anchor="middle">고양이</text><rect class="s-win" x="82" y="228.3" width="34" height="21.7" rx="2"/><text class="t-lb" x="99" y="222.3" text-anchor="middle">0.11</text><text class="t-tx" x="99" y="272" text-anchor="middle">개</text><rect class="s-win" x="132" y="242.0" width="34" height="8.0" rx="2"/><text class="t-lb" x="149" y="236.0" text-anchor="middle">0.04</text><text class="t-tx" x="149" y="272" text-anchor="middle">소리</text><rect class="s-win" x="182" y="249.6" width="34" height="0.4" rx="2"/><text class="t-lb" x="199" y="243.6" text-anchor="middle">0.00</text><text class="t-tx" x="199" y="272" text-anchor="middle">가</text><text class="t-mi" x="260" y="28">온도 T = 1</text><path class="g-a" d="M260 250H470"/><rect class="s-sig" x="268" y="134.2" width="34" height="115.8" rx="2"/><text class="t-lb" x="285" y="128.2" text-anchor="middle">0.61</text><text class="t-tx" x="285" y="272" text-anchor="middle">고양이</text><rect class="s-win" x="318" y="207.4" width="34" height="42.6" rx="2"/><text class="t-lb" x="335" y="201.4" text-anchor="middle">0.22</text><text class="t-tx" x="335" y="272" text-anchor="middle">개</text><rect class="s-win" x="368" y="224.2" width="34" height="25.8" rx="2"/><text class="t-lb" x="385" y="218.2" text-anchor="middle">0.14</text><text class="t-tx" x="385" y="272" text-anchor="middle">소리</text><rect class="s-win" x="418" y="244.2" width="34" height="5.8" rx="2"/><text class="t-lb" x="435" y="238.2" text-anchor="middle">0.03</text><text class="t-tx" x="435" y="272" text-anchor="middle">가</text><text class="t-mi" x="496" y="28">온도 T = 2</text><path class="g-a" d="M496 250H706"/><rect class="s-sig" x="504" y="167.5" width="34" height="82.5" rx="2"/><text class="t-lb" x="521" y="161.5" text-anchor="middle">0.43</text><text class="t-tx" x="521" y="272" text-anchor="middle">고양이</text><rect class="s-win" x="554" y="199.9" width="34" height="50.1" rx="2"/><text class="t-lb" x="571" y="193.9" text-anchor="middle">0.26</text><text class="t-tx" x="571" y="272" text-anchor="middle">개</text><rect class="s-win" x="604" y="211.0" width="34" height="39.0" rx="2"/><text class="t-lb" x="621" y="205.0" text-anchor="middle">0.21</text><text class="t-tx" x="621" y="272" text-anchor="middle">소리</text><rect class="s-win" x="654" y="231.6" width="34" height="18.4" rx="2"/><text class="t-lb" x="671" y="225.6" text-anchor="middle">0.10</text><text class="t-tx" x="671" y="272" text-anchor="middle">가</text></svg></div>
+        <figcaption>같은 점수에 온도만 바꾼 확률. 온도 0.5에서는 "고양이"가 84%를 차지하고, 온도 2에서는 네 후보가 고르게 퍼진다</figcaption>
+      </figure>
+      <p>top-p를 숫자로 따라가 보자. \( p = 0.9 \)이면 확률을 큰 순서로 더해 0.61, 0.83, 0.97이 되는 순간 0.9를 넘으므로 "고양이", "개", "소리" 세 후보만 남는다. "가"(0.03)는 잘린다. 남은 세 후보의 합 0.97로 나눠 0.63, 0.23, 0.14로 맞춘 뒤 그 안에서 뽑는다. 실제 언어 모델에서는 어휘 15만 개 중 수십 개만 남는 경우가 많다. 확률이 아주 낮은 수만 개의 꼬리를 잘라 엉뚱한 토큰이 섞일 위험을 줄인다.</p>
+      <p>ALM을 평가할 때는 대개 greedy를 쓰고, 대화형으로 쓸 때는 온도 0.7 안팎에 top-p 0.9 정도를 쓴다. 논문의 점수를 비교할 때 디코딩 설정이 같은지 먼저 확인하는 습관이 필요하다.</p>
+
+      <h2>KV 캐시: 생성이 생각보다 빠른 이유</h2>
+      <p>04편에서 본 생성 과정은 토큰 하나를 뽑아 뒤에 붙이고 다시 넣는 반복이었다. 답이 100토큰이면 모델을 100번 돌려야 한다. 매번 소리 750토큰과 질문까지 처음부터 다시 계산한다면 매우 느릴 것이다.</p>
+      <p>여기서 causal mask가 선물을 준다. 앞쪽 토큰은 뒤쪽을 보지 않으므로, 뒤에 무엇이 붙든 앞쪽 토큰들의 계산 결과는 바뀌지 않는다. 그래서 한 번 계산한 각 층의 K와 V를 저장해 두고, 새 토큰 하나의 q, k, v만 새로 계산해 저장된 K, V와 attention을 한다. 이 저장소를 <em>KV 캐시</em>라고 한다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 280" role="img" aria-label="KV 캐시. prefill 단계에서 소리와 질문 토큰 전체의 K, V를 한 번에 계산해 저장하고, decode 단계에서는 새 토큰 하나의 q, k, v만 계산해 저장된 K, V를 읽는다"><text class="t-mi" x="24" y="28">Prefill · 한 번에</text><text class="t-mi" x="500" y="28">Decode · 하나씩</text><rect class="s-win" x="24" y="200" width="24" height="24" rx="2"/><rect class="f-cw" x="24" y="120" width="24" height="50" rx="2"/><rect class="s-win" x="24" y="120" width="24" height="50" rx="2" opacity=".7"/><path class="s-dash" d="M36 198V172" opacity=".6"/><rect class="s-win" x="54" y="200" width="24" height="24" rx="2"/><rect class="f-cw" x="54" y="120" width="24" height="50" rx="2"/><rect class="s-win" x="54" y="120" width="24" height="50" rx="2" opacity=".7"/><path class="s-dash" d="M66 198V172" opacity=".6"/><rect class="s-win" x="84" y="200" width="24" height="24" rx="2"/><rect class="f-cw" x="84" y="120" width="24" height="50" rx="2"/><rect class="s-win" x="84" y="120" width="24" height="50" rx="2" opacity=".7"/><path class="s-dash" d="M96 198V172" opacity=".6"/><rect class="s-win" x="114" y="200" width="24" height="24" rx="2"/><rect class="f-cw" x="114" y="120" width="24" height="50" rx="2"/><rect class="s-win" x="114" y="120" width="24" height="50" rx="2" opacity=".7"/><path class="s-dash" d="M126 198V172" opacity=".6"/><rect class="s-win" x="144" y="200" width="24" height="24" rx="2"/><rect class="f-cw" x="144" y="120" width="24" height="50" rx="2"/><rect class="s-win" x="144" y="120" width="24" height="50" rx="2" opacity=".7"/><path class="s-dash" d="M156 198V172" opacity=".6"/><rect class="s-win" x="174" y="200" width="24" height="24" rx="2"/><rect class="f-cw" x="174" y="120" width="24" height="50" rx="2"/><rect class="s-win" x="174" y="120" width="24" height="50" rx="2" opacity=".7"/><path class="s-dash" d="M186 198V172" opacity=".6"/><rect class="s-win" x="204" y="200" width="24" height="24" rx="2"/><rect class="f-cw" x="204" y="120" width="24" height="50" rx="2"/><rect class="s-win" x="204" y="120" width="24" height="50" rx="2" opacity=".7"/><path class="s-dash" d="M216 198V172" opacity=".6"/><rect class="s-win" x="234" y="200" width="24" height="24" rx="2"/><rect class="f-cw" x="234" y="120" width="24" height="50" rx="2"/><rect class="s-win" x="234" y="120" width="24" height="50" rx="2" opacity=".7"/><path class="s-dash" d="M246 198V172" opacity=".6"/><rect class="s-win" x="264" y="200" width="24" height="24" rx="2"/><rect class="f-cw" x="264" y="120" width="24" height="50" rx="2"/><rect class="s-win" x="264" y="120" width="24" height="50" rx="2" opacity=".7"/><path class="s-dash" d="M276 198V172" opacity=".6"/><rect class="s-win" x="294" y="200" width="24" height="24" rx="2"/><rect class="f-cw" x="294" y="120" width="24" height="50" rx="2"/><rect class="s-win" x="294" y="120" width="24" height="50" rx="2" opacity=".7"/><path class="s-dash" d="M306 198V172" opacity=".6"/><rect class="s-ax" x="324" y="200" width="24" height="24" rx="2"/><rect class="f-cw" x="324" y="120" width="24" height="50" rx="2"/><rect class="s-win" x="324" y="120" width="24" height="50" rx="2" opacity=".7"/><path class="s-dash" d="M336 198V172" opacity=".6"/><rect class="s-ax" x="354" y="200" width="24" height="24" rx="2"/><rect class="f-cw" x="354" y="120" width="24" height="50" rx="2"/><rect class="s-win" x="354" y="120" width="24" height="50" rx="2" opacity=".7"/><path class="s-dash" d="M366 198V172" opacity=".6"/><rect class="s-ax" x="384" y="200" width="24" height="24" rx="2"/><rect class="f-cw" x="384" y="120" width="24" height="50" rx="2"/><rect class="s-win" x="384" y="120" width="24" height="50" rx="2" opacity=".7"/><path class="s-dash" d="M396 198V172" opacity=".6"/><rect class="s-ax" x="414" y="200" width="24" height="24" rx="2"/><rect class="f-cw" x="414" y="120" width="24" height="50" rx="2"/><rect class="s-win" x="414" y="120" width="24" height="50" rx="2" opacity=".7"/><path class="s-dash" d="M426 198V172" opacity=".6"/><text class="t-lb" x="24" y="246">소리 토큰 · · ·</text><text class="t-lb" x="324" y="246">질문</text><text class="t-p" x="24" y="110">저장된 K, V (KV 캐시)</text><rect class="s-ax" x="500" y="200" width="28" height="24" rx="2"/><rect class="s-ax" x="536" y="200" width="28" height="24" rx="2"/><rect class="s-sig" x="572" y="200" width="28" height="24" rx="2"/><rect class="f-cw" x="500" y="120" width="64" height="50" rx="2"/><rect class="s-win" x="500" y="120" width="64" height="50" rx="2"/><rect class="s-sig" x="572" y="120" width="28" height="50" rx="2"/><path class="s-sig" d="M586 198V174"/><text class="t-c" x="610" y="214">새 토큰 하나</text><path class="s-dash" d="M586 118Q520 70 470 140" /><text class="t-c" x="470" y="80">캐시 읽기</text><text class="t-lb" x="500" y="246">답 토큰</text><path class="g-a" d="M470 40V260"/></svg></div>
+        <figcaption>KV 캐시. prefill에서 소리와 질문 전체의 K, V를 한 번에 계산해 저장하고, decode에서는 새 토큰 하나만 계산하며 저장된 K, V를 읽는다</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Prefill</strong>: 소리 750토큰과 질문을 한 번에 통과시켜 모든 층의 K, V를 채운다. 가장 무거운 단계다. ALM에서 답의 첫 글자가 나오기까지 걸리는 시간은 대부분 여기서 온다.</li>
+        <li><strong>Decode</strong>: 답 토큰을 하나씩 만든다. 매 걸음은 토큰 하나 분량의 계산과 캐시 읽기다.</li>
+      </ul>
+      <p>캐시 크기를 계산해 보자. 토큰 하나당 2(K와 V) × 층 수 × KV head 수 × head 차원 × 2바이트(16비트 숫자)다. Qwen2.5-7B(28층, KV head 4개, head 차원 128)는 토큰당 약 57KB다. 10분 소리(25Hz로 15,000토큰)면 약 0.86GB가 된다. 여러 query head가 4개의 KV head를 나눠 쓰는 GQA가 없었다면 KV head가 28개라서 7배인 약 6GB가 된다. 긴 소리를 다루는 ALM에서 GQA가 중요한 이유다.</p>
+
+      <h2>점검 질문</h2>
+      <p>먼저 답을 말로 해 본 뒤 펼쳐서 확인한다.</p>
+      <div class="qa"><details><summary><span>Q1</span>사전학습만 한 base 모델에게 질문에 답하게 하려면 어떻게 할 수 있을까?</summary><div><p>질문과 답의 예시 몇 개를 입력 앞에 넣어 패턴을 보여 준다(in-context learning). 예: "질문: 독일의 수도는? 답: 베를린\n질문: 프랑스의 수도는? 답:" 그러면 다음 토큰으로 "파리"가 올 확률이 높다.</p></div></details><details><summary><span>Q2</span>d = 4,096, 32층 모델의 블록 가중치는 대략 몇 개인가?</summary><div><p>\( 12 \times 32 \times 4{,}096^2 \approx 64 \)억 개다. 임베딩을 더하면 70억 근처, 즉 "7B" 모델이다. (SwiGLU처럼 MLP 크기가 다른 모델은 조금씩 달라진다.)</p></div></details><details><summary><span>Q3</span>온도를 0에 아주 가깝게 하면 샘플링은 무엇과 같아지는가?</summary><div><p>greedy와 같아진다. logit을 아주 작은 수로 나누면 가장 큰 logit과 나머지의 차이가 엄청나게 벌어져, softmax가 가장 큰 후보에 거의 1을 준다.</p></div></details><details><summary><span>Q4</span>top-p 0.8이면 위 예에서 어떤 후보가 남는가?</summary><div><p>누적이 0.61, 0.83이 되는 순간 0.8을 넘으므로 "고양이"와 "개" 둘만 남는다. 합 0.83으로 나누면 0.73, 0.27이다.</p></div></details><details><summary><span>Q5</span>KV 캐시가 가능한 것은 causal mask 덕분이다. 양방향 인코더에서는 왜 안 되는가?</summary><div><p>양방향 attention에서는 앞쪽 토큰도 뒤쪽 토큰을 보므로, 새 토큰이 붙으면 앞쪽 토큰들의 출력도 모두 바뀐다. 저장해 둔 계산을 다시 쓸 수 없다. 다행히 인코더는 소리 전체를 한 번만 처리하면 되므로 캐시가 필요 없다.</p></div></details></div>
+      <p>다음 편에서는 이 base 모델을 질문에 답하는 모델로 바꾸는 두 단계, 미세조정과 선호학습을 본다. ALM이 소리를 "읽는 법"을 배우는 곳도 바로 이 단계다.</p>
+
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/alm/06-transformer.html"><span>이전</span><b>Transformer &amp; 미니 GPT</b></a>
+    <a class="all" href="/blog/alm/">목차</a>
+    <a class="next" href="/blog/alm/08-finetuning.html"><span>다음</span><b>미세조정 &amp; 선호학습</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

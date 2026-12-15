@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오디오 인코더 II — 오디오 언어 모델 원리 10편 — acvi</title>
+<meta name="description" content="오디오 언어 모델 원리 10편 — 오디오 인코더 II, 라벨과 문장으로 배우는 인코더">
+<link rel="canonical" href="https://acvi.net/blog/alm/10-whisper-clap.html">
+<meta property="og:title" content="오디오 인코더 II — 오디오 언어 모델 원리 10편 — acvi">
+<meta property="og:description" content="오디오 언어 모델 원리 10편 — 오디오 인코더 II, 라벨과 문장으로 배우는 인코더">
+<meta property="og:url" content="https://acvi.net/blog/alm/10-whisper-clap.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/alm/">오디오 언어 모델 원리</a><span aria-hidden="true">/</span><span aria-current="page">10편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">오디오 언어 모델 원리 · 10편</p>
+    <h1>오디오 인코더 II</h1>
+    <p class="desc">라벨과 문장으로 배우는 인코더</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-15">2026.12.15</time></dd></div><div><dt>주제</dt><dd>Whisper · CLAP · 층별 표현</dd></div><div><dt>실습</dt><dd>Python · PyTorch</dd></div><div><dt>앞 편</dt><dd><a href="/blog/alm/09-ssl-encoder.html">오디오 인코더 I</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>앞 편에서 라벨 없이 학습하는 인코더들을 봤다. 이번 편은 ALM에서 가장 많이 쓰이는 인코더 <em>Whisper</em>와, 소리와 문장을 한 공간에 놓는 <em>CLAP</em>을 다룬다. 둘 다 "글"을 정답으로 삼아 학습했다는 공통점이 있다. Whisper는 받아쓴 글을, CLAP은 소리를 설명하는 글을. 마지막으로 인코더 안에서 층마다 담긴 정보가 어떻게 다른지 직접 꺼내 보는 방법을 익힌다.</p>
+
+      <h2>Whisper: 많고 지저분한 라벨의 힘</h2>
+      <p>Whisper(2022)는 웹에서 모은 약 68만 시간의 (말소리, 자막) 쌍으로 학습한 인코더-디코더 모델이다. 웹 자막은 틀리기도 하고, 소리와 시간이 어긋나기도 한다. 깨끗한 라벨이 아니라서 <em>약지도</em> 학습이라고 부른다. 라벨의 질을 포기하는 대신 양을 엄청나게 키워서, 어떤 잡음, 억양, 마이크에서도 쉽게 무너지지 않는 모델을 얻었다. 최신판 large-v3는 약한 라벨 100만 시간에, 이전 모델로 받아쓴 가짜 라벨 400만 시간을 더해 규모를 더 키웠다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 300" role="img" aria-label="Whisper 구조. log-멜 128 × 3,000이 합성곱 두 개를 지나 1,500개가 되고, 인코더 블록 32개를 지나 1,500 × 1,280이 된다. 디코더는 과제 토큰을 앞에 두고 cross-attention으로 인코더 출력을 보며 글을 쓴다"><rect class="s-ax" x="24" y="200" width="124" height="50" rx="3"/><text class="t-tx" x="86" y="230" text-anchor="middle">log-멜</text><text class="t-lb" x="86" y="272" text-anchor="middle">128 × 3,000</text><path class="s-win" d="M150 225H162M156 220L162 225L156 230"/><rect class="s-ax" x="164" y="200" width="124" height="50" rx="3"/><text class="t-tx" x="226" y="230" text-anchor="middle">합성곱 × 2</text><text class="t-lb" x="226" y="272" text-anchor="middle">두 번째가 간격 2</text><path class="s-win" d="M290 225H302M296 220L302 225L296 230"/><rect class="s-ax" x="304" y="200" width="124" height="50" rx="3"/><text class="t-tx" x="366" y="230" text-anchor="middle">인코더 블록 × 32</text><text class="t-lb" x="366" y="272" text-anchor="middle">d = 1,280</text><path class="s-win" d="M430 225H442M436 220L442 225L436 230"/><rect class="s-sig" x="444" y="200" width="124" height="50" rx="3"/><text class="t-c" x="506" y="230" text-anchor="middle">출력</text><text class="t-lb" x="506" y="272" text-anchor="middle">1,500 × 1,280</text><text class="t-mi" x="24" y="186">인코더 · ALM이 떼어 쓰는 부분</text><rect class="s-ax" x="304" y="60" width="392" height="50" rx="3"/><text class="t-tx" x="500" y="90" text-anchor="middle">디코더 · 글을 한 토큰씩</text><path class="s-sig" d="M506 198V114M501 120L506 114L511 120"/><text class="t-c" x="516" y="160">cross-attention</text><text class="t-p" x="304" y="40">&lt;|ko|&gt;&lt;|transcribe|&gt; → 문 닫아 주세요</text><path class="g-a" d="M24 150H696"/></svg></div>
+        <figcaption>Whisper의 구조(large-v3 기준). ALM은 아래쪽 인코더만 떼어 쓴다. 디코더는 과제를 지정하는 특수 토큰을 앞에 두고, cross-attention으로 인코더 출력을 보며 글을 쓴다</figcaption>
+      </figure>
+      <p>구조는 01편의 숫자 그대로다. log-멜 128 × 3,000이 1차원 합성곱 두 개를 지나는데, 두 번째 합성곱이 두 칸씩 건너뛰며 읽기 때문에 길이가 1,500으로 준다. 여기에 사인파 위치 인코딩(05편)을 더하고, Transformer 블록 32개(\( d = 1{,}280 \))를 지나 1,500 × 1,280의 벡터 줄이 된다. 디코더는 06편의 cross-attention으로 이 줄에 질문하며 글을 쓴다.</p>
+
+      <h3>하나의 디코더로 여러 과제</h3>
+      <p>Whisper는 디코더 앞에 특수 토큰을 넣어 할 일을 지정한다.</p>
+      <pre><code class="language-plaintext">&lt;|startoftranscript|&gt;&lt;|ko|&gt;&lt;|transcribe|&gt;&lt;|notimestamps|&gt; 문 닫아 주세요&lt;|endoftext|&gt;
+&lt;|startoftranscript|&gt;&lt;|ko|&gt;&lt;|translate|&gt;&lt;|notimestamps|&gt; Please close the door&lt;|endoftext|&gt;</code></pre>
+      <p>첫 줄은 "한국어를 그대로 받아써라", 둘째 줄은 "영어로 번역해 써라"다. 같은 모델이 앞에 놓인 토큰에 따라 다른 일을 한다. "토큰으로 과제를 지정한다"는 이 아이디어는 Qwen-Audio의 여러 과제 태그로 이어졌고, 결국 "자연어 질문으로 과제를 지정한다"는 ALM으로 발전했다. 특수 토큰 대신 "이 소리를 영어로 번역해 줘"라고 말로 쓰는 것이다.</p>
+
+      <h3>ALM이 Whisper 인코더를 고르는 이유</h3>
+      <ul>
+        <li><strong>출력이 이미 글 쪽으로 정렬되어 있다.</strong> 인코더 출력은 디코더가 글을 쓰는 데 쓰이도록 학습되었다. 언어 모델에 붙이기 가장 쉬운 출발점이다.</li>
+        <li><strong>여러 언어와 거친 환경에 강하다.</strong> 웹의 온갖 녹음으로 학습한 덕분이다.</li>
+        <li><strong>시간 순서대로 1초에 50개 벡터가 나온다.</strong> 어댑터가 다루기 쉽다.</li>
+      </ul>
+
+      <h3>Whisper가 버리는 것</h3>
+      <p>받아쓰기에 필요 없는 것들이다. 배경 소리, 음악의 음색, 말하는 사람의 감정 같은 정보는 층이 올라갈수록 약해진다. 이 약점을 메우는 방법은 모델마다 달랐다. SALMONN은 Whisper 옆에 환경음 인코더 BEATs를 나란히 붙였고, Qwen2-Audio는 Whisper 인코더를 가져와 소리와 음악 데이터로 계속 학습했고, Audio Flamingo 3는 Whisper를 말소리, 소리, 음악 설명문으로 다시 학습한 AF-Whisper를 만들었다. 같은 문제를 세 가지 방법으로 푼 것이다.</p>
+      <div class="note warn"><b>흔한 실수</b>Whisper는 항상 30초 창을 쓴다. 5초 소리를 넣어도 30초로 덧대어 1,500개 벡터가 나온다. 실제 소리는 앞의 250개(5초 × 50개/초)뿐이다. ALM을 구현할 때는 덧댄 부분을 잘라 내거나 가려야 언어 모델이 의미 없는 토큰 1,250개를 읽지 않는다. 30초보다 긴 소리는 30초씩 잘라 각각 인코딩한 뒤 이어 붙인다.</div>
+
+      <h2>CLAP: 소리와 문장을 같은 공간에</h2>
+      <p>CLAP(Contrastive Language-Audio Pretraining)은 성격이 다르다. 소리 인코더와 글 인코더를 따로 두고, 소리 하나를 벡터 하나로, 문장 하나를 벡터 하나로 바꾼다. 그리고 <strong>짝이 맞는 (소리, 설명문)은 가깝게, 짝이 아닌 것은 멀게</strong> 놓이도록 둘을 함께 학습한다. 그림-글 모델 CLIP을 소리로 옮긴 것이다.</p>
+      <p>학습 묶음 하나로 보자. 소리 3개와 설명문 3개의 유사도(벡터 방향이 얼마나 비슷한가, 코사인 유사도)를 표로 만든다. 대각선이 정답 짝이다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 330" role="img" aria-label="CLAP의 대조학습. 소리 세 개와 문장 세 개의 유사도 표에서 대각선의 짝은 높이고 나머지는 낮춘다"><text class="t-lb" x="300.0" y="66" text-anchor="middle">"개가 짖는다"</text><text class="t-lb" x="400.0" y="66" text-anchor="middle">"비가 내린다"</text><text class="t-lb" x="500.0" y="66" text-anchor="middle">"사이렌"</text><text class="t-lb" x="236" y="120" text-anchor="end">개 짖음 소리</text><rect x="253" y="83" width="94" height="64" rx="2" fill="#4FE3D6" opacity="0.72"/><rect class="s-sig" x="253" y="83" width="94" height="64" rx="2"/><text class="t-tx" x="300.0" y="120" text-anchor="middle">0.8</text><rect x="353" y="83" width="94" height="64" rx="2" fill="#4FE3D6" opacity="0.16"/><text class="t-tx" x="400.0" y="120" text-anchor="middle">0.1</text><rect x="453" y="83" width="94" height="64" rx="2" fill="#4FE3D6" opacity="0.24"/><text class="t-tx" x="500.0" y="120" text-anchor="middle">0.2</text><text class="t-lb" x="236" y="190" text-anchor="end">빗소리 소리</text><rect x="253" y="153" width="94" height="64" rx="2" fill="#4FE3D6" opacity="0.08"/><text class="t-tx" x="300.0" y="190" text-anchor="middle">0.0</text><rect x="353" y="153" width="94" height="64" rx="2" fill="#4FE3D6" opacity="0.64"/><rect class="s-sig" x="353" y="153" width="94" height="64" rx="2"/><text class="t-tx" x="400.0" y="190" text-anchor="middle">0.7</text><rect x="453" y="153" width="94" height="64" rx="2" fill="#4FE3D6" opacity="0.16"/><text class="t-tx" x="500.0" y="190" text-anchor="middle">0.1</text><text class="t-lb" x="236" y="260" text-anchor="end">사이렌 소리</text><rect x="253" y="223" width="94" height="64" rx="2" fill="#4FE3D6" opacity="0.32"/><text class="t-tx" x="300.0" y="260" text-anchor="middle">0.3</text><rect x="353" y="223" width="94" height="64" rx="2" fill="#4FE3D6" opacity="0.16"/><text class="t-tx" x="400.0" y="260" text-anchor="middle">0.1</text><rect x="453" y="223" width="94" height="64" rx="2" fill="#4FE3D6" opacity="0.56"/><rect class="s-sig" x="453" y="223" width="94" height="64" rx="2"/><text class="t-tx" x="500.0" y="260" text-anchor="middle">0.6</text><text class="t-c" x="568" y="140">대각선 ↑</text><text class="t-p" x="568" y="166">나머지 ↓</text><text class="t-mi" x="250" y="40">문장 벡터</text><text class="t-mi" x="24" y="80">소리 벡터</text></svg></div>
+        <figcaption>CLAP의 대조학습. 소리와 문장의 유사도 표에서 대각선의 짝은 높이고 나머지는 낮춘다</figcaption>
+      </figure>
+      <p>각 행을 "세 문장 중 내 짝은 무엇인가"라는 3지선다 분류로 보고, 04편의 softmax와 cross-entropy를 건다. 열 방향으로도 똑같이 한다("세 소리 중 내 짝은?"). 이 손실을 <em>InfoNCE</em>라 한다.</p>
+      <div class="math">\[ \mathcal{L}_i = -\log \frac{\exp(\mathrm{sim}(a_i, t_i)/\tau)}{\sum_j \exp(\mathrm{sim}(a_i, t_j)/\tau)} \]</div>
+      <p>\( a_i \)는 \( i \)번째 소리 벡터, \( t_j \)는 \( j \)번째 문장 벡터, \( \tau \)는 07편의 온도와 같은 역할이다. 묶음이 클수록 틀린 후보가 많아져 문제가 어려워지고, 표현이 더 세밀해진다. 실제 학습에서는 한 묶음에 수천 쌍을 넣는다.</p>
+      <h3>제로샷 분류</h3>
+      <p>학습이 끝나면 재미있는 일을 할 수 있다. 분류하고 싶은 종류 이름을 문장으로 바꿔 문장 벡터를 만들고, 소리 벡터와 가장 가까운 문장을 고르면 분류가 된다. 학습 때 보지 못한 종류도 분류할 수 있어 <em>제로샷</em> 분류라 한다.</p>
+      <pre><code class="language-python"># laion/clap-htsat-unfused, 48kHz 입력
+# (transformers 버전에 따라 audios / audio 인자 이름이 다를 수 있다)
+from transformers import ClapModel, ClapProcessor
+model = ClapModel.from_pretrained("laion/clap-htsat-unfused")
+proc = ClapProcessor.from_pretrained("laion/clap-htsat-unfused")
+
+classes = ["dog bark", "rain", "siren", "speech", "vacuum cleaner"]
+texts = [f"the sound of {c}" for c in classes]        # 문장 틀이 성능에 영향을 준다
+inputs = proc(text=texts, audios=[wav_48k], sampling_rate=48000,
+              return_tensors="pt", padding=True)
+probs = model(**inputs).logits_per_audio.softmax(-1)   # (1, 5)
+print(classes[probs.argmax()])</code></pre>
+      <h3>ALM 입장에서의 한계</h3>
+      <p>CLAP 벡터는 소리 전체에 대해 하나다. "개가 짖고 나서 문이 닫혔다"와 "문이 닫히고 개가 짖었다"는 거의 같은 벡터가 된다. 시간 축이 평균으로 사라졌기 때문이다. 또 학습에 쓰인 설명문이 대개 짧고 단순해서 "몇 번 짖었나" 같은 세부에 약하다. 그래서 초기 ALM인 Pengi는 CLAP의 소리 인코더를 썼지만, 이후 모델들은 시간마다 벡터를 내는 인코더로 옮겨 갔다. 대신 CLAP은 소리 검색, 분류, 소리 생성 모델의 조건, 그리고 ALM이 쓸 설명문 데이터를 걸러 내는 데에 널리 쓰인다.</p>
+
+      <h2>층마다 다른 정보</h2>
+      <p>한 인코더 안에서도 층마다 담긴 정보가 다르다. 말소리 자기지도 모델들을 층별로 조사한 연구들이 그린 대체적인 모습은 이렇다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 300" role="img" aria-label="개념도. 층이 올라갈수록 화자와 녹음 환경 정보는 줄고, 음소와 단어 정보는 중간층에서 가장 많으며, 학습 목표 정보는 맨 위에서 가장 많다"><path class="g-l" d="M70 40V250M110 40V250M150 40V250M190 40V250M230 40V250M270 40V250M310 40V250M350 40V250M390 40V250M430 40V250M470 40V250M510 40V250M550 40V250M590 40V250M630 40V250M670 40V250M70 40H690M70 80H690M70 120H690M70 160H690M70 200H690M70 240H690"/><path class="g-a" d="M70 250H690M70 40V250"/><path class="s-win" d="M70.0 61.0L76.2 65.4L82.4 69.7L88.6 73.9L94.8 78.0L101.0 82.0L107.2 85.9L113.4 89.7L119.6 93.4L125.8 97.0L132.0 100.5L138.2 103.9L144.4 107.3L150.6 110.5L156.8 113.7L163.0 116.8L169.2 119.8L175.4 122.8L181.6 125.7L187.8 128.5L194.0 131.2L200.2 133.9L206.4 136.5L212.6 139.1L218.8 141.5L225.0 144.0L231.2 146.3L237.4 148.6L243.6 150.9L249.8 153.0L256.0 155.2L262.2 157.3L268.4 159.3L274.6 161.3L280.8 163.2L287.0 165.1L293.2 166.9L299.4 168.7L305.6 170.5L311.8 172.2L318.0 173.8L324.2 175.5L330.4 177.0L336.6 178.6L342.8 180.1L349.0 181.5L355.2 183.0L361.4 184.4L367.6 185.7L373.8 187.1L380.0 188.4L386.2 189.6L392.4 190.9L398.6 192.1L404.8 193.2L411.0 194.4L417.2 195.5L423.4 196.6L429.6 197.6L435.8 198.7L442.0 199.7L448.2 200.7L454.4 201.6L460.6 202.5L466.8 203.5L473.0 204.4L479.2 205.2L485.4 206.1L491.6 206.9L497.8 207.7L504.0 208.5L510.2 209.2L516.4 210.0L522.6 210.7L528.8 211.4L535.0 212.1L541.2 212.8L547.4 213.5L553.6 214.1L559.8 214.7L566.0 215.3L572.2 215.9L578.4 216.5L584.6 217.1L590.8 217.6L597.0 218.2L603.2 218.7L609.4 219.2L615.6 219.7L621.8 220.2L628.0 220.7L634.2 221.2L640.4 221.6L646.6 222.0L652.8 222.5L659.0 222.9L665.2 223.3L671.4 223.7L677.6 224.1L683.8 224.5L690.0 224.8"/><text class="t-p" x="94.8" y="68.0">화자 · 녹음 환경</text><path class="s-sig" d="M70.0 238.2L76.2 237.9L82.4 237.6L88.6 237.3L94.8 236.9L101.0 236.4L107.2 235.9L113.4 235.3L119.6 234.6L125.8 233.8L132.0 232.9L138.2 231.9L144.4 230.8L150.6 229.5L156.8 228.1L163.0 226.5L169.2 224.8L175.4 222.8L181.6 220.7L187.8 218.4L194.0 215.8L200.2 213.1L206.4 210.1L212.6 206.9L218.8 203.4L225.0 199.7L231.2 195.8L237.4 191.6L243.6 187.2L249.8 182.5L256.0 177.7L262.2 172.7L268.4 167.4L274.6 162.1L280.8 156.5L287.0 150.9L293.2 145.2L299.4 139.5L305.6 133.7L311.8 128.0L318.0 122.3L324.2 116.7L330.4 111.3L336.6 106.1L342.8 101.1L349.0 96.3L355.2 91.9L361.4 87.9L367.6 84.2L373.8 80.9L380.0 78.1L386.2 75.7L392.4 73.9L398.6 72.6L404.8 71.8L411.0 71.5L417.2 71.8L423.4 72.6L429.6 73.9L435.8 75.7L442.0 78.1L448.2 80.9L454.4 84.2L460.6 87.9L466.8 91.9L473.0 96.3L479.2 101.1L485.4 106.1L491.6 111.3L497.8 116.7L504.0 122.3L510.2 128.0L516.4 133.7L522.6 139.5L528.8 145.2L535.0 150.9L541.2 156.5L547.4 162.1L553.6 167.4L559.8 172.7L566.0 177.7L572.2 182.5L578.4 187.2L584.6 191.6L590.8 195.8L597.0 199.7L603.2 203.4L609.4 206.9L615.6 210.1L621.8 213.1L628.0 215.8L634.2 218.4L640.4 220.7L646.6 222.8L652.8 224.8L659.0 226.5L665.2 228.1L671.4 229.5L677.6 230.8L683.8 231.9L690.0 232.9"/><text class="t-c" x="349.0" y="86.3">음소 · 단어</text><path class="s-ax" d="M70.0 239.5L76.2 239.5L82.4 239.5L88.6 239.5L94.8 239.5L101.0 239.5L107.2 239.5L113.4 239.4L119.6 239.4L125.8 239.4L132.0 239.3L138.2 239.3L144.4 239.2L150.6 239.1L156.8 239.0L163.0 238.9L169.2 238.8L175.4 238.7L181.6 238.5L187.8 238.3L194.0 238.2L200.2 237.9L206.4 237.7L212.6 237.5L218.8 237.2L225.0 236.9L231.2 236.5L237.4 236.2L243.6 235.8L249.8 235.4L256.0 235.0L262.2 234.5L268.4 234.0L274.6 233.5L280.8 232.9L287.0 232.3L293.2 231.7L299.4 231.0L305.6 230.3L311.8 229.5L318.0 228.7L324.2 227.9L330.4 227.1L336.6 226.1L342.8 225.2L349.0 224.2L355.2 223.1L361.4 222.1L367.6 220.9L373.8 219.7L380.0 218.5L386.2 217.2L392.4 215.9L398.6 214.5L404.8 213.0L411.0 211.5L417.2 210.0L423.4 208.4L429.6 206.7L435.8 205.0L442.0 203.2L448.2 201.4L454.4 199.5L460.6 197.5L466.8 195.5L473.0 193.4L479.2 191.2L485.4 189.0L491.6 186.7L497.8 184.3L504.0 181.9L510.2 179.4L516.4 176.8L522.6 174.1L528.8 171.4L535.0 168.6L541.2 165.8L547.4 162.8L553.6 159.8L559.8 156.7L566.0 153.5L572.2 150.2L578.4 146.9L584.6 143.4L590.8 139.9L597.0 136.3L603.2 132.6L609.4 128.9L615.6 125.0L621.8 121.1L628.0 117.0L634.2 112.9L640.4 108.7L646.6 104.4L652.8 100.0L659.0 95.5L665.2 90.9L671.4 86.2L677.6 81.4L683.8 76.5L690.0 71.5"/><text class="t-mi" x="504.0" y="171.9">학습 목표 (전사 · 예측 번호)</text><text class="t-lb" x="70" y="272">아래층 (입력 쪽)</text><text class="t-lb" x="690" y="272" text-anchor="end">위층 (출력 쪽)</text><text class="t-lb" x="62" y="50" text-anchor="end">많음</text><text class="t-lb" x="690" y="294" text-anchor="end">개념도 · 모델과 과제마다 모양은 다르다</text></svg></div>
+        <figcaption>인코더 층별 정보의 개념도. 아래층은 소리 자체(화자, 녹음 환경)에 가깝고, 중간층은 음소와 단어에, 맨 위층은 학습 목표에 특화된다</figcaption>
+      </figure>
+      <p>아래쪽 층은 소리의 표면, 즉 누가 어떤 마이크로 녹음했는지에 가까운 정보를 담는다. 중간층은 음소와 단어 같은 언어 단위를 가장 잘 담는다. 맨 위층은 학습 목표(받아쓸 글이나 예측할 번호)에 특화된다. 그래서 인코더에서 특징을 꺼낼 때 마지막 층이 늘 최선은 아니다. 어느 층이 가장 좋은지는 모델과 과제마다 다르므로 직접 확인하는 것이 맞다.</p>
+      <p>확인하는 표준 방법은 <em>선형 탐침</em>(linear probe)이다. 층마다 벡터를 뽑아 인코더는 얼려 둔 채, 그 위에 선형층 하나만 학습시켜 원하는 과제(예: 장면 분류)를 풀게 한다. 선형층은 정보를 새로 만들어 내지 못하므로, 정확도가 높은 층일수록 그 정보를 "꺼내기 쉬운 형태로" 담고 있다는 뜻이다.</p>
+      <pre><code class="language-python">import torch, librosa
+from transformers import WhisperFeatureExtractor, WhisperModel
+
+name = "openai/whisper-large-v3"
+fe = WhisperFeatureExtractor.from_pretrained(name)
+enc = WhisperModel.from_pretrained(name).encoder.eval()
+
+wav, _ = librosa.load("clip.wav", sr=16000)
+mel = fe(wav, sampling_rate=16000, return_tensors="pt").input_features   # (1, 128, 3000)
+with torch.no_grad():
+    out = enc(mel, output_hidden_states=True)
+
+print(out.last_hidden_state.shape)   # (1, 1500, 1280)
+print(len(out.hidden_states))         # 33 = 입력 임베딩 + 32개 층
+
+n = int(len(wav) / 16000 * 50)        # 덧댄 부분을 빼고 실제 길이만 (50개/초)
+clip_vec = {l: h[0, :n].mean(0) for l, h in enumerate(out.hidden_states)}  # 층별 소리 벡터</code></pre>
+      <p>여러 녹음에 대해 층별 <code>clip_vec</code>을 모은 뒤, 층마다 로지스틱 회귀(선형 분류기)로 장면이나 소리 사건을 분류하고 정확도를 그래프로 그려 보면 된다. 같은 것을 BEATs로도 해서 비교하면 "Whisper는 어느 층에서 배경 소리 정보를 잃는가"를 눈으로 확인할 수 있다. ALM이 붙여 쓰는 것은 대개 마지막 층이라는 점도 기억해 두자.</p>
+
+      <h2>정리: 인코더 고르기</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>인코더</th><th>강한 질문</th><th>약한 질문</th><th>시간 해상도</th></tr></thead>
+        <tbody>
+          <tr><td>Whisper</td><td>뭐라고 말했나, 어느 언어인가</td><td>배경에 무슨 소리가 나나, 어떤 악기인가</td><td class="n">20 ms (50개/초)</td></tr>
+          <tr><td>BEATs</td><td>무슨 소리 사건인가, 어떤 장면인가</td><td>뭐라고 말했나</td><td class="n">160 ms (패치 한 줄)</td></tr>
+          <tr><td>HuBERT · WavLM</td><td>음소, 화자, 말투</td><td>환경음</td><td class="n">20 ms</td></tr>
+          <tr><td>CLAP</td><td>전체적으로 어떤 소리인가 (검색, 분류)</td><td>순서, 횟수, 위치</td><td>없음 (소리 전체에 벡터 하나)</td></tr>
+        </tbody>
+      </table></div>
+      <p>두 인코더의 출력을 시간마다 이어 붙이면 둘의 장점을 함께 쓸 수 있다. SALMONN이 Whisper와 BEATs를 함께 쓴 이유다.</p>
+
+      <h2>점검 질문</h2>
+      <p>먼저 답을 말로 해 본 뒤 펼쳐서 확인한다.</p>
+      <div class="qa"><details><summary><span>Q1</span>Whisper 인코더와 BEATs를 각각 ALM에 붙이면 어떤 질문에 강하고 약할까?</summary><div><p>Whisper는 "뭐라고 말했어?", "어느 언어야?"에 강하고 "배경에 무슨 소리가 나?", "어떤 악기야?"에 약하다. BEATs는 그 반대다. 두 출력을 시간마다 이어 붙이면 둘 다 답할 수 있다.</p></div></details><details><summary><span>Q2</span>CLAP 벡터를 언어 모델에 넣으면 무엇이 부족한가?</summary><div><p>시간 정보가 평균으로 사라져 순서, 횟수, 위치를 묻는 질문에 답할 수 없다. 벡터 하나에 담기는 정보량 자체도 작고, 짧은 설명문과 가까워지도록 학습되어 세부 묘사에 필요한 정보를 버렸다. 언어 모델은 토큰의 줄을 읽는 데 능하므로 시간마다 벡터가 있는 줄이 더 잘 맞는다.</p></div></details><details><summary><span>Q3</span>5초 소리를 Whisper로 인코딩했더니 벡터가 1,500개 나왔다. 왜이고, 어떻게 해야 하나?</summary><div><p>Whisper는 항상 30초로 덧댄다. 실제 부분은 앞 250개뿐이다. 나머지를 잘라 내거나 가려야 언어 모델이 의미 없는 토큰 1,250개를 읽지 않는다.</p></div></details><details><summary><span>Q4</span>CLAP 학습에서 묶음 크기를 키우면 왜 표현이 좋아지는가?</summary><div><p>한 소리에 대해 틀린 문장 후보가 많아진다. "개 짖는 소리"와 "늑대 울음" 같은 헷갈리는 후보가 함께 들어올 확률도 커져, 모델이 더 세밀한 차이를 구별하도록 압박받는다.</p></div></details><details><summary><span>Q5</span>"100ms 단위로 소리 사건의 시작 시각을 맞혀라"를 ALM에 맡길 때, 인코더 단계에서 이미 생기는 한계는?</summary><div><p>패치 인코더는 시간 해상도가 패치 한 줄(예: 160ms)이고, Whisper는 20ms지만 어댑터에서 40ms 이상으로 다시 줄어든다. 더 큰 문제는 인코더가 "언제"를 학습 목표로 배운 적이 거의 없다는 것이다. Whisper의 시각 토큰은 문장 단위로 대략적이다. 그래서 정밀한 시간 정보는 언어 모델에 닿기 전에 이미 흐려져 있다.</p></div></details></div>
+      <p>귀를 골랐다. 다음 편에서는 이 귀를 머리에 잇는다. 인코더가 낸 1,500 × 1,280 벡터 줄을 언어 모델의 입력에 끼워 넣는 과정을, 텐서 모양을 따라가며 코드로 직접 해 본다.</p>
+
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/alm/09-ssl-encoder.html"><span>이전</span><b>오디오 인코더 I</b></a>
+    <a class="all" href="/blog/alm/">목차</a>
+    <a class="next" href="/blog/alm/11-adapter.html"><span>다음</span><b>오디오와 LLM의 연결</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

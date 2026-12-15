@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attention — 오디오 언어 모델 원리 05편 — acvi</title>
+<meta name="description" content="오디오 언어 모델 원리 05편 — Attention, 토큰이 서로를 읽는 방법">
+<link rel="canonical" href="https://acvi.net/blog/alm/05-attention.html">
+<meta property="og:title" content="Attention — 오디오 언어 모델 원리 05편 — acvi">
+<meta property="og:description" content="오디오 언어 모델 원리 05편 — Attention, 토큰이 서로를 읽는 방법">
+<meta property="og:url" content="https://acvi.net/blog/alm/05-attention.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/alm/">오디오 언어 모델 원리</a><span aria-hidden="true">/</span><span aria-current="page">05편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">오디오 언어 모델 원리 · 05편</p>
+    <h1>Attention</h1>
+    <p class="desc">토큰이 서로를 읽는 방법</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-15">2026.12.15</time></dd></div><div><dt>주제</dt><dd>attention · mask · 위치 인코딩</dd></div><div><dt>실습</dt><dd>Python · PyTorch</dd></div><div><dt>앞 편</dt><dd><a href="/blog/alm/04-language-model.html">언어 모델</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>앞 편에서 글은 토큰의 줄이 되고, 토큰은 임베딩 표를 거쳐 벡터의 줄이 되었다. 그런데 이 벡터들은 아직 서로를 모른다. "배"라는 토큰의 임베딩은 문장이 "배를 타고 섬에 갔다"인지 "배가 아파서 누웠다"인지 "배를 깎아 먹었다"인지와 상관없이 늘 같다. 표에서 꺼낸 값이기 때문이다. 다음 토큰을 맞히려면 각 토큰이 주변 토큰을 읽고 자기 뜻을 다시 정해야 한다. 이 일을 하는 장치가 <em>attention</em>이다.</p>
+      <p>attention은 Transformer의 심장이고, 그래서 ALM의 인코더, 어댑터, 언어 모델 모두의 심장이다. 이번 편을 마치면 attention 한 줄 수식을 숫자로 계산하고, 그 계산을 코드 열 줄로 옮길 수 있게 된다.</p>
+
+      <h2>부드러운 사전 검색</h2>
+      <p>도서관에서 자료를 찾는 장면으로 attention을 설명할 수 있다. 각 토큰은 벡터 세 개를 만든다.</p>
+      <dl class="kv">
+        <dt>Query (q)</dt><dd>내가 찾는 것. "배"라면 "내 뜻을 정해 줄 단서가 어디 있지? 탈것 이야기인가, 몸 이야기인가?"</dd>
+        <dt>Key (k)</dt><dd>내가 어떤 질문에 답이 될 수 있는지 붙여 두는 색인표. "타고"라면 "나는 탈것과 함께 쓰이는 동사다."</dd>
+        <dt>Value (v)</dt><dd>검색에 걸렸을 때 실제로 건네주는 내용.</dd>
+      </dl>
+      <p>한 토큰의 query를 모든 토큰의 key와 비교해 얼마나 잘 맞는지 점수를 매긴다. 점수를 확률처럼 합이 1인 가중치로 바꾸고, 그 가중치로 모든 토큰의 value를 섞는다. 사전에서 항목 하나만 꺼내는 것이 아니라 "잘 맞는 만큼 섞어서" 꺼내므로 <em>부드러운 검색</em>이라 부를 수 있다. "배"의 query가 "타고"의 key와 잘 맞으면, "배"는 "타고"의 value를 많이 섞어 받아 "탈것으로서의 배"라는 뜻에 가까운 벡터가 된다.</p>
+      <p>q, k, v는 각 토큰 벡터 \( x \)에 학습되는 행렬을 곱해 만든다.</p>
+      <div class="math">\[ q = x W_Q, \qquad k = x W_K, \qquad v = x W_V \]</div>
+      <p>무엇을 묻고, 어떤 색인을 붙이고, 무엇을 건넬지는 사람이 정하지 않는다. \( W_Q, W_K, W_V \)가 다음 토큰 맞히기를 학습하는 동안 저절로 정해진다.</p>
+
+      <h2>한 줄 수식</h2>
+      <p>토큰이 \( T \)개면 query, key, value도 각각 \( T \)개씩이고, 이를 행렬 \( Q, K, V \)(각각 \( T \times d \))로 묶는다. attention 전체는 한 줄이다.</p>
+      <div class="math">\[ \mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left( \frac{Q K^{\top}}{\sqrt{d}} \right) V \]</div>
+      <p>한 조각씩 읽으면 이렇다. \( QK^{\top} \)는 모든 query와 모든 key의 내적, 즉 \( T \times T \) 점수표다. 두 벡터의 내적은 방향이 비슷할수록 크므로 "잘 맞는 정도"를 잰다. \( \sqrt{d} \)로 나누는 이유는 잠시 뒤에 본다. softmax는 앞 편에서 본 그대로, 행마다 점수를 합이 1인 가중치로 바꾼다. 마지막으로 가중치 표에 \( V \)를 곱하면 토큰마다 value들의 가중 평균이 나온다. 결과는 입력과 같은 \( T \times d \) 모양이다.</p>
+
+      <h2>손으로 계산하기</h2>
+      <p>토큰 3개, 벡터 길이 \( d = 2 \)인 작은 예를 손으로 풀어 보자. 계산을 간단히 하려고 세 행렬 \( W \)를 모두 단위행렬로 두어 \( q = k = v = x \)라고 하자.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>토큰</th><th>x (= q = k = v)</th></tr></thead>
+        <tbody>
+          <tr><td>개</td><td class="n">[1, 0]</td></tr>
+          <tr><td>가</td><td class="n">[0, 1]</td></tr>
+          <tr><td>짖</td><td class="n">[1, 1]</td></tr>
+        </tbody>
+      </table></div>
+      <p>"짖"의 출력을 구해 보자.</p>
+      <ol>
+        <li>점수 \( q \cdot k \): "짖"의 query [1, 1]과 각 key의 내적은 개 1, 가 1, 짖 2.</li>
+        <li>\( \sqrt{2} \approx 1.41 \)로 나눈다: 0.71, 0.71, 1.41.</li>
+        <li>softmax: \( e^{0.71} = 2.03,\ e^{0.71} = 2.03,\ e^{1.41} = 4.11 \), 합 8.17 → 가중치 0.25, 0.25, 0.50.</li>
+        <li>value의 가중 평균: \( 0.25 \cdot [1,0] + 0.25 \cdot [0,1] + 0.50 \cdot [1,1] = [0.75,\ 0.75] \).</li>
+      </ol>
+      <p>"짖"의 새 벡터는 자기 자신을 절반, 앞의 두 토큰을 4분의 1씩 섞은 것이다. 같은 계산을 세 토큰 모두에 하면 아래 왼쪽 표가 된다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 330" role="img" aria-label="세 토큰 개, 가, 짖의 attention 가중치 표. 왼쪽은 모두를 보는 양방향, 오른쪽은 앞쪽만 보는 causal mask 적용"><text class="t-mi" x="90" y="58">양방향 (인코더)</text><text class="t-lb" x="122.0" y="82" text-anchor="middle">개</text><text class="t-lb" x="186.0" y="82" text-anchor="middle">가</text><text class="t-lb" x="250.0" y="82" text-anchor="middle">짖</text><text class="t-lb" x="80" y="129.0" text-anchor="end">개</text><rect x="92" y="94" width="60" height="60" rx="2" fill="#4FE3D6" opacity="0.40"/><text class="t-tx" x="122.0" y="129.0" text-anchor="middle">0.40</text><rect x="156" y="94" width="60" height="60" rx="2" fill="#4FE3D6" opacity="0.24"/><text class="t-tx" x="186.0" y="129.0" text-anchor="middle">0.20</text><rect x="220" y="94" width="60" height="60" rx="2" fill="#4FE3D6" opacity="0.40"/><text class="t-tx" x="250.0" y="129.0" text-anchor="middle">0.40</text><text class="t-lb" x="80" y="193.0" text-anchor="end">가</text><rect x="92" y="158" width="60" height="60" rx="2" fill="#4FE3D6" opacity="0.24"/><text class="t-tx" x="122.0" y="193.0" text-anchor="middle">0.20</text><rect x="156" y="158" width="60" height="60" rx="2" fill="#4FE3D6" opacity="0.40"/><text class="t-tx" x="186.0" y="193.0" text-anchor="middle">0.40</text><rect x="220" y="158" width="60" height="60" rx="2" fill="#4FE3D6" opacity="0.40"/><text class="t-tx" x="250.0" y="193.0" text-anchor="middle">0.40</text><text class="t-lb" x="80" y="257.0" text-anchor="end">짖</text><rect x="92" y="222" width="60" height="60" rx="2" fill="#4FE3D6" opacity="0.28"/><text class="t-tx" x="122.0" y="257.0" text-anchor="middle">0.25</text><rect x="156" y="222" width="60" height="60" rx="2" fill="#4FE3D6" opacity="0.28"/><text class="t-tx" x="186.0" y="257.0" text-anchor="middle">0.25</text><rect x="220" y="222" width="60" height="60" rx="2" fill="#4FE3D6" opacity="0.48"/><text class="t-tx" x="250.0" y="257.0" text-anchor="middle">0.50</text><text class="t-mi" x="450" y="58">causal mask (GPT)</text><text class="t-lb" x="482.0" y="82" text-anchor="middle">개</text><text class="t-lb" x="546.0" y="82" text-anchor="middle">가</text><text class="t-lb" x="610.0" y="82" text-anchor="middle">짖</text><text class="t-lb" x="440" y="129.0" text-anchor="end">개</text><rect x="452" y="94" width="60" height="60" rx="2" fill="#4FE3D6" opacity="0.88"/><text class="t-tx" x="482.0" y="129.0" text-anchor="middle">1.00</text><rect class="s-ax" x="516" y="94" width="60" height="60" rx="2" opacity=".35"/><text class="t-lb" x="546.0" y="129.0" text-anchor="middle">−∞</text><rect class="s-ax" x="580" y="94" width="60" height="60" rx="2" opacity=".35"/><text class="t-lb" x="610.0" y="129.0" text-anchor="middle">−∞</text><text class="t-lb" x="440" y="193.0" text-anchor="end">가</text><rect x="452" y="158" width="60" height="60" rx="2" fill="#4FE3D6" opacity="0.34"/><text class="t-tx" x="482.0" y="193.0" text-anchor="middle">0.33</text><rect x="516" y="158" width="60" height="60" rx="2" fill="#4FE3D6" opacity="0.62"/><text class="t-tx" x="546.0" y="193.0" text-anchor="middle">0.67</text><rect class="s-ax" x="580" y="158" width="60" height="60" rx="2" opacity=".35"/><text class="t-lb" x="610.0" y="193.0" text-anchor="middle">−∞</text><text class="t-lb" x="440" y="257.0" text-anchor="end">짖</text><rect x="452" y="222" width="60" height="60" rx="2" fill="#4FE3D6" opacity="0.28"/><text class="t-tx" x="482.0" y="257.0" text-anchor="middle">0.25</text><rect x="516" y="222" width="60" height="60" rx="2" fill="#4FE3D6" opacity="0.28"/><text class="t-tx" x="546.0" y="257.0" text-anchor="middle">0.25</text><rect x="580" y="222" width="60" height="60" rx="2" fill="#4FE3D6" opacity="0.48"/><text class="t-tx" x="610.0" y="257.0" text-anchor="middle">0.50</text><text class="t-lb" x="90" y="316">행 = 묻는 토큰(query) · 열 = 답하는 토큰(key) · 행마다 합 1</text><path class="g-a" d="M360 20V300"/></svg></div>
+        <figcaption>세 토큰의 attention 가중치. 왼쪽은 모든 토큰이 서로를 보는 경우, 오른쪽은 앞쪽만 보도록 가린 경우(causal mask). 행마다 합이 1이다</figcaption>
+      </figure>
+      <p>지금은 \( W \)들이 단위행렬이라 의미 없는 섞임이지만, 학습이 진행되면 \( W_Q, W_K \)가 바뀌어 "짖"이 "개"를 더 강하게 보도록 점수가 조정된다. 동사가 주어를 찾고, 대명사가 가리키는 대상을 찾고, "배"가 "타고"를 찾는다. 이것이 언어 모델이 문맥을 "읽는" 방식이다.</p>
+
+      <h2>왜 √d로 나누나</h2>
+      <p>벡터 길이 \( d \)가 커지면 내적 값도 커진다. 각 성분이 평균 0, 분산 1인 무작위 숫자라면, 길이 \( d \)인 두 벡터의 내적은 분산이 \( d \)인 숫자가 된다. \( d = 128 \)이면 점수의 크기가 대략 ±11 범위로 퍼진다.</p>
+      <p>점수 차이가 이렇게 크면 softmax는 가장 큰 점수 하나에 거의 1을, 나머지에 거의 0을 준다. 앞 편에서 봤듯 점수 1 차이가 확률 2.7배이니, 10 차이는 2만 배가 넘는다. 이 상태에서는 기울기가 거의 0이 되어, 다른 토큰으로 주의를 옮기는 법을 배우지 못한다. 그래서 \( \sqrt{d} \)로 나눠 점수의 분산을 1 근처로 되돌린다. 작은 장치지만 이것이 없으면 학습이 제대로 되지 않는다.</p>
+
+      <h2>미래를 가리기: causal mask</h2>
+      <p>앞 편에서 남겨 둔 문제로 돌아가자. 언어 모델은 위치마다 다음 토큰을 맞히는데, attention으로 뒤쪽 토큰을 볼 수 있으면 답을 베끼면 끝이다. 그래서 softmax 직전에 <strong>자기보다 뒤에 있는 칸의 점수를 −∞로 바꾼다</strong>. \( e^{-\infty} = 0 \)이므로 그 칸의 가중치는 0이 된다. 그림 오른쪽 표가 이렇게 가린 결과다. 점수표의 아래쪽 삼각형만 남는다.</p>
+      <p>"가"의 행을 보자. 원래는 "짖"도 볼 수 있었지만 가려졌고, 남은 두 칸(개 0, 가 0.71)으로 softmax를 다시 하면 0.33, 0.67이 된다. 첫 토큰 "개"는 볼 것이 자기 자신뿐이라 가중치 1을 받는다.</p>
+      <p>이 가림을 <em>causal mask</em>라고 한다. 다음 토큰을 생성해야 하는 언어 모델에는 반드시 필요하다. 반대로 소리 인코더(Whisper 인코더, BEATs)에는 이 가림이 없다. 무언가를 생성하는 것이 아니라 이미 주어진 소리 전체를 이해하는 것이 목적이므로, 앞뒤를 모두 보는 편이 낫다. 3초 뒤에 들릴 소리가 지금 소리의 정체를 알려 줄 수도 있기 때문이다.</p>
+      <pre><code class="language-python">import torch, torch.nn.functional as F
+
+def attention(q, k, v, causal=False):           # q, k, v: (T, d)
+    scores = q @ k.T / q.shape[-1] ** 0.5        # (T, T): 모든 쌍의 점수
+    if causal:
+        T = scores.shape[0]
+        future = torch.triu(torch.ones(T, T, dtype=torch.bool), diagonal=1)
+        scores = scores.masked_fill(future, float('-inf'))   # 뒤쪽 칸 가리기
+    return F.softmax(scores, dim=-1) @ v          # (T, d): 가중 평균
+
+x = torch.tensor([[1., 0.], [0., 1.], [1., 1.]])
+print(attention(x, x, x)[2])                     # tensor([0.7517, 0.7517])  손계산과 같다
+print(attention(x, x, x, causal=True)[1])        # tensor([0.3302, 0.6698])</code></pre>
+
+      <h2>소리에서의 attention</h2>
+      <p>소리 인코더 안에서 attention이 하는 일을 떠올려 보자. 한 프레임이 개 짖는 소리의 시작이라면, 그 프레임의 query는 "나와 비슷한 소리가 또 어디 있지?"를 묻고, 3초 뒤 두 번째 짖음의 프레임에서 높은 점수를 받을 수 있다. 말소리라면 한 음절의 프레임이 앞뒤 음절을 보며 단어를 구성한다.</p>
+      <p>이전 세대의 소리 모델이 주로 쓴 합성곱 신경망(CNN)은 가까운 이웃만 보는 작은 창을 여러 층 쌓아 시야를 넓혔다. 3초 떨어진 두 프레임이 서로 영향을 주려면 층을 많이 쌓아야 했다. attention은 <strong>한 층에서 바로</strong> 모든 프레임에 닿는다. 대신 대가가 있다. 점수표가 \( T \times T \)라서 길이가 두 배면 계산이 네 배가 된다. 01편에서 오디오 토큰 수를 줄이는 것이 중요하다고 한 이유가 이것이다. 다음 편 끝에서 숫자로 확인한다.</p>
+
+      <h2>여러 관점을 동시에: multi-head</h2>
+      <p>attention 한 번은 한 가지 기준으로만 점수를 매긴다. 그런데 한 토큰은 동시에 여러 가지를 알고 싶다. "짖"은 주어도 찾고 싶고, 시제를 정해 줄 어미도 찾고 싶다. 그래서 벡터를 \( h \)개의 작은 조각으로 나눠, 조각마다 따로 attention을 하고 결과를 이어 붙인다. 각 조각을 <em>head</em>라 하고, 이 방식을 <em>multi-head attention</em>이라 한다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>예 (Qwen2.5-7B)</th><th>값</th></tr></thead>
+        <tbody>
+          <tr><td>은닉 차원 \( d \)</td><td class="n">3,584</td></tr>
+          <tr><td>query head 수 \( h \)</td><td class="n">28</td></tr>
+          <tr><td>head 하나의 차원</td><td class="n">3,584 / 28 = 128</td></tr>
+        </tbody>
+      </table></div>
+      <p>차원을 나눌 뿐 늘리지 않으므로 계산량은 큰 head 하나와 거의 같다. 학습이 끝난 모델을 들여다보면 head마다 역할이 나뉘어 있는 경우가 많다. 바로 앞 토큰만 보는 head, 문장의 주어를 찾는 head, 따옴표의 짝을 찾는 head가 생긴다. 소리 인코더에서는 가까운 프레임(음소의 경계)을 보는 head와 멀리 떨어진 같은 소리를 보는 head가 나뉘는 것이 관찰된다. 역할을 정해 준 것이 아니라 학습이 알아서 나눈 것이다.</p>
+
+      <h2>attention은 순서를 모른다</h2>
+      <p>손계산 예로 돌아가 토큰 순서를 "짖 가 개"로 바꿔 보자. "짖"의 출력은 여전히 [0.75, 0.75]다. 가중 평균은 더하는 순서와 상관이 없기 때문이다. attention은 토큰들을 순서 없는 주머니처럼 다룬다. 그대로라면 "개가 고양이를 쫓는다"와 "고양이가 개를 쫓는다"를 구분할 수 없다. 그래서 위치 정보를 따로 넣어 줘야 한다. 대표적인 방법은 세 가지다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>방법</th><th>어떻게</th><th>쓰는 곳</th></tr></thead>
+        <tbody>
+          <tr><td>사인파 위치 인코딩</td><td>위치마다 여러 주파수의 sin/cos 값을 임베딩에 더함</td><td>원래 Transformer, Whisper 인코더</td></tr>
+          <tr><td>학습되는 위치 임베딩</td><td>위치 번호용 임베딩 표를 하나 더 두고 더함</td><td>GPT-2, Whisper 디코더</td></tr>
+          <tr><td>RoPE (회전 위치 인코딩)</td><td>q와 k를 위치만큼 회전시켜, 내적이 두 토큰의 거리에 따라 달라지게 함</td><td>LLaMA, Qwen 등 현대 언어 모델 대부분</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>사인파 위치 인코딩</strong>은 신호처리의 눈으로 보면 익숙하다. 벡터의 각 차원마다 다른 주파수의 사인파를 두고, 위치 \( p \)에서 그 사인파들의 값을 읽어 임베딩에 더한다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 320" role="img" aria-label="사인파 위치 인코딩. 위쪽 차원은 빠르게, 아래쪽 차원은 느리게 진동해 위치마다 고유한 값의 조합을 만든다"><path class="g-l" d="M60 20V300M100 20V300M140 20V300M180 20V300M220 20V300M260 20V300M300 20V300M340 20V300M380 20V300M420 20V300M460 20V300M500 20V300M540 20V300M580 20V300M620 20V300M660 20V300M700 20V300M60 20H720M60 60H720M60 100H720M60 140H720M60 180H720M60 220H720M60 260H720M60 300H720"/><path class="s-sig" d="M60.0 60.0L62.5 57.3L65.0 54.6L67.5 51.9L70.0 49.5L72.5 47.1L75.0 45.0L77.5 43.1L80.0 41.5L82.5 40.2L85.0 39.1L87.5 38.4L90.0 38.1L92.5 38.0L95.0 38.4L97.5 39.0L100.0 40.0L102.5 41.3L105.0 42.9L107.5 44.7L110.0 46.8L112.5 49.1L115.0 51.6L117.5 54.2L120.0 56.9L122.5 59.6L125.0 62.4L127.5 65.1L130.0 67.7L132.5 70.2L135.0 72.6L137.5 74.7L140.0 76.6L142.5 78.3L145.0 79.7L147.5 80.8L150.0 81.5L152.5 81.9L155.0 82.0L157.5 81.7L160.0 81.1L162.5 80.2L165.0 78.9L167.5 77.3L170.0 75.5L172.5 73.5L175.0 71.2L177.5 68.7L180.0 66.1L182.5 63.5L185.0 60.7L187.5 58.0L190.0 55.3L192.5 52.6L195.0 50.1L197.5 47.7L200.0 45.5L202.5 43.6L205.0 41.9L207.5 40.5L210.0 39.4L212.5 38.6L215.0 38.1L217.5 38.0L220.0 38.2L222.5 38.8L225.0 39.7L227.5 40.9L230.0 42.4L232.5 44.2L235.0 46.3L237.5 48.5L240.0 50.9L242.5 53.5L245.0 56.2L247.5 58.9L250.0 61.7L252.5 64.4L255.0 67.0L257.5 69.6L260.0 72.0L262.5 74.2L265.0 76.2L267.5 77.9L270.0 79.4L272.5 80.5L275.0 81.3L277.5 81.8L280.0 82.0L282.5 81.8L285.0 81.3L287.5 80.4L290.0 79.3L292.5 77.8L295.0 76.0L297.5 74.0L300.0 71.8L302.5 69.4L305.0 66.8L307.5 64.2L310.0 61.5L312.5 58.7L315.0 56.0L317.5 53.3L320.0 50.8L322.5 48.3L325.0 46.1L327.5 44.1L330.0 42.3L332.5 40.8L335.0 39.6L337.5 38.8L340.0 38.2L342.5 38.0L345.0 38.1L347.5 38.6L350.0 39.4L352.5 40.6L355.0 42.0L357.5 43.7L360.0 45.7L362.5 47.9L365.0 50.3L367.5 52.8L370.0 55.5L372.5 58.2L375.0 60.9L377.5 63.7L380.0 66.3L382.5 68.9L385.0 71.3L387.5 73.6L390.0 75.7L392.5 77.5L395.0 79.0L397.5 80.2L400.0 81.2L402.5 81.7L405.0 82.0L407.5 81.9L410.0 81.5L412.5 80.7L415.0 79.6L417.5 78.2L420.0 76.5L422.5 74.6L425.0 72.4L427.5 70.1L430.0 67.5L432.5 64.9L435.0 62.2L437.5 59.4L440.0 56.7L442.5 54.0L445.0 51.4L447.5 49.0L450.0 46.7L452.5 44.6L455.0 42.8L457.5 41.2L460.0 39.9L462.5 39.0L465.0 38.3L467.5 38.0L470.0 38.1L472.5 38.5L475.0 39.2L477.5 40.2L480.0 41.6L482.5 43.2L485.0 45.1L487.5 47.3L490.0 49.6L492.5 52.1L495.0 54.7L497.5 57.5L500.0 60.2L502.5 62.9L505.0 65.6L507.5 68.2L510.0 70.7L512.5 73.0L515.0 75.1L517.5 77.0L520.0 78.6L522.5 79.9L525.0 80.9L527.5 81.6L530.0 82.0L532.5 82.0L535.0 81.6L537.5 80.9L540.0 79.9L542.5 78.6L545.0 77.0L547.5 75.1L550.0 73.0L552.5 70.7L555.0 68.2L557.5 65.6L560.0 62.9L562.5 60.2L565.0 57.4L567.5 54.7L570.0 52.1L572.5 49.6L575.0 47.3L577.5 45.1L580.0 43.2L582.5 41.6L585.0 40.2L587.5 39.2L590.0 38.5L592.5 38.1L595.0 38.0L597.5 38.3L600.0 39.0L602.5 39.9L605.0 41.2L607.5 42.8L610.0 44.6L612.5 46.7L615.0 49.0L617.5 51.4L620.0 54.0L622.5 56.7L625.0 59.5L627.5 62.2L630.0 64.9L632.5 67.6L635.0 70.1L637.5 72.4L640.0 74.6L642.5 76.5L645.0 78.2L647.5 79.6L650.0 80.7L652.5 81.5L655.0 81.9L657.5 82.0L660.0 81.7L662.5 81.1L665.0 80.2L667.5 79.0L670.0 77.4L672.5 75.6L675.0 73.6L677.5 71.3L680.0 68.9L682.5 66.3L685.0 63.6L687.5 60.9L690.0 58.2L692.5 55.4L695.0 52.8L697.5 50.3L700.0 47.9"/><text class="t-lb" x="50" y="65" text-anchor="end">빠름</text><path class="s-win" d="M60.0 124.0L62.5 122.9L65.0 121.8L67.5 120.7L70.0 119.6L72.5 118.6L75.0 117.5L77.5 116.5L80.0 115.4L82.5 114.4L85.0 113.5L87.5 112.5L90.0 111.6L92.5 110.7L95.0 109.8L97.5 109.0L100.0 108.2L102.5 107.5L105.0 106.8L107.5 106.1L110.0 105.5L112.5 104.9L115.0 104.4L117.5 103.9L120.0 103.5L122.5 103.1L125.0 102.8L127.5 102.5L130.0 102.3L132.5 102.2L135.0 102.1L137.5 102.0L140.0 102.0L142.5 102.1L145.0 102.2L147.5 102.4L150.0 102.6L152.5 102.9L155.0 103.2L157.5 103.6L160.0 104.0L162.5 104.5L165.0 105.0L167.5 105.6L170.0 106.2L172.5 106.9L175.0 107.6L177.5 108.3L180.0 109.1L182.5 110.0L185.0 110.8L187.5 111.7L190.0 112.7L192.5 113.6L195.0 114.6L197.5 115.6L200.0 116.6L202.5 117.7L205.0 118.7L207.5 119.8L210.0 120.9L212.5 122.0L215.0 123.1L217.5 124.2L220.0 125.3L222.5 126.4L225.0 127.5L227.5 128.6L230.0 129.6L232.5 130.7L235.0 131.7L237.5 132.7L240.0 133.7L242.5 134.7L245.0 135.7L247.5 136.6L250.0 137.5L252.5 138.3L255.0 139.1L257.5 139.9L260.0 140.6L262.5 141.3L265.0 142.0L267.5 142.6L270.0 143.2L272.5 143.7L275.0 144.2L277.5 144.6L280.0 144.9L282.5 145.2L285.0 145.5L287.5 145.7L290.0 145.9L292.5 146.0L295.0 146.0L297.5 146.0L300.0 145.9L302.5 145.8L305.0 145.6L307.5 145.4L310.0 145.1L312.5 144.8L315.0 144.4L317.5 143.9L320.0 143.4L322.5 142.9L325.0 142.3L327.5 141.7L330.0 141.0L332.5 140.3L335.0 139.5L337.5 138.7L340.0 137.9L342.5 137.0L345.0 136.1L347.5 135.2L350.0 134.2L352.5 133.2L355.0 132.2L357.5 131.2L360.0 130.1L362.5 129.1L365.0 128.0L367.5 126.9L370.0 125.8L372.5 124.7L375.0 123.6L377.5 122.5L380.0 121.4L382.5 120.3L385.0 119.3L387.5 118.2L390.0 117.1L392.5 116.1L395.0 115.1L397.5 114.1L400.0 113.1L402.5 112.2L405.0 111.3L407.5 110.4L410.0 109.5L412.5 108.7L415.0 108.0L417.5 107.2L420.0 106.5L422.5 105.9L425.0 105.3L427.5 104.7L430.0 104.2L432.5 103.8L435.0 103.4L437.5 103.0L440.0 102.7L442.5 102.5L445.0 102.3L447.5 102.1L450.0 102.0L452.5 102.0L455.0 102.0L457.5 102.1L460.0 102.2L462.5 102.4L465.0 102.7L467.5 103.0L470.0 103.3L472.5 103.7L475.0 104.2L477.5 104.7L480.0 105.2L482.5 105.8L485.0 106.4L487.5 107.1L490.0 107.8L492.5 108.6L495.0 109.4L497.5 110.3L500.0 111.1L502.5 112.0L505.0 113.0L507.5 113.9L510.0 114.9L512.5 115.9L515.0 117.0L517.5 118.0L520.0 119.1L522.5 120.2L525.0 121.3L527.5 122.4L530.0 123.5L532.5 124.6L535.0 125.7L537.5 126.7L540.0 127.8L542.5 128.9L545.0 130.0L547.5 131.0L550.0 132.1L552.5 133.1L555.0 134.1L557.5 135.0L560.0 136.0L562.5 136.9L565.0 137.8L567.5 138.6L570.0 139.4L572.5 140.2L575.0 140.9L577.5 141.6L580.0 142.2L582.5 142.8L585.0 143.4L587.5 143.9L590.0 144.3L592.5 144.7L595.0 145.0L597.5 145.3L600.0 145.6L602.5 145.8L605.0 145.9L607.5 146.0L610.0 146.0L612.5 146.0L615.0 145.9L617.5 145.7L620.0 145.5L622.5 145.3L625.0 145.0L627.5 144.6L630.0 144.2L632.5 143.8L635.0 143.3L637.5 142.7L640.0 142.1L642.5 141.5L645.0 140.8L647.5 140.0L650.0 139.3L652.5 138.4L655.0 137.6L657.5 136.7L660.0 135.8L662.5 134.9L665.0 133.9L667.5 132.9L670.0 131.9L672.5 130.8L675.0 129.8L677.5 128.7L680.0 127.6L682.5 126.6L685.0 125.5L687.5 124.4L690.0 123.3L692.5 122.2L695.0 121.1L697.5 120.0L700.0 118.9"/><text class="t-lb" x="50" y="129" text-anchor="end"></text><path class="s-sig" d="M60.0 188.0L62.5 187.6L65.0 187.2L67.5 186.8L70.0 186.4L72.5 186.0L75.0 185.6L77.5 185.3L80.0 184.9L82.5 184.5L85.0 184.1L87.5 183.7L90.0 183.3L92.5 182.9L95.0 182.6L97.5 182.2L100.0 181.8L102.5 181.4L105.0 181.0L107.5 180.7L110.0 180.3L112.5 179.9L115.0 179.6L117.5 179.2L120.0 178.9L122.5 178.5L125.0 178.1L127.5 177.8L130.0 177.5L132.5 177.1L135.0 176.8L137.5 176.4L140.0 176.1L142.5 175.8L145.0 175.4L147.5 175.1L150.0 174.8L152.5 174.5L155.0 174.2L157.5 173.9L160.0 173.6L162.5 173.3L165.0 173.0L167.5 172.7L170.0 172.4L172.5 172.2L175.0 171.9L177.5 171.6L180.0 171.4L182.5 171.1L185.0 170.9L187.5 170.6L190.0 170.4L192.5 170.2L195.0 169.9L197.5 169.7L200.0 169.5L202.5 169.3L205.0 169.1L207.5 168.9L210.0 168.7L212.5 168.5L215.0 168.3L217.5 168.2L220.0 168.0L222.5 167.8L225.0 167.7L227.5 167.5L230.0 167.4L232.5 167.2L235.0 167.1L237.5 167.0L240.0 166.9L242.5 166.8L245.0 166.7L247.5 166.6L250.0 166.5L252.5 166.4L255.0 166.3L257.5 166.3L260.0 166.2L262.5 166.2L265.0 166.1L267.5 166.1L270.0 166.1L272.5 166.0L275.0 166.0L277.5 166.0L280.0 166.0L282.5 166.0L285.0 166.0L287.5 166.0L290.0 166.1L292.5 166.1L295.0 166.1L297.5 166.2L300.0 166.2L302.5 166.3L305.0 166.4L307.5 166.4L310.0 166.5L312.5 166.6L315.0 166.7L317.5 166.8L320.0 166.9L322.5 167.0L325.0 167.1L327.5 167.3L330.0 167.4L332.5 167.5L335.0 167.7L337.5 167.8L340.0 168.0L342.5 168.2L345.0 168.3L347.5 168.5L350.0 168.7L352.5 168.9L355.0 169.1L357.5 169.3L360.0 169.5L362.5 169.7L365.0 169.9L367.5 170.2L370.0 170.4L372.5 170.6L375.0 170.9L377.5 171.1L380.0 171.4L382.5 171.6L385.0 171.9L387.5 172.2L390.0 172.5L392.5 172.7L395.0 173.0L397.5 173.3L400.0 173.6L402.5 173.9L405.0 174.2L407.5 174.5L410.0 174.8L412.5 175.2L415.0 175.5L417.5 175.8L420.0 176.1L422.5 176.5L425.0 176.8L427.5 177.1L430.0 177.5L432.5 177.8L435.0 178.2L437.5 178.5L440.0 178.9L442.5 179.2L445.0 179.6L447.5 180.0L450.0 180.3L452.5 180.7L455.0 181.1L457.5 181.5L460.0 181.8L462.5 182.2L465.0 182.6L467.5 183.0L470.0 183.3L472.5 183.7L475.0 184.1L477.5 184.5L480.0 184.9L482.5 185.3L485.0 185.7L487.5 186.1L490.0 186.5L492.5 186.8L495.0 187.2L497.5 187.6L500.0 188.0L502.5 188.4L505.0 188.8L507.5 189.2L510.0 189.6L512.5 190.0L515.0 190.4L517.5 190.8L520.0 191.2L522.5 191.5L525.0 191.9L527.5 192.3L530.0 192.7L532.5 193.1L535.0 193.5L537.5 193.8L540.0 194.2L542.5 194.6L545.0 195.0L547.5 195.3L550.0 195.7L552.5 196.1L555.0 196.4L557.5 196.8L560.0 197.2L562.5 197.5L565.0 197.9L567.5 198.2L570.0 198.6L572.5 198.9L575.0 199.3L577.5 199.6L580.0 199.9L582.5 200.2L585.0 200.6L587.5 200.9L590.0 201.2L592.5 201.5L595.0 201.8L597.5 202.1L600.0 202.4L602.5 202.7L605.0 203.0L607.5 203.3L610.0 203.6L612.5 203.9L615.0 204.1L617.5 204.4L620.0 204.6L622.5 204.9L625.0 205.2L627.5 205.4L630.0 205.6L632.5 205.9L635.0 206.1L637.5 206.3L640.0 206.5L642.5 206.7L645.0 206.9L647.5 207.1L650.0 207.3L652.5 207.5L655.0 207.7L657.5 207.9L660.0 208.0L662.5 208.2L665.0 208.3L667.5 208.5L670.0 208.6L672.5 208.8L675.0 208.9L677.5 209.0L680.0 209.1L682.5 209.2L685.0 209.3L687.5 209.4L690.0 209.5L692.5 209.6L695.0 209.7L697.5 209.7L700.0 209.8"/><text class="t-lb" x="50" y="193" text-anchor="end"></text><path class="s-win" d="M60.0 252.0L62.5 251.9L65.0 251.7L67.5 251.6L70.0 251.5L72.5 251.3L75.0 251.2L77.5 251.0L80.0 250.9L82.5 250.8L85.0 250.6L87.5 250.5L90.0 250.4L92.5 250.2L95.0 250.1L97.5 249.9L100.0 249.8L102.5 249.7L105.0 249.5L107.5 249.4L110.0 249.3L112.5 249.1L115.0 249.0L117.5 248.8L120.0 248.7L122.5 248.6L125.0 248.4L127.5 248.3L130.0 248.2L132.5 248.0L135.0 247.9L137.5 247.8L140.0 247.6L142.5 247.5L145.0 247.4L147.5 247.2L150.0 247.1L152.5 247.0L155.0 246.8L157.5 246.7L160.0 246.6L162.5 246.4L165.0 246.3L167.5 246.2L170.0 246.0L172.5 245.9L175.0 245.8L177.5 245.6L180.0 245.5L182.5 245.4L185.0 245.2L187.5 245.1L190.0 245.0L192.5 244.8L195.0 244.7L197.5 244.6L200.0 244.5L202.5 244.3L205.0 244.2L207.5 244.1L210.0 243.9L212.5 243.8L215.0 243.7L217.5 243.6L220.0 243.4L222.5 243.3L225.0 243.2L227.5 243.1L230.0 242.9L232.5 242.8L235.0 242.7L237.5 242.6L240.0 242.4L242.5 242.3L245.0 242.2L247.5 242.1L250.0 241.9L252.5 241.8L255.0 241.7L257.5 241.6L260.0 241.5L262.5 241.3L265.0 241.2L267.5 241.1L270.0 241.0L272.5 240.9L275.0 240.7L277.5 240.6L280.0 240.5L282.5 240.4L285.0 240.3L287.5 240.2L290.0 240.0L292.5 239.9L295.0 239.8L297.5 239.7L300.0 239.6L302.5 239.5L305.0 239.4L307.5 239.2L310.0 239.1L312.5 239.0L315.0 238.9L317.5 238.8L320.0 238.7L322.5 238.6L325.0 238.5L327.5 238.4L330.0 238.3L332.5 238.1L335.0 238.0L337.5 237.9L340.0 237.8L342.5 237.7L345.0 237.6L347.5 237.5L350.0 237.4L352.5 237.3L355.0 237.2L357.5 237.1L360.0 237.0L362.5 236.9L365.0 236.8L367.5 236.7L370.0 236.6L372.5 236.5L375.0 236.4L377.5 236.3L380.0 236.2L382.5 236.1L385.0 236.0L387.5 235.9L390.0 235.8L392.5 235.7L395.0 235.7L397.5 235.6L400.0 235.5L402.5 235.4L405.0 235.3L407.5 235.2L410.0 235.1L412.5 235.0L415.0 234.9L417.5 234.9L420.0 234.8L422.5 234.7L425.0 234.6L427.5 234.5L430.0 234.4L432.5 234.3L435.0 234.3L437.5 234.2L440.0 234.1L442.5 234.0L445.0 233.9L447.5 233.9L450.0 233.8L452.5 233.7L455.0 233.6L457.5 233.6L460.0 233.5L462.5 233.4L465.0 233.3L467.5 233.3L470.0 233.2L472.5 233.1L475.0 233.1L477.5 233.0L480.0 232.9L482.5 232.8L485.0 232.8L487.5 232.7L490.0 232.6L492.5 232.6L495.0 232.5L497.5 232.5L500.0 232.4L502.5 232.3L505.0 232.3L507.5 232.2L510.0 232.2L512.5 232.1L515.0 232.0L517.5 232.0L520.0 231.9L522.5 231.9L525.0 231.8L527.5 231.8L530.0 231.7L532.5 231.6L535.0 231.6L537.5 231.5L540.0 231.5L542.5 231.4L545.0 231.4L547.5 231.3L550.0 231.3L552.5 231.3L555.0 231.2L557.5 231.2L560.0 231.1L562.5 231.1L565.0 231.0L567.5 231.0L570.0 231.0L572.5 230.9L575.0 230.9L577.5 230.8L580.0 230.8L582.5 230.8L585.0 230.7L587.5 230.7L590.0 230.7L592.5 230.6L595.0 230.6L597.5 230.6L600.0 230.5L602.5 230.5L605.0 230.5L607.5 230.4L610.0 230.4L612.5 230.4L615.0 230.4L617.5 230.3L620.0 230.3L622.5 230.3L625.0 230.3L627.5 230.3L630.0 230.2L632.5 230.2L635.0 230.2L637.5 230.2L640.0 230.2L642.5 230.1L645.0 230.1L647.5 230.1L650.0 230.1L652.5 230.1L655.0 230.1L657.5 230.1L660.0 230.1L662.5 230.0L665.0 230.0L667.5 230.0L670.0 230.0L672.5 230.0L675.0 230.0L677.5 230.0L680.0 230.0L682.5 230.0L685.0 230.0L687.5 230.0L690.0 230.0L692.5 230.0L695.0 230.0L697.5 230.0L700.0 230.0"/><text class="t-lb" x="50" y="257" text-anchor="end">느림</text><path class="s-dash" d="M290.0 30V290"/><circle class="f-pk" cx="290.0" cy="79.3" r="4"/><circle class="f-pk" cx="290.0" cy="145.9" r="4"/><circle class="f-pk" cx="290.0" cy="166.1" r="4"/><circle class="f-pk" cx="290.0" cy="240.0" r="4"/><text class="t-c" x="298.0" y="300">위치 23 = 이 점들의 조합</text><text class="t-lb" x="60" y="314">위치 0</text><text class="t-lb" x="700" y="314" text-anchor="end">64</text></svg></div>
+        <figcaption>사인파 위치 인코딩. 위쪽 차원은 빠르게, 아래쪽 차원은 느리게 진동한다. 한 위치에서 읽은 값들의 조합이 그 위치의 고유한 번호표가 된다</figcaption>
+      </figure>
+      <p>빠르게 진동하는 차원은 이웃한 위치를 구별하고, 느리게 진동하는 차원은 먼 위치를 구별한다. 시계의 초침, 분침, 시침이 함께 시각을 나타내는 것과 같다. 위치를 "여러 주파수 성분의 위상"으로 적은 셈이다.</p>
+      <p><strong>RoPE</strong>는 같은 아이디어를 더하기가 아니라 회전으로 넣는다. <a href="/blog/dsp/02-euler.html">회전과 진동 &amp; 오일러 공식</a> 편의 도구가 그대로 쓰인다. q의 성분 두 개를 복소수 하나로 보고, 위치 \( m \)에 있는 토큰의 q를 각도 \( m\theta \)만큼, 위치 \( n \)의 k를 \( n\theta \)만큼 돌린다. 그러면 둘의 내적은 다음과 같이 된다.</p>
+      <div class="math">\[ \mathrm{Re}\!\left[ (q\,e^{i m\theta}) \, \overline{(k\,e^{i n\theta})} \right] = \mathrm{Re}\!\left[ q\,\bar{k}\; e^{i (m-n)\theta} \right] \]</div>
+      <p>두 회전이 곱해지면 각도가 빼져, 결과는 절대 위치 \( m, n \)이 아니라 <strong>거리 \( m - n \)</strong>에만 의존한다. "3칸 앞의 토큰"은 문장의 처음에 있든 끝에 있든 같은 방식으로 보인다. 회전 속도 \( \theta \)를 차원마다 다르게 두는 것은 사인파 인코딩의 여러 주파수와 같은 역할이다.</p>
+      <div class="note warn"><b>ALM에서 생기는 문제</b>오디오 토큰 750개가 언어 모델에 들어가면, 모델은 그것들을 "1번째, 2번째, …" 위치로만 구분한다. "이 토큰은 12.4초"라는 정보는 어디에도 적혀 있지 않다. 토큰 하나가 40ms라는 사실을 모델이 데이터에서 스스로 배워야 한다. ALM이 순서는 비교적 잘 맞히면서도 "몇 초에 일어났나"에 약한 이유가 여기에도 있다. 그래서 Qwen2.5-Omni처럼 위치 번호를 실제 시간에 맞춰 매기는 방식(TMRoPE)이 등장했다.</div>
+
+      <h2>점검 질문</h2>
+      <p>먼저 답을 말로 해 본 뒤 펼쳐서 확인한다.</p>
+      <div class="qa"><details><summary><span>Q1</span>손계산 예에서 "개"의 출력 벡터는 얼마인가? (양방향, 가린 것 없이)</summary><div><p>"개"의 query [1, 0]과 key들의 내적은 1, 0, 1. \( \sqrt{2} \)로 나누면 0.71, 0, 0.71, softmax 가중치는 0.40, 0.20, 0.40. 출력은 \( 0.40[1,0] + 0.20[0,1] + 0.40[1,1] = [0.80,\ 0.60] \)이다.</p></div></details><details><summary><span>Q2</span>causal mask를 빼고 언어 모델을 학습시키면 무슨 일이 생기는가?</summary><div><p>각 위치가 자기가 맞혀야 할 다음 토큰을 attention으로 그냥 본다. 모델은 "다음 칸을 복사하라"만 배워 학습 손실은 0 근처로 떨어지지만, 실제로 글을 쓸 때는 볼 미래가 없으니 아무것도 못 한다. 답안지를 보며 공부한 학생과 같다.</p></div></details><details><summary><span>Q3</span>√d로 나누지 않으면 학습이 왜 나빠지는가?</summary><div><p>내적의 크기가 \( \sqrt{d} \)에 비례해 커져 softmax가 한 칸에 거의 1을 몰아준다. 그 상태에서 softmax의 기울기는 거의 0이라, 다른 토큰으로 주의를 옮기는 법을 배우지 못한다.</p></div></details><details><summary><span>Q4</span>토큰 순서를 섞어도 attention 출력이 같다면, ALM은 "개가 짖고 나서 문이 닫혔다"와 그 반대를 어떻게 구분하는가?</summary><div><p>위치 정보(위치 임베딩이나 RoPE) 덕분이다. 소리 인코더 안에서도, 언어 모델 안에서도 각 토큰에 순번이 들어간다. 다만 그것은 "몇 번째 토큰"이지 "몇 초"가 아니어서, 순서는 비교적 잘 맞히지만 절대 시각은 약하다.</p></div></details><details><summary><span>Q5</span>RoPE에서 내적이 두 위치의 차이에만 의존하는 이유를 오일러 공식으로 설명하면?</summary><div><p>\( e^{im\theta} \)와 \( e^{in\theta} \)의 켤레를 곱하면 \( e^{i(m-n)\theta} \)가 된다. 복소수를 곱하면 각도가 더해지고, 켤레는 각도의 부호를 바꾸므로 결국 각도가 빼진다. 두 토큰을 같은 양만큼 옮겨도 차이는 그대로라 내적도 그대로다.</p></div></details></div>
+      <p>다음 편에서는 attention에 몇 가지 부품을 더해 Transformer 블록을 완성하고, 그 블록을 쌓아 직접 돌아가는 미니 GPT를 만든다.</p>
+
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/alm/04-language-model.html"><span>이전</span><b>언어 모델</b></a>
+    <a class="all" href="/blog/alm/">목차</a>
+    <a class="next" href="/blog/alm/06-transformer.html"><span>다음</span><b>Transformer &amp; 미니 GPT</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

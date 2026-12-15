@@ -50,7 +50,7 @@ body.blog main{padding-bottom:120px}
 
 /* ---------- 본문: 왼쪽 목차 + 오른쪽 글 ---------- */
 .abody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 48px;margin-top:96px}
-.toc{position:sticky;top:24px;align-self:start;border-top:1px solid var(--line);padding-top:18px}
+.toc{position:sticky;top:96px;align-self:start;border-top:1px solid var(--line);padding-top:18px}
 .toc p{font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:12px}
 .toc ol{counter-reset:toc}
 .toc li{counter-increment:toc}
@@ -61,7 +61,7 @@ body.blog main{padding-bottom:120px}
 
 .prose{counter-reset:sec fig;max-width:720px;font-size:17px;line-height:1.85;color:#D5DEEA}
 .prose > * + *{margin-top:1.15em}
-.prose h2{counter-increment:sec;display:flex;flex-direction:column;gap:12px;margin-top:88px;font-weight:500;font-size:30px;letter-spacing:-.03em;line-height:1.25;color:var(--text);scroll-margin-top:24px}
+.prose h2{counter-increment:sec;display:flex;flex-direction:column;gap:12px;margin-top:88px;font-weight:500;font-size:30px;letter-spacing:-.03em;line-height:1.25;color:var(--text);scroll-margin-top:0}
 .prose h2::before{content:counter(sec,decimal-leading-zero);font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0;color:var(--cyan)}
 .prose > h2:first-child{margin-top:0}
 .prose h3{margin-top:48px;font-weight:500;font-size:21px;letter-spacing:-.02em;line-height:1.35;color:var(--text)}
@@ -171,3 +171,14 @@ body.blog main{padding-bottom:120px}
   .gnav,.toc,.pnav,.foot,.video,.lf{display:none}
   .abody{display:block}
 }
+
+/* 점검 질문: 펼쳐 보는 답 */
+.prose .qa{border-top:1px solid var(--line)}
+.prose .qa details{border-bottom:1px solid var(--line)}
+.prose .qa summary{display:flex;gap:16px;align-items:baseline;padding:18px 0;cursor:pointer;list-style:none;color:var(--text);line-height:1.6}
+.prose .qa summary::-webkit-details-marker{display:none}
+.prose .qa summary span{flex:none;font-family:var(--mono);font-size:12px;color:var(--cyan)}
+.prose .qa summary::after{content:"+";margin-left:auto;padding-left:16px;font-family:var(--mono);color:var(--dim)}
+.prose .qa details[open] summary::after{content:"–"}
+.prose .qa summary:hover{color:var(--cyan)}
+.prose .qa details > div{padding:0 0 22px 36px;color:var(--mist);font-size:16px}

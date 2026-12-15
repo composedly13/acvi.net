@@ -23,7 +23,7 @@
 }
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:24px;background:var(--abyss);color-scheme:dark}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px;background:var(--abyss);color-scheme:dark}
 body{margin:0;background:var(--abyss);color:var(--text);font-family:var(--kr);font-size:16px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,dl,dd,ul,ol,figure{margin:0}
 ul,ol{padding:0;list-style:none}
@@ -51,7 +51,7 @@ img{display:block;max-width:100%;height:auto}
 .logo:hover{color:var(--text)}
 
 /* ---------- 헤더 ---------- */
-.gnav{position:relative;z-index:3;background:var(--abyss);border-bottom:1px solid var(--line)}
+.gnav{position:sticky;top:0;z-index:20;background:var(--abyss);border-bottom:1px solid var(--line)}
 .gnav-in{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;min-height:72px}
 .menu{display:flex;align-items:center;justify-content:space-between;flex:1;gap:12px 32px}
 .menu nav{flex:1;display:flex;justify-content:center}
@@ -378,7 +378,9 @@ body.detail main{padding-bottom:0}
   .live-scr{min-height:180px;border-left:0;border-top:1px solid var(--line)}
 }
 @media (max-width:760px){
+  html{scroll-padding-top:88px}
   .gnav-in{flex-wrap:wrap;min-height:64px;padding-top:10px;padding-bottom:10px}
+  .js .menu.open{max-height:calc(100vh - 64px);overflow-y:auto}
   .logo{height:24px;margin-bottom:3px}
   .menu{flex-basis:100%;flex-direction:column;align-items:flex-start;gap:0;padding-bottom:12px}
   .menu nav{justify-content:flex-start}

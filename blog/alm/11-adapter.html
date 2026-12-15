@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오디오와 LLM의 연결 — 오디오 언어 모델 원리 11편 — acvi</title>
+<meta name="description" content="오디오 언어 모델 원리 11편 — 오디오와 LLM의 연결, 오디오 벡터를 LLM 입력에 끼우기">
+<link rel="canonical" href="https://acvi.net/blog/alm/11-adapter.html">
+<meta property="og:title" content="오디오와 LLM의 연결 — 오디오 언어 모델 원리 11편 — acvi">
+<meta property="og:description" content="오디오 언어 모델 원리 11편 — 오디오와 LLM의 연결, 오디오 벡터를 LLM 입력에 끼우기">
+<meta property="og:url" content="https://acvi.net/blog/alm/11-adapter.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/alm/">오디오 언어 모델 원리</a><span aria-hidden="true">/</span><span aria-current="page">11편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">오디오 언어 모델 원리 · 11편</p>
+    <h1>오디오와 LLM의 연결</h1>
+    <p class="desc">오디오 벡터를 LLM 입력에 끼우기</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-15">2026.12.15</time></dd></div><div><dt>주제</dt><dd>어댑터 · inputs_embeds · TinyALM</dd></div><div><dt>실습</dt><dd>Python · PyTorch</dd></div><div><dt>앞 편</dt><dd><a href="/blog/alm/10-whisper-clap.html">오디오 인코더 II</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>이번 편이 이 연재의 한가운데다. 04편에서 "언어 모델은 벡터의 줄만 본다"고 했고, 10편에서 인코더가 1,500 × 1,280 벡터의 줄을 낸다는 것을 봤다. 남은 일은 둘 사이에 다리를 놓는 것이다. 그 다리를 <em>어댑터</em>라고 부른다. 이 편을 마치면 "소리를 언어 모델에 넣는다"는 말을 텐서의 모양과 코드 몇 줄로 설명할 수 있고, 실제로 작은 ALM 하나를 노트북 CPU에서 학습시켜 볼 수 있다.</p>
+      <p>ALM의 설계는 대부분 그림을 보는 언어 모델(비전-언어 모델, VLM)을 따라 만들어졌다. 그래서 이번 편과 다음 편에는 LLaVA, Flamingo, BLIP-2 같은 비전 쪽 이름이 자주 나온다. 그림 자리에 소리를 놓고 읽으면 된다.</p>
+
+      <h2>문제: 두 사람이 다른 말을 쓴다</h2>
+      <p>언어 모델은 자기 임베딩 표(04편)에서 꺼낸 벡터를 읽도록 학습되었다. "개"라는 토큰은 3,584칸짜리 벡터 하나이고, 언어 모델의 모든 층은 그런 벡터들이 이루는 공간에 익숙하다. 한편 Whisper 인코더가 내는 벡터는 1,280칸이다. 칸 수부터 다르다. 칸 수가 같더라도 문제는 남는다. 각 칸이 무엇을 뜻하는지가 다르기 때문이다. 인코더의 37번째 칸이 "높은 주파수의 에너지"를 조금 담고 있다고 해서, 언어 모델의 37번째 칸도 그런 뜻일 이유는 없다.</p>
+      <p>비유하면 두 사람이 서로 다른 언어로 말하는 상황이다. 둘 다 똑똑하지만 직접은 통하지 않는다. 통역사가 필요하다. 어댑터가 그 통역사다. 다행히 통역사는 작아도 된다. 인코더는 이미 소리를 잘 요약했고, 언어 모델은 이미 생각을 잘한다. 통역사는 "이 소리 벡터는 언어 모델 공간의 어디쯤에 놓아야 하나"만 배우면 된다.</p>
+
+      <h2>세 가지 해법</h2>
+      <p>두 공간을 잇는 방법은 크게 세 가지다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 330" role="img" aria-label="소리를 언어 모델에 잇는 세 방법. A는 소리와 글 인코더가 같은 공간을 쓰는 방식, B는 소리 벡터를 입력 줄 앞에 끼우는 방식, C는 언어 모델 층 사이에 cross-attention 층을 끼우는 방식"><text class="t-mi" x="24" y="28">A · 같은 공간 (CLAP)</text><text class="t-mi" x="264" y="28">B · 입력에 끼우기 (LLaVA식)</text><text class="t-mi" x="504" y="28">C · 층 사이 주입 (Flamingo식)</text><rect class="s-ax" x="24" y="230" width="90" height="40" rx="3"/><text class="t-tx" x="69.0" y="255.0" text-anchor="middle">소리 인코더</text><rect class="s-ax" x="130" y="230" width="90" height="40" rx="3"/><text class="t-tx" x="175.0" y="255.0" text-anchor="middle">글 인코더</text><circle class="s-sig" cx="122" cy="130" r="44" fill="none"/><text class="t-c" x="122" y="135" text-anchor="middle">공유 공간</text><path class="s-win" d="M69 228L100 172M175 228L144 172"/><text class="t-lb" x="24" y="300">글을 쓰지 못함</text><rect class="s-ax" x="274" y="230" width="80" height="40" rx="3"/><text class="t-tx" x="314.0" y="255.0" text-anchor="middle">소리</text><rect class="s-ax" x="362" y="230" width="96" height="40" rx="3"/><text class="t-tx" x="410.0" y="255.0" text-anchor="middle">어댑터</text><path class="s-win" d="M354 250H360"/><rect class="s-sig" x="274" y="170" width="28" height="28" rx="2"/><rect class="s-sig" x="310" y="170" width="28" height="28" rx="2"/><rect class="s-sig" x="346" y="170" width="28" height="28" rx="2"/><rect class="s-ax" x="382" y="170" width="28" height="28" rx="2"/><rect class="s-ax" x="418" y="170" width="28" height="28" rx="2"/><path class="s-win" d="M410 228V214H324V202"/><rect class="s-ax" x="274" y="70" width="184" height="60" rx="3"/><text class="t-tx" x="366.0" y="105.0" text-anchor="middle">언어 모델 (그대로)</text><path class="s-win" d="M366 168V134"/><text class="t-c" x="274" y="300">소리 토큰</text><text class="t-lb" x="356" y="300">+ 질문 토큰</text><rect class="s-ax" x="514" y="60" width="110" height="36" rx="3"/><text class="t-tx" x="569.0" y="83.0" text-anchor="middle">언어 모델 층</text><rect class="s-sig" x="514" y="100" width="110" height="16" rx="2"/><rect class="s-ax" x="514" y="120" width="110" height="36" rx="3"/><text class="t-tx" x="569.0" y="143.0" text-anchor="middle">언어 모델 층</text><rect class="s-sig" x="514" y="160" width="110" height="16" rx="2"/><rect class="s-ax" x="514" y="180" width="110" height="36" rx="3"/><text class="t-tx" x="569.0" y="203.0" text-anchor="middle">언어 모델 층</text><rect class="s-ax" x="640" y="230" width="64" height="40" rx="3"/><text class="t-tx" x="672.0" y="255.0" text-anchor="middle">소리</text><path class="s-sig" d="M672 228V108H626M672 168H626" opacity=".8"/><text class="t-c" x="514" y="300">새 cross-attention 층</text><path class="g-a" d="M246 40V300M486 40V300"/></svg></div>
+        <figcaption>소리와 언어 모델을 잇는 세 방법. A는 두 인코더가 한 공간을 나눠 쓰고, B는 소리를 입력 줄의 앞문으로, C는 언어 모델 층 사이에 새로 낸 옆문으로 넣는다</figcaption>
+      </figure>
+      <ul>
+        <li><strong>A · 같은 공간을 쓰기.</strong> 10편의 CLAP이다. 소리 인코더와 글 인코더가 같은 공간에 벡터를 놓도록 학습한다. 검색과 분류는 잘하지만, 언어 모델이 없으니 새 문장을 쓰지 못한다. "이 소리에 대해 설명해 줘"에는 답할 수 없다.</li>
+        <li><strong>B · 입력에 끼우기.</strong> 소리 벡터를 어댑터로 언어 모델의 단어 벡터와 같은 크기로 바꾼 뒤, 질문 글의 토큰 줄 앞에 끼워 넣는다. 언어 모델은 손대지 않는다. 언어 모델 입장에서는 "처음 보는 단어 몇백 개 뒤에 질문이 오는" 평범한 입력이다.</li>
+        <li><strong>C · 층 사이에 주입하기.</strong> 언어 모델의 층과 층 사이에 새 cross-attention 층(06편)을 끼운다. 글 토큰이 질문(Q)을 던지고 소리 벡터가 키와 값(K, V)이 된다. 입력 줄은 길어지지 않는다.</li>
+      </ul>
+      <p>지금 나오는 ALM은 거의 다 B다. 이번 편은 B를 끝까지 따라가고, C와의 비교는 다음 편에서 한다.</p>
+
+      <h2>텐서가 흐르는 길</h2>
+      <p>추상적인 설명보다 숫자를 따라가는 편이 훨씬 잘 보인다. Whisper-large 계열 인코더(1,280칸)에 은닉 크기 3,584칸인 70억(7B) 파라미터 언어 모델(Qwen2.5-7B)을 붙였다고 하고, 30초짜리 소리 하나를 따라가 보자. 모양은 언제나 (토큰 수 × 벡터 길이)로 적는다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 250" role="img" aria-label="30초 소리가 어댑터를 거쳐 언어 모델 입력이 되는 텐서 모양의 흐름. 1,500 × 1,280에서 둘씩 이어 750 × 2,560, MLP로 750 × 3,584, 질문과 합쳐 750 + N"><rect class="s-win" x="24" y="148.8" width="150" height="51.2" rx="2"/><text class="t-tx" x="24" y="222">인코더 출력</text><text class="t-lb" x="24" y="242">1,500 × 1,280</text><path class="s-win" d="M184 170H208M202 165L208 170L202 175"/><rect class="s-win" x="220" y="97.6" width="75" height="102.4" rx="2"/><text class="t-tx" x="220" y="222">둘씩 이어 붙이기</text><text class="t-lb" x="220" y="242">750 × 2,560</text><path class="s-win" d="M305 170H329M323 165L329 170L323 175"/><rect class="s-sig" x="341" y="56.79999999999998" width="75" height="143.20000000000002" rx="2"/><text class="t-tx" x="341" y="222">MLP 투영</text><text class="t-lb" x="341" y="242">750 × 3,584</text><path class="s-win" d="M426 170H450M444 165L450 170L444 175"/><rect class="s-sig" x="462" y="56.79999999999998" width="75" height="143.20000000000002" rx="2"/><rect class="s-ax" x="537" y="56.79999999999998" width="25" height="143.20000000000002" rx="2"/><text class="t-tx" x="462" y="222">질문과 합치기</text><text class="t-lb" x="462" y="242">(750 + N) × 3,584</text><text class="t-lb" x="24" y="30">가로 = 토큰 수 · 세로 = 벡터 길이 (비례)</text></svg></div>
+        <figcaption>30초 소리가 언어 모델 입력이 되기까지 텐서 모양의 변화. 상자의 가로는 토큰 수, 세로는 벡터 길이에 비례한다</figcaption>
+      </figure>
+      <div class="tbl"><table>
+        <thead><tr><th>단계</th><th>모양</th><th>무슨 일이 일어나나</th></tr></thead>
+        <tbody>
+          <tr><td>log-멜</td><td class="n">3,000 × 128</td><td>01편. 10 ms마다 한 줄, 줄마다 멜 128칸</td></tr>
+          <tr><td>인코더 출력</td><td class="n">1,500 × 1,280</td><td>10편. 20 ms마다 벡터 하나 (초당 50개)</td></tr>
+          <tr><td>둘씩 이어 붙이기</td><td class="n">750 × 2,560</td><td>이웃한 벡터 두 개를 옆으로 붙여 하나로. 40 ms마다 하나 (초당 25개)</td></tr>
+          <tr><td>MLP 투영</td><td class="n">750 × 3,584</td><td>언어 모델의 단어 벡터와 같은 길이로</td></tr>
+          <tr><td>질문과 합치기</td><td class="n">(750 + N) × 3,584</td><td>N = 질문 글의 토큰 수</td></tr>
+          <tr><td>언어 모델</td><td>다음 토큰 예측</td><td>손실은 답 토큰에만 (08편)</td></tr>
+        </tbody>
+      </table></div>
+      <p>세 번째 줄을 조금 더 보자. "둘씩 이어 붙이기"는 계산이 하나도 없는 연산이다. 1,500 × 1,280 표를 750 × 2,560으로 모양만 바꾸면(reshape), 메모리에 놓인 순서 그대로 0번과 1번 벡터가 한 줄에 나란히, 2번과 3번이 다음 줄에 나란히 놓인다. 정보는 하나도 버리지 않으면서 토큰 수는 절반이 된다. 대신 벡터가 두 배로 길어지는데, 이어지는 MLP가 2,560칸을 3,584칸으로 바꾸면서 두 프레임의 내용을 섞어 하나로 요약한다.</p>
+      <p>MLP는 03편에서 본 것과 똑같다. 선형 변환, GELU 같은 꺾인 함수, 선형 변환. 파라미터 수를 세어 보면 \( 2{,}560 \times 3{,}584 + 3{,}584 \times 3{,}584 \approx 2{,}200 \)만 개다. 70억 개짜리 언어 모델에 비하면 0.3%에 불과하다. 이 작은 통역사가 소리와 언어를 잇는다.</p>
+      <p>어댑터를 거친 벡터는 <strong>단어는 아니지만 단어 자리에 놓일 수 있는 벡터</strong>다. 임베딩 표에 있는 어떤 단어의 벡터와도 정확히 같지 않고, 같을 필요도 없다. 언어 모델의 attention과 MLP가 "읽을 수 있는" 영역에 놓이기만 하면 된다. 실제로 학습된 어댑터 출력을 꺼내 가장 가까운 단어를 찾아보면, 대개 뜻이 통하지 않는 단어들이 나온다. 그래도 언어 모델은 그 벡터들로부터 "개가 짖는다"를 읽어 낸다. 사람 말로 번역되지 않는, 언어 모델만 아는 말로 통역하는 셈이다.</p>
+
+      <h3>자리표시 토큰: 대화 틀에 소리를 끼우는 법</h3>
+      <p>08편에서 본 채팅 템플릿을 떠올리자. 소리를 넣고 싶은 곳에 <code>&lt;|AUDIO|&gt;</code> 같은 특수 토큰 하나를 적어 둔다. 실제 구현(예: Hugging Face의 Qwen2-Audio)도 뼈대는 다음 세 단계다.</p>
+      <pre><code class="language-python"># 1) 글 단계: 자리표시 하나를 소리 토큰 수(750)만큼 늘려 둔다
+text = text.replace("&lt;|AUDIO|&gt;", "&lt;|AUDIO|&gt;" * 750)
+ids = tok(text)                                  # (T,)  소리 자리 750칸 포함
+
+# 2) 임베딩 단계: 글은 임베딩 표에서, 소리 자리는 어댑터 출력으로 덮어쓴다
+x = llm.get_input_embeddings()(ids)             # (T, 3584)
+audio = adapter(encoder(mel))                    # (750, 3584)
+x[ids == AUDIO_ID] = audio                       # 자리를 찾아 끼워 넣기
+
+# 3) 나머지는 평범한 언어 모델
+logits = llm(inputs_embeds=x[None]).logits</code></pre>
+      <p>핵심은 두 번째 단계의 마지막 줄이다. 언어 모델은 원래 토큰 번호를 받아 표에서 벡터를 꺼내는데, 여기서는 벡터를 꺼낸 뒤에 소리 자리만 몰래 바꿔치기한다. 언어 모델의 나머지 부분은 이 벡터들이 표에서 나왔는지 어댑터에서 나왔는지 모른다. 그래서 언어 모델 코드를 한 줄도 고치지 않고 소리를 넣을 수 있다.</p>
+      <p>이 방식의 장점은 자유도다. 소리를 질문의 앞, 뒤, 중간 어디에든 놓을 수 있다. "첫 번째 소리와 두 번째 소리를 비교해 줘"처럼 소리 여러 개를 넣거나, 여러 번 주고받는 대화 중간에 소리를 끼우는 것도 자연스럽다. 자리표시 토큰을 그만큼 여러 번 적으면 된다.</p>
+      <div class="note"><p><strong>소리는 질문보다 앞에.</strong> 언어 모델 안에서는 소리 토큰에도 causal mask(05편)가 걸린다. 100번째 소리 토큰은 101번째를 볼 수 없다. 인코더가 이미 앞뒤를 모두 보고 만든 벡터라 이 자체는 큰 문제가 아니다. 문제는 질문이 소리보다 앞에 올 때다. 그러면 질문 토큰은 아직 나오지 않은 소리를 볼 수 없어, 질문을 읽으면서 "무엇에 주목할지"를 정할 수 없다. 소리를 앞에, 질문을 뒤에 두는 배치가 보통인 이유다.</p></div>
+
+      <h2>직접 돌려 보는 TinyALM</h2>
+      <p>개념을 확인하는 가장 좋은 방법은 작게 만들어 보는 것이다. 아래 코드는 06편의 미니 GPT를 "사전학습된 언어 모델"로 삼고, 가짜 소리 특징을 어댑터로 연결한다. 언어 모델은 완전히 얼리고 어댑터만 학습한다. 다음 편에서 볼 ALM 학습 1단계(정렬) 그대로다. 노트북 CPU에서 30초가 안 걸린다.</p>
+      <p>실험 설계가 이 코드의 핵심이다.</p>
+      <ol>
+        <li>언어 모델은 "질문: 무슨 소리? 답: 개가 짖는다." "…고양이가 운다." "…비가 온다." 세 줄을 무작위 순서로 섞은 글을 배운다. 그러니 <strong>글만 봐서는 셋 중 어느 답인지 알 수 없다.</strong> 답이 나올 자리에서 언어 모델이 할 수 있는 최선은 셋을 1/3씩 고르는 것이다.</li>
+        <li>"소리"는 종류마다 정해진 무늬(벡터)에 잡음을 섞은 20 × 32 표다. 진짜라면 Whisper나 BEATs의 출력이 이 자리에 온다.</li>
+        <li>따라서 언어 모델이 답을 맞히려면, 어댑터가 "이 소리는 개다"라는 정보를 <strong>얼어 있는 언어 모델이 읽을 수 있는 벡터로</strong> 바꿔 줘야만 한다. 다른 길은 없다.</li>
+      </ol>
+      <pre><code class="language-python">import torch, torch.nn as nn, torch.nn.functional as F
+torch.manual_seed(0)
+exec(open("minigpt_def.py").read())   # 06편의 Block, MiniGPT 정의
+
+# 0) "사전학습된 언어 모델": 미니 GPT를 글로만 학습
+lines = ["질문: 무슨 소리? 답: 개가 짖는다.\n",
+         "질문: 무슨 소리? 답: 고양이가 운다.\n",
+         "질문: 무슨 소리? 답: 비가 온다.\n"]
+text = "".join(lines[i] for i in torch.randint(0, 3, (150,)))  # 섞어서 글만으로는 답을 모르게
+chars = sorted(set(text)); stoi = {c: i for i, c in enumerate(chars)}
+enc = lambda s: torch.tensor([stoi[c] for c in s])
+data = enc(text)
+llm = MiniGPT(vocab=len(chars))
+opt = torch.optim.AdamW(llm.parameters(), lr=3e-3)
+for step in range(400):
+    i = torch.randint(0, len(data) - 65, (16,))
+    x = torch.stack([data[j:j+64] for j in i]); y = torch.stack([data[j+1:j+65] for j in i])
+    _, loss = llm(x, targets=y); opt.zero_grad(); loss.backward(); opt.step()
+
+# 1) 가짜 "소리 인코더" 출력: 종류마다 다른 무늬 + 잡음, 프레임 20개 × 32칸
+D_ENC, T = 32, 20
+protos = torch.randn(3, D_ENC)
+answers = ["개가 짖는다.", "고양이가 운다.", "비가 온다."]
+def fake_audio(c):
+    return protos[c] + 0.5 * torch.randn(T, D_ENC)
+
+class TinyALM(nn.Module):
+    def __init__(self, llm, enc_dim=D_ENC, k=2):
+        super().__init__()
+        self.llm, self.k = llm, k
+        d = llm.tok.embedding_dim
+        self.adapter = nn.Sequential(nn.Linear(enc_dim * k, d), nn.GELU(), nn.Linear(d, d))
+    def embed(self, feats, prompt_ids):
+        B, T, D = feats.shape
+        a = self.adapter(feats.reshape(B, T // self.k, D * self.k))  # (B, 10, d) 둘씩 이어 붙이기
+        return torch.cat([a, self.llm.tok(prompt_ids)], dim=1), a.shape[1]
+    def forward(self, feats, prompt_ids, answer_ids):
+        x, n_a = self.embed(feats, torch.cat([prompt_ids, answer_ids.clamp(min=0)], 1))
+        B = feats.shape[0]
+        labels = torch.cat([torch.full((B, n_a + prompt_ids.shape[1]), -100), answer_ids], 1)
+        _, loss = self.llm(embeds=x[:, :-1], targets=labels[:, 1:])  # 답 토큰에만 손실
+        return loss
+
+model = TinyALM(llm)
+for p in llm.parameters(): p.requires_grad = False   # 언어 모델은 얼리고
+opt = torch.optim.AdamW(model.adapter.parameters(), lr=1e-3)  # 어댑터만 학습
+prompt = enc("질문: 무슨 소리? 답: ")
+for step in range(500):
+    cs = torch.randint(0, 3, (16,))
+    feats = torch.stack([fake_audio(c) for c in cs])
+    ans = [enc(answers[c] + "\n") for c in cs]
+    L = max(len(a) for a in ans)
+    ans = torch.stack([F.pad(a, (0, L - len(a)), value=-100) for a in ans])  # 패딩은 손실에서 제외
+    loss = model(feats, prompt.repeat(16, 1), ans)
+    opt.zero_grad(); loss.backward(); opt.step()
+    if step % 100 == 0: print("어댑터 학습", step, round(loss.item(), 3))
+
+@torch.no_grad()
+def ask(c):
+    x, _ = model.embed(fake_audio(c)[None], prompt[None])
+    out = ""
+    for _ in range(12):
+        logits, _ = llm(embeds=x)
+        nxt = logits[0, -1].argmax()
+        if chars[nxt] == "\n": break
+        out += chars[nxt]
+        x = torch.cat([x, llm.tok(nxt.view(1, 1))], 1)
+    return out
+for c in range(3): print(answers[c], "-&gt;", ask(c))</code></pre>
+      <p>이 글을 쓰며 직접 돌린 결과는 이렇다(PyTorch 2, CPU, 20초 안팎).</p>
+      <pre><code class="language-plaintext">어댑터 학습 0 0.138
+...
+개가 짖는다. -&gt; 개가 짖는다.
+고양이가 운다. -&gt; 고양이가 운다.
+비가 온다. -&gt; 비가 온다.</code></pre>
+      <p>코드에서 눈여겨볼 곳이 세 군데 있다.</p>
+      <ul>
+        <li><strong><code>feats.reshape(B, T // self.k, D * self.k)</code></strong>: 앞에서 본 "둘씩 이어 붙이기"다. 20개 프레임이 10개 토큰이 된다.</li>
+        <li><strong><code>labels</code>의 앞부분을 -100으로 채우기</strong>: 소리 토큰 10개와 질문 토큰 자리는 손실에서 뺀다. 08편의 SFT와 같다. 모델이 배울 것은 "답"뿐이다.</li>
+        <li><strong><code>requires_grad = False</code></strong>: 언어 모델은 한 숫자도 바뀌지 않는다. 그런데도 답을 맞힌다. 바뀐 것은 언어 모델에 들어가는 입력뿐이다. 언어 모델은 이미 "답: 개가 짖는다"를 쓸 줄 알았고, 어댑터는 그중 어느 것을 쓸지 정하는 신호를 입력에 실어 보내는 법을 배웠다.</li>
+      </ul>
+      <p>실행하려면 06편의 미니 GPT 정의(<code>minigpt_def.py</code>)와 이 코드(<code>tinyalm.py</code>)를 같은 폴더에 두고 <code>python tinyalm.py</code>를 실행한다. 두 파일은 이 편 맨 아래 자료에서 받을 수 있다.</p>
+
+      <h3>실제로 겪은 버그 하나: 손실을 어디에 거는가</h3>
+      <p>처음에는 길이가 다른 답들을 줄바꿈 문자로 채워 길이를 맞췄다. 그러자 손실이 0.4 근처에서 멈추고, 시드에 따라 한 종류를 계속 틀렸다.</p>
+      <p>원인은 얼어 있는 언어 모델에 있었다. 이 언어 모델은 "줄바꿈 다음에는 '질문:'이 온다"고 배웠다. 그런데 채움 자리의 정답을 또 줄바꿈으로 두었으니, 그 자리에서 언어 모델은 계속 "질"을 예측하고 손실은 줄지 않는다. 어댑터는 소리 토큰 몇 개를 바꿀 수 있을 뿐, 언어 모델이 줄바꿈 뒤에 무엇을 쓸지는 바꿀 힘이 거의 없다. 결국 어댑터는 해결할 수 없는 손실에서 나온 쓸모없는 기울기를 잔뜩 받았고, 그 잡음이 진짜 신호(어떤 소리인가)를 덮었다.</p>
+      <p>채움 자리를 -100으로 바꿔 손실에서 빼자 손실이 0.07까지 내려가고, 시드 네 개 모두에서 세 종류를 다 맞혔다. 교훈은 08편과 같다. <strong>손실을 어디에 거는가가 무엇을 배우는가를 정한다.</strong> 큰 ALM을 학습할 때도 이런 실수는 똑같이 생기고, 훨씬 찾기 어렵다.</p>
+
+      <h3>해 볼 만한 변형</h3>
+      <ul>
+        <li><code>k</code>를 2에서 10으로 바꿔 소리 토큰을 2개로 줄여 보기. 이 쉬운 문제에서는 여전히 맞힌다. 정보가 "어떤 종류인가" 하나뿐이기 때문이다.</li>
+        <li>잡음을 0.5에서 2.0으로 키워 보기. 어디서부터 틀리기 시작하는지, k를 키우면(=더 많이 평균하면) 오히려 나아지는지 보자.</li>
+        <li>어댑터를 <code>nn.Linear</code> 하나로 바꿔 보기. 선형 변환만으로도 이 문제는 풀린다. 실제 ALM에서도 선형 한 층 어댑터가 꽤 잘 동작한다.</li>
+      </ul>
+
+      <h2>정리</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>부품</th><th>하는 일</th><th>학습하나</th></tr></thead>
+        <tbody>
+          <tr><td>인코더</td><td>소리를 벡터의 줄로 요약 (귀)</td><td>대개 얼림</td></tr>
+          <tr><td>어댑터</td><td>토큰 수 줄이기 + 언어 모델 공간으로 옮기기 (통역사)</td><td>항상 학습</td></tr>
+          <tr><td>자리표시 토큰</td><td>대화 틀에서 소리가 들어갈 위치 표시</td><td>-</td></tr>
+          <tr><td>언어 모델</td><td>소리 토큰과 질문을 함께 읽고 답을 씀 (머리)</td><td>1단계 얼림, 2단계 LoRA 등</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>점검 질문</h2>
+      <p>먼저 답을 말로 해 본 뒤 펼쳐서 확인한다.</p>
+      <div class="qa"><details><summary><span>Q1</span>인코더 출력 벡터를 어댑터 없이 언어 모델에 바로 넣으면 왜 안 되는가? 칸 수가 마침 같다면 괜찮을까?</summary><div><p>칸 수가 다르면 애초에 넣을 수 없다. 칸 수가 같아도 각 칸이 뜻하는 바가 두 모델에서 전혀 다르다. 언어 모델은 자기 임베딩 표가 만드는 공간에 맞춰 학습되었으므로, 그 공간 밖의 벡터는 의미 없는 잡음처럼 읽힌다. 어댑터는 두 공간 사이의 대응을 학습해 소리 벡터를 언어 모델이 읽을 수 있는 영역으로 옮긴다.</p></div></details><details><summary><span>Q2</span>30초 소리, 인코더 초당 50개, 어댑터가 넷씩 이어 붙인다면 언어 모델에 들어가는 소리 토큰은 몇 개이고, 토큰 하나는 몇 ms를 대표하나?</summary><div><p>1,500 ÷ 4 = 375개, 토큰 하나는 20 ms × 4 = 80 ms를 대표한다.</p></div></details><details><summary><span>Q3</span>자리표시 토큰 방식에서 언어 모델 코드를 고치지 않아도 되는 이유는?</summary><div><p>언어 모델은 토큰 번호 대신 벡터의 줄(<code>inputs_embeds</code>)을 직접 받을 수 있다. 글 토큰은 임베딩 표에서 벡터를 꺼내고, 소리 자리만 어댑터 출력으로 덮어쓴 뒤 그 줄을 넘기면, 언어 모델의 나머지 부분은 벡터가 어디서 왔는지 구별하지 않는다.</p></div></details><details><summary><span>Q4</span>질문을 소리보다 앞에 두면 어떤 점이 불리한가?</summary><div><p>causal mask 때문에 앞의 토큰은 뒤의 토큰을 볼 수 없다. 질문이 앞에 있으면 질문 토큰을 처리하는 동안 소리를 볼 수 없어, 질문의 내용과 소리를 엮는 일은 전부 그 뒤 토큰들에게 넘어간다. 소리를 먼저 두면 질문의 모든 토큰이 소리 전체를 보면서 처리된다.</p></div></details><details><summary><span>Q5</span>TinyALM에서 답의 채움 자리를 줄바꿈 문자로 두었더니 학습이 막혔다. 왜인가?</summary><div><p>얼어 있는 언어 모델은 줄바꿈 뒤에 "질문:"이 온다고 배웠는데, 정답은 다시 줄바꿈이라 그 위치의 손실이 줄지 않는다. 어댑터는 이 손실을 해결할 수단이 없어 쓸모없는 기울기만 받고, 진짜 신호가 묻힌다. 채움 자리를 -100으로 손실에서 빼면 해결된다.</p></div></details><details><summary><span>Q6</span>TinyALM에서 언어 모델은 한 숫자도 바뀌지 않았는데 답을 맞힌다. 무엇이 바뀐 것인가?</summary><div><p>언어 모델에 들어가는 입력이 바뀌었다. 언어 모델은 이미 세 답을 모두 쓸 줄 알았고, 문맥만으로는 어느 것을 쓸지 몰랐을 뿐이다. 어댑터는 소리의 종류에 따라 언어 모델이 특정 답을 고르게 만드는 벡터를 입력에 넣는 법을 배웠다.</p></div></details></div>
+      <p>다리 하나를 놓았다. 다음 편에서는 이 다리를 어떻게 설계할지 고민한다. 소리 토큰을 몇 개로 줄일지, 몇 개의 쿼리로 요약할지, 입력 대신 층 사이로 넣으면 어떨지, 그리고 이 다리를 실제로 어떤 데이터와 순서로 학습시키는지를 본다.</p>
+
+      <h2>자료</h2>
+      <ul class="files">
+        <li><a href="/blog/alm/files/minigpt_def.py">minigpt_def.py <span>06편 미니 GPT 정의 · PY</span></a></li>
+        <li><a href="/blog/alm/files/tinyalm.py">tinyalm.py <span>이 편의 TinyALM · PY</span></a></li>
+      </ul>
+
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/alm/10-whisper-clap.html"><span>이전</span><b>오디오 인코더 II</b></a>
+    <a class="all" href="/blog/alm/">목차</a>
+    <a class="next" href="/blog/alm/12-adapter-design.html"><span>다음</span><b>어댑터 설계 &amp; 학습</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

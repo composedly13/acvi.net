@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>신경망과 학습 — 오디오 언어 모델 원리 03편 — acvi</title>
+<meta name="description" content="오디오 언어 모델 원리 03편 — 신경망과 학습, 숫자 하나로 끝까지 따라가는 학습">
+<link rel="canonical" href="https://acvi.net/blog/alm/03-neural-net.html">
+<meta property="og:title" content="신경망과 학습 — 오디오 언어 모델 원리 03편 — acvi">
+<meta property="og:description" content="오디오 언어 모델 원리 03편 — 신경망과 학습, 숫자 하나로 끝까지 따라가는 학습">
+<meta property="og:url" content="https://acvi.net/blog/alm/03-neural-net.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/alm/">오디오 언어 모델 원리</a><span aria-hidden="true">/</span><span aria-current="page">03편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">오디오 언어 모델 원리 · 03편</p>
+    <h1>신경망과 학습</h1>
+    <p class="desc">숫자 하나로 끝까지 따라가는 학습</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-15">2026.12.15</time></dd></div><div><dt>주제</dt><dd>선형층 · 손실 · 경사하강 · 역전파</dd></div><div><dt>실습</dt><dd>Python · PyTorch</dd></div><div><dt>앞 편</dt><dd><a href="/blog/alm/02-asr.html">받아쓰기의 두 방식</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>ALM의 세 부품, 인코더와 어댑터와 언어 모델은 모두 <em>신경망</em>이고, 모두 같은 방법으로 학습된다. 이번 편부터 네 편에 걸쳐 언어 모델을 바닥부터 만든다. 첫걸음은 신경망이 무엇이고 "학습한다"는 것이 구체적으로 어떤 계산인지를 아는 것이다.</p>
+      <p>이번 편의 내용은 두 문장으로 요약된다. <strong>신경망은 "곱하고 더한 뒤 살짝 구부리기"를 여러 번 반복하는 함수다. 학습은 그 함수 안의 숫자들을 손실이 줄어드는 방향으로 조금씩 옮기는 일이다.</strong> 나머지는 이 두 문장을 숫자로 확인하는 과정이다.</p>
+
+      <h2>함수 안의 숫자: 가중치</h2>
+      <p>신경망은 숫자를 받아 숫자를 내는 함수다. log-멜 프레임(128개 숫자)을 받아 "이 프레임이 말소리일 확률"(숫자 하나)을 낼 수도 있고, 단어 하나를 받아 다음 단어의 후보별 점수를 낼 수도 있다. 이 함수의 모양은 안에 든 숫자들, 즉 <em>가중치</em>(파라미터)가 정한다. 사람이 가중치를 직접 정하지 않는다. 데이터를 보여 주며 가중치를 조금씩 고쳐 원하는 함수가 되게 만드는데, 이 과정이 <em>학습</em>이다.</p>
+      <p>규모의 감각을 잡아 두자. 이번 편에서는 가중치 두 개짜리 모델을 학습시킨다. 06편의 미니 GPT는 약 80만 개, 15편에서 다룰 ALM은 70억 개 남짓이다. 그러나 학습의 원리는 두 개짜리와 정확히 같다.</p>
+
+      <h2>부품 1: 선형층</h2>
+      <p>가장 기본적인 부품은 입력 숫자들에 각각 가중치를 곱해 더하는 것이다.</p>
+      <div class="math">\[ y = w_1 x_1 + w_2 x_2 + \cdots + w_n x_n + b \]</div>
+      <p>예를 들어 어떤 소리가 "시끄러운지"를 판단한다고 하자. 입력이 저음 세기 \( x_1 \)과 고음 세기 \( x_2 \) 두 개라면, \( w_1 = 0.3,\ w_2 = 0.8 \)은 "고음이 시끄러움에 더 크게 기여한다"는 뜻이 된다. \( b \)(<em>편향</em>)는 입력이 모두 0일 때의 기본값이다. 가중치는 입력마다 "얼마나 중요하게 볼지"를 정하는 손잡이다.</p>
+      <p>출력이 여러 개면 이런 가중합을 출력마다 하나씩 둔다. 입력 \( n \)개, 출력 \( m \)개면 가중치는 \( m \times n \)개이고, 이를 행렬 \( W \)로 묶어 \( y = Wx + b \)로 쓴다. 이것이 <em>선형층</em>이다. 소리를 527개 종류로 분류하는 모델의 마지막 층이 바로 이런 선형층으로, 입력 벡터를 받아 종류마다 점수 하나씩, 527개 점수를 낸다.</p>
+
+      <h2>부품 2: 구부리기 (활성화 함수)</h2>
+      <p>선형층만 여러 개 쌓으면 어떨까. 안타깝게도 아무리 쌓아도 선형층 하나와 같다. \( y = W_2(W_1 x) = (W_2 W_1)x \)이고, \( W_2 W_1 \)은 그냥 행렬 하나이기 때문이다. 100층을 쌓아도 결국 곱하고 더하기 한 번이다. 세상의 복잡한 관계, 예를 들어 "저음과 고음이 둘 다 셀 때만 위험하다" 같은 관계는 한 번의 가중합으로 표현할 수 없다.</p>
+      <p>그래서 층 사이에 단순한 비선형 함수를 끼워 넣는다. 가장 흔한 것은 <em>ReLU</em>다.</p>
+      <div class="math">\[ \mathrm{ReLU}(z) = \max(0, z) \]</div>
+      <p>음수는 0으로 자르고 양수는 그대로 둔다. 이것만으로 그래프가 0에서 한 번 꺾인다. 꺾인 함수를 여러 개 더하고 다시 꺾으면, 충분히 많은 층과 가중치로 거의 어떤 모양의 함수든 흉내 낼 수 있다. 꺾인 자 여러 개를 이어 붙여 곡선을 그리는 것과 비슷하다. 언어 모델에서는 ReLU를 부드럽게 다듬은 GELU나 SwiGLU를 주로 쓴다. 이렇게 층 사이에 끼우는 함수를 <em>활성화 함수</em>라고 부른다.</p>
+      <p>"선형층 → 활성화 → 선형층 → 활성화 → …"가 신경망의 기본 골격이다. 뒤에서 보게 될 Transformer도 이 골격에 몇 가지 부품을 더한 것이다.</p>
+
+      <h2>부품 3: 손실</h2>
+      <p>학습하려면 모델의 답이 얼마나 틀렸는지를 숫자 하나로 재야 한다. 이 숫자를 <em>손실</em>(loss)이라 한다. 손실이 작을수록 잘 맞힌 것이다.</p>
+      <ul>
+        <li><strong>숫자를 맞히는 문제</strong>(회귀)에는 제곱 오차를 쓴다. 정답이 3인데 1이라고 답하면 손실은 \( (1-3)^2 = 4 \)다. 많이 틀릴수록 제곱으로 크게 벌을 받는다.</li>
+        <li><strong>여러 후보 중 하나를 고르는 문제</strong>(분류)에는 cross-entropy를 쓴다. 정답 후보에 준 확률이 \( p \)이면 손실은 \( -\log p \)다. 언어 모델이 쓰는 손실이 바로 이것이고, 다음 편에서 숫자로 따라간다.</li>
+      </ul>
+      <p>손실이 정해지면 학습은 하나의 질문이 된다. <strong>가중치를 어느 쪽으로 움직여야 손실이 줄어드는가.</strong></p>
+
+      <h2>경사하강: 비탈을 따라 내려가기</h2>
+      <p>안개 낀 산에서 골짜기를 찾는다고 해 보자. 멀리는 보이지 않지만 발밑의 기울기는 느낄 수 있다. 가장 단순한 전략은 내리막 쪽으로 한 걸음 옮기고, 다시 기울기를 느끼고, 또 한 걸음 옮기는 것이다. 이것이 <em>경사하강법</em>이다.</p>
+      <p>여기서 발밑의 기울기가 <em>기울기</em>(gradient), 수학적으로는 손실을 가중치로 미분한 값 \( \partial L / \partial w \)이다. "이 가중치를 아주 조금 올리면 손실이 얼마나 오르나"를 뜻한다. 기울기가 양수면 가중치를 내려야 손실이 줄고, 음수면 올려야 한다. 그래서 항상 기울기의 반대 방향으로 움직인다.</p>
+      <div class="math">\[ w \leftarrow w - \eta \, \frac{\partial L}{\partial w} \]</div>
+      <p>\( \eta \)(에타)는 한 걸음의 크기를 정하는 <em>학습률</em>이다. 너무 작으면 바닥까지 한참 걸리고, 너무 크면 골짜기를 건너뛰어 반대편 비탈로 올라가 버린다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 330" role="img" aria-label="손실 곡선 위의 경사하강. 왼쪽은 학습률 0.05로 바닥을 향해 차츰 내려가고, 오른쪽은 학습률 0.3으로 골짜기를 넘나들며 점점 멀어진다"><path class="g-a" d="M20 280H320"/><path class="s-ax" d="M20.0 30.0L21.5 30.0L23.0 30.0L24.5 30.0L26.0 30.0L27.5 30.0L29.0 30.0L30.5 30.0L32.0 30.0L33.5 30.0L35.0 30.0L36.5 30.5L38.0 34.8L39.5 39.2L41.0 43.4L42.5 47.7L44.0 51.9L45.5 56.1L47.0 60.2L48.5 64.3L50.0 68.3L51.5 72.3L53.0 76.3L54.5 80.2L56.0 84.1L57.5 88.0L59.0 91.8L60.5 95.6L62.0 99.3L63.5 103.1L65.0 106.7L66.5 110.3L68.0 113.9L69.5 117.5L71.0 121.0L72.5 124.5L74.0 127.9L75.5 131.3L77.0 134.7L78.5 138.0L80.0 141.3L81.5 144.5L83.0 147.7L84.5 150.9L86.0 154.0L87.5 157.1L89.0 160.2L90.5 163.2L92.0 166.2L93.5 169.1L95.0 172.0L96.5 174.9L98.0 177.7L99.5 180.5L101.0 183.2L102.5 185.9L104.0 188.6L105.5 191.2L107.0 193.8L108.5 196.4L110.0 198.9L111.5 201.4L113.0 203.8L114.5 206.2L116.0 208.6L117.5 210.9L119.0 213.2L120.5 215.4L122.0 217.6L123.5 219.8L125.0 221.9L126.5 224.0L128.0 226.1L129.5 228.1L131.0 230.1L132.5 232.0L134.0 233.9L135.5 235.8L137.0 237.6L138.5 239.4L140.0 241.1L141.5 242.8L143.0 244.5L144.5 246.1L146.0 247.7L147.5 249.3L149.0 250.8L150.5 252.3L152.0 253.7L153.5 255.1L155.0 256.5L156.5 257.8L158.0 259.1L159.5 260.3L161.0 261.5L162.5 262.7L164.0 263.9L165.5 264.9L167.0 266.0L168.5 267.0L170.0 268.0L171.5 268.9L173.0 269.8L174.5 270.7L176.0 271.5L177.5 272.3L179.0 273.1L180.5 273.8L182.0 274.5L183.5 275.1L185.0 275.7L186.5 276.2L188.0 276.8L189.5 277.2L191.0 277.7L192.5 278.1L194.0 278.4L195.5 278.8L197.0 279.1L198.5 279.3L200.0 279.5L201.5 279.7L203.0 279.8L204.5 279.9L206.0 280.0L207.5 280.0L209.0 280.0L210.5 279.9L212.0 279.8L213.5 279.7L215.0 279.5L216.5 279.3L218.0 279.1L219.5 278.8L221.0 278.4L222.5 278.1L224.0 277.7L225.5 277.2L227.0 276.8L228.5 276.2L230.0 275.7L231.5 275.1L233.0 274.5L234.5 273.8L236.0 273.1L237.5 272.3L239.0 271.5L240.5 270.7L242.0 269.8L243.5 268.9L245.0 268.0L246.5 267.0L248.0 266.0L249.5 264.9L251.0 263.9L252.5 262.7L254.0 261.5L255.5 260.3L257.0 259.1L258.5 257.8L260.0 256.5L261.5 255.1L263.0 253.7L264.5 252.3L266.0 250.8L267.5 249.3L269.0 247.7L270.5 246.1L272.0 244.5L273.5 242.8L275.0 241.1L276.5 239.4L278.0 237.6L279.5 235.8L281.0 233.9L282.5 232.0L284.0 230.1L285.5 228.1L287.0 226.1L288.5 224.0L290.0 221.9L291.5 219.8L293.0 217.6L294.5 215.4L296.0 213.2L297.5 210.9L299.0 208.6L300.5 206.2L302.0 203.8L303.5 201.4L305.0 198.9L306.5 196.4L308.0 193.8L309.5 191.2L311.0 188.6L312.5 185.9L314.0 183.2L315.5 180.5L317.0 177.7L318.5 174.9L320.0 172.0"/><circle class="f-pk" cx="132.5" cy="232.0" r="4"/><path class="s-sig" d="M132.5 232.0L162.5 262.7"/><circle class="f-c" cx="162.5" cy="262.7" r="4"/><path class="s-sig" d="M162.5 262.7L180.5 273.8"/><circle class="f-c" cx="180.5" cy="273.8" r="4"/><path class="s-sig" d="M180.5 273.8L191.3 277.8"/><circle class="f-c" cx="191.3" cy="277.8" r="4"/><path class="s-sig" d="M191.3 277.8L197.8 279.2"/><circle class="f-c" cx="197.8" cy="279.2" r="4"/><path class="s-sig" d="M197.8 279.2L201.7 279.7"/><circle class="f-c" cx="201.7" cy="279.7" r="4"/><text class="t-mi" x="20" y="22">학습률 0.05 · 차츰 바닥으로</text><text class="t-lb" x="207.5" y="302" text-anchor="middle">w = 1.5 (바닥)</text><path class="s-dash" d="M207.5 280V286"/><text class="t-lb" x="132.5" y="302" text-anchor="middle">시작 0.5</text><path class="g-a" d="M390 280H690"/><path class="s-ax" d="M390.0 30.0L391.5 30.0L393.0 30.0L394.5 30.0L396.0 30.0L397.5 30.0L399.0 30.0L400.5 30.0L402.0 30.0L403.5 30.0L405.0 30.0L406.5 30.5L408.0 34.8L409.5 39.2L411.0 43.4L412.5 47.7L414.0 51.9L415.5 56.1L417.0 60.2L418.5 64.3L420.0 68.3L421.5 72.3L423.0 76.3L424.5 80.2L426.0 84.1L427.5 88.0L429.0 91.8L430.5 95.6L432.0 99.3L433.5 103.1L435.0 106.7L436.5 110.3L438.0 113.9L439.5 117.5L441.0 121.0L442.5 124.5L444.0 127.9L445.5 131.3L447.0 134.7L448.5 138.0L450.0 141.3L451.5 144.5L453.0 147.7L454.5 150.9L456.0 154.0L457.5 157.1L459.0 160.2L460.5 163.2L462.0 166.2L463.5 169.1L465.0 172.0L466.5 174.9L468.0 177.7L469.5 180.5L471.0 183.2L472.5 185.9L474.0 188.6L475.5 191.2L477.0 193.8L478.5 196.4L480.0 198.9L481.5 201.4L483.0 203.8L484.5 206.2L486.0 208.6L487.5 210.9L489.0 213.2L490.5 215.4L492.0 217.6L493.5 219.8L495.0 221.9L496.5 224.0L498.0 226.1L499.5 228.1L501.0 230.1L502.5 232.0L504.0 233.9L505.5 235.8L507.0 237.6L508.5 239.4L510.0 241.1L511.5 242.8L513.0 244.5L514.5 246.1L516.0 247.7L517.5 249.3L519.0 250.8L520.5 252.3L522.0 253.7L523.5 255.1L525.0 256.5L526.5 257.8L528.0 259.1L529.5 260.3L531.0 261.5L532.5 262.7L534.0 263.9L535.5 264.9L537.0 266.0L538.5 267.0L540.0 268.0L541.5 268.9L543.0 269.8L544.5 270.7L546.0 271.5L547.5 272.3L549.0 273.1L550.5 273.8L552.0 274.5L553.5 275.1L555.0 275.7L556.5 276.2L558.0 276.8L559.5 277.2L561.0 277.7L562.5 278.1L564.0 278.4L565.5 278.8L567.0 279.1L568.5 279.3L570.0 279.5L571.5 279.7L573.0 279.8L574.5 279.9L576.0 280.0L577.5 280.0L579.0 280.0L580.5 279.9L582.0 279.8L583.5 279.7L585.0 279.5L586.5 279.3L588.0 279.1L589.5 278.8L591.0 278.4L592.5 278.1L594.0 277.7L595.5 277.2L597.0 276.8L598.5 276.2L600.0 275.7L601.5 275.1L603.0 274.5L604.5 273.8L606.0 273.1L607.5 272.3L609.0 271.5L610.5 270.7L612.0 269.8L613.5 268.9L615.0 268.0L616.5 267.0L618.0 266.0L619.5 264.9L621.0 263.9L622.5 262.7L624.0 261.5L625.5 260.3L627.0 259.1L628.5 257.8L630.0 256.5L631.5 255.1L633.0 253.7L634.5 252.3L636.0 250.8L637.5 249.3L639.0 247.7L640.5 246.1L642.0 244.5L643.5 242.8L645.0 241.1L646.5 239.4L648.0 237.6L649.5 235.8L651.0 233.9L652.5 232.0L654.0 230.1L655.5 228.1L657.0 226.1L658.5 224.0L660.0 221.9L661.5 219.8L663.0 217.6L664.5 215.4L666.0 213.2L667.5 210.9L669.0 208.6L670.5 206.2L672.0 203.8L673.5 201.4L675.0 198.9L676.5 196.4L678.0 193.8L679.5 191.2L681.0 188.6L682.5 185.9L684.0 183.2L685.5 180.5L687.0 177.7L688.5 174.9L690.0 172.0"/><circle class="f-pk" cx="502.5" cy="232.0" r="4"/><path class="s-win" d="M502.5 232.0L682.5 185.9"/><circle class="f-p" cx="682.5" cy="185.9" r="4"/><path class="s-win" d="M682.5 185.9L430.5 95.6"/><circle class="f-p" cx="430.5" cy="95.6" r="4"/><text class="t-mi" x="390" y="22">학습률 0.3 · 넘어가 멀어짐</text><text class="t-lb" x="577.5" y="302" text-anchor="middle">w = 1.5 (바닥)</text><path class="s-dash" d="M577.5 280V286"/><text class="t-lb" x="502.5" y="302" text-anchor="middle">시작 0.5</text><path class="g-a" d="M360 10V320"/></svg></div>
+        <figcaption>손실 \( L = (2w-3)^2 \) 위의 경사하강. 같은 출발점에서 학습률만 다르다. 0.05는 바닥(w = 1.5)으로 차츰 다가가고, 0.3은 골짜기를 넘나들며 점점 멀어진다</figcaption>
+      </figure>
+
+      <h2>숫자 하나로 끝까지: 한 걸음 학습시키기</h2>
+      <p>이제 실제로 계산해 보자. 모델은 입력 하나, 출력 하나인 가장 작은 선형층이다.</p>
+      <div class="math">\[ y = w x + b, \qquad L = (y - t)^2 \]</div>
+      <p>입력 \( x = 2 \), 정답 \( t = 3 \)이고, 처음 가중치는 \( w = 0.5,\ b = 0 \)이다. 학습률은 0.05로 한다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>단계</th><th>계산</th><th>값</th></tr></thead>
+        <tbody>
+          <tr><td>순전파</td><td>\( y = 0.5 \times 2 + 0 \)</td><td class="n">1</td></tr>
+          <tr><td>손실</td><td>\( (1 - 3)^2 \)</td><td class="n">4</td></tr>
+          <tr><td>손실을 \( y \)로 미분</td><td>\( 2(y - t) \)</td><td class="n">−4</td></tr>
+          <tr><td>\( w \)로 미분 (연쇄법칙)</td><td>\( \frac{\partial L}{\partial y} \times \frac{\partial y}{\partial w} = -4 \times x \)</td><td class="n">−8</td></tr>
+          <tr><td>\( b \)로 미분</td><td>\( \frac{\partial L}{\partial y} \times 1 \)</td><td class="n">−4</td></tr>
+          <tr><td>갱신</td><td>\( w \leftarrow 0.5 - 0.05 \times (-8),\ b \leftarrow 0 - 0.05 \times (-4) \)</td><td class="n">w = 0.9, b = 0.2</td></tr>
+          <tr><td>다시 순전파</td><td>\( y = 0.9 \times 2 + 0.2 \)</td><td class="n">2.0, 손실 1</td></tr>
+        </tbody>
+      </table></div>
+      <p>한 걸음에 손실이 4에서 1로 줄었다. 표를 한 줄씩 읽어 보자. 처음 답은 1로 정답 3보다 작았다. 손실을 \( y \)로 미분한 −4는 "답을 키우면 손실이 준다"는 뜻이다. 답을 키우려면 \( w \)나 \( b \)를 키워야 한다. 그런데 \( w \)는 입력 \( x = 2 \)에 곱해지므로 \( w \)를 조금 올리면 답은 그 두 배만큼 오른다. 그래서 \( w \)의 기울기(−8)가 \( b \)의 기울기(−4)의 두 배다. 영향력이 큰 가중치를 더 크게 움직이는 셈이다.</p>
+      <p>이 걸음을 반복하면 \( y \)는 3에 점점 가까워진다. 신경망 학습은 가중치가 몇 개든, 몇십억 개든, 이 표를 반복하는 일이다.</p>
+
+      <h2>역전파: 기울기를 뒤에서부터 한 번에</h2>
+      <p>표의 4~5행에서 쓴 <em>연쇄법칙</em>을 다시 보자. \( w \)가 손실에 미치는 영향은 "\( w \)가 \( y \)를 얼마나 바꾸나"와 "\( y \)가 손실을 얼마나 바꾸나"의 곱이다. 층이 여러 개면 이 곱이 길어질 뿐이다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 250" role="img" aria-label="계산 그래프. 위쪽 화살표는 순전파로 값이 흐르고, 아래쪽 화살표는 역전파로 기울기가 거꾸로 흐른다"><rect class="s-ax" x="30" y="90" width="110" height="44" rx="3"/><text class="t-tx" x="85.0" y="117" text-anchor="middle">w = 0.5</text><path class="s-win" d="M142 104H166M160 99L166 104L160 109"/><path class="s-sig" d="M166 122H144M150 117L144 122L150 127" opacity=".8"/><rect class="s-ax" x="170" y="90" width="110" height="44" rx="3"/><text class="t-tx" x="225.0" y="117" text-anchor="middle">× x(2)</text><path class="s-win" d="M282 104H306M300 99L306 104L300 109"/><path class="s-sig" d="M306 122H284M290 117L284 122L290 127" opacity=".8"/><rect class="s-ax" x="310" y="90" width="110" height="44" rx="3"/><text class="t-tx" x="365.0" y="117" text-anchor="middle">+ b(0)</text><path class="s-win" d="M422 104H446M440 99L446 104L440 109"/><path class="s-sig" d="M446 122H424M430 117L424 122L430 127" opacity=".8"/><rect class="s-ax" x="450" y="90" width="110" height="44" rx="3"/><text class="t-tx" x="505.0" y="117" text-anchor="middle">− t(3), 제곱</text><path class="s-win" d="M562 104H596M590 99L596 104L590 109"/><path class="s-sig" d="M596 122H564M570 117L564 122L570 127" opacity=".8"/><rect class="s-sig" x="600" y="90" width="60" height="44" rx="3"/><text class="t-tx" x="630.0" y="117" text-anchor="middle">L</text><text class="t-p" x="156" y="84" text-anchor="end">1.0</text><text class="t-p" x="296" y="84" text-anchor="end">1.0</text><text class="t-p" x="436" y="84" text-anchor="end">L = 4</text><text class="t-c" x="154" y="152" text-anchor="end">−8</text><text class="t-c" x="294" y="152" text-anchor="end">−4</text><text class="t-c" x="434" y="152" text-anchor="end">−4</text><text class="t-c" x="584" y="152" text-anchor="end">1</text><text class="t-p" x="30" y="40">순전파 → 값</text><text class="t-c" x="30" y="200">← 역전파 · 기울기 (∂L/∂·)</text><text class="t-lb" x="30" y="228">각 칸은 받은 기울기에 자기 국소 기울기를 곱해 왼쪽으로 넘긴다</text></svg></div>
+        <figcaption>계산 그래프. 위쪽 화살표로 값이 흐르고(순전파), 아래쪽 화살표로 기울기가 거꾸로 흐른다(역전파). 칸마다 받은 기울기에 자기 몫을 곱해 왼쪽으로 넘긴다</figcaption>
+      </figure>
+      <p>계산을 그림처럼 작은 칸들의 연결로 보면, 기울기를 구하는 방법이 분명해진다. 맨 끝의 손실에서 출발해 \( \partial L / \partial L = 1 \)을 쥐고 왼쪽으로 간다. 제곱 칸은 자기 몫 \( 2(y-t) = -4 \)를 곱해 −4를 넘기고, 덧셈 칸은 그대로 −4를 넘기고(이 값이 곧 \( b \)의 기울기), 곱셈 칸은 \( x = 2 \)를 곱해 −8을 넘긴다(\( w \)의 기울기). 각 칸은 "내 출력에 대한 기울기"를 받아 "내 입력에 대한 기울기"로 바꿔 넘기기만 하면 된다.</p>
+      <p>이것이 <em>역전파</em>(backpropagation)다. 놀라운 점은 비용이다. 가중치가 10억 개여도 순전파 한 번, 역전파 한 번이면 10억 개의 기울기가 모두 나온다. 가중치마다 따로 "조금 바꿔 보고 손실을 다시 재는" 방식이라면 순전파를 10억 번 해야 했을 것이다. 역전파 덕분에 거대한 신경망의 학습이 가능해졌다.</p>
+      <p>PyTorch 같은 도구는 이 과정을 자동으로 해 준다. 순전파를 하는 동안 계산 그래프를 기록해 두었다가, <code>backward()</code>를 부르면 기록을 거꾸로 따라가며 기울기를 채운다.</p>
+      <pre><code class="language-python">import torch
+x, t = torch.tensor(2.0), torch.tensor(3.0)
+w = torch.tensor(0.5, requires_grad=True)       # 기울기를 구할 가중치
+b = torch.tensor(0.0, requires_grad=True)
+
+loss = (w * x + b - t) ** 2                     # 순전파: 그래프가 기록된다
+loss.backward()                                 # 역전파: 연쇄법칙을 자동으로
+print(w.grad, b.grad)                           # tensor(-8.) tensor(-4.)  표와 같다
+
+with torch.no_grad():
+    w -= 0.05 * w.grad; b -= 0.05 * b.grad      # 경사하강 한 걸음
+print(w.item(), b.item())                       # 0.9 0.2</code></pre>
+
+      <h2>실제 학습에서 달라지는 것</h2>
+      <p>실제 학습은 위의 한 걸음과 원리가 같지만 세 가지가 다르다.</p>
+      <ul>
+        <li><strong>데이터를 묶음으로 본다.</strong> 예제 하나로 기울기를 구하면 그 예제에만 지나치게 끌려간다. 그래서 수십~수천 개 예제를 한 묶음(<em>배치</em>)으로 모아, 각 예제의 손실을 평균한 뒤 기울기를 구한다. 묶음을 바꿔 가며 걸음을 반복하고, 전체 데이터를 한 바퀴 다 보는 것을 <em>에폭</em>이라 한다.</li>
+        <li><strong>걸음 크기를 가중치마다 조절한다.</strong> 실제로는 \( w - \eta \cdot \text{기울기} \)를 그대로 쓰기보다, Adam(언어 모델에서는 AdamW) 같은 <em>옵티마이저</em>가 가중치마다 최근 기울기의 크기와 방향을 기억해 두고 걸음을 조절한다. 자주 크게 흔들리는 가중치는 조심스럽게, 꾸준히 한 방향으로 밀리는 가중치는 과감하게 움직인다.</li>
+        <li><strong>학습률을 시간에 따라 바꾼다.</strong> 처음에는 작게 시작해 키우고(워밍업), 학습이 진행되면 다시 줄인다. 처음 가중치는 무작위라 기울기가 들쑥날쑥하기 때문이다.</li>
+      </ul>
+      <p>파이토치 코드로는 보통 다음 세 줄이 학습의 전부다. <code>loss.backward()</code>가 위 표의 기울기 계산, <code>opt.step()</code>이 갱신이다.</p>
+      <pre><code class="language-python">opt = torch.optim.AdamW(model.parameters(), lr=3e-4)
+for x, t in loader:                    # 배치를 하나씩
+    loss = loss_fn(model(x), t)        # 순전파 + 손실
+    opt.zero_grad(); loss.backward()   # 이전 기울기 지우고, 역전파
+    opt.step()                         # 가중치 갱신</code></pre>
+      <div class="note"><b>핵심</b>수십억 개 가중치의 언어 모델도 이 세 줄에서 벗어나지 않는다. 바뀌는 것은 모델의 크기, 데이터, 그리고 손실을 어디에 거느냐뿐이다. 7 · 8편의 사전학습, 미세조정, 선호학습도 모두 "손실을 어떻게 정의하느냐"의 차이다.</div>
+
+      <h2>점검 질문</h2>
+      <p>먼저 답을 말로 해 본 뒤 펼쳐서 확인한다.</p>
+      <div class="qa"><details><summary><span>Q1</span>위 예제에서 한 걸음 더 가면 w, b, 손실은 얼마가 되는가?</summary><div><p>\( y = 2.0 \)이므로 \( \partial L/\partial y = 2(2-3) = -2 \), \( w \)의 기울기 −4, \( b \)의 기울기 −2. 갱신하면 \( w = 0.9 + 0.2 = 1.1 \), \( b = 0.2 + 0.1 = 0.3 \). 새 답은 \( 1.1 \times 2 + 0.3 = 2.5 \), 손실은 \( 0.25 \)다. 4 → 1 → 0.25로 매번 4분의 1이 된다.</p></div></details><details><summary><span>Q2</span>활성화 함수 없이 선형층 10개를 쌓은 모델은 선형층 1개짜리보다 표현력이 큰가?</summary><div><p>아니다. 선형 함수를 여러 번 합성해도 선형 함수 하나다(\( W_{10} \cdots W_2 W_1 \)은 행렬 하나). 가중치 수만 늘고 표현할 수 있는 함수의 종류는 같다.</p></div></details><details><summary><span>Q3</span>학습률을 너무 크게 하면 손실이 왜 커질 수 있는가?</summary><div><p>기울기는 "지금 위치에서의" 비탈만 알려 준다. 걸음이 너무 크면 골짜기 바닥을 지나쳐 반대편 비탈의 더 높은 곳에 떨어진다. 그림의 오른쪽처럼 이것이 반복되면 점점 멀어져 발산한다.</p></div></details><details><summary><span>Q4</span>입력 x가 0이면 w의 기울기는 얼마이고, 그 의미는?</summary><div><p>\( \partial L/\partial w = \partial L/\partial y \times x = 0 \)이다. 입력이 0이면 \( w \)를 어떻게 바꿔도 답이 변하지 않으므로, 이 예제는 \( w \)에 대해 가르쳐 줄 것이 없다. 기울기는 "그 가중치가 이번 답에 얼마나 관여했나"에 비례한다.</p></div></details></div>
+      <p>다음 편에서는 이 학습 방법을 그대로 써서 언어 모델을 만든다. 언어 모델은 의외로 단순한 분류기다.</p>
+
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/alm/02-asr.html"><span>이전</span><b>받아쓰기의 두 방식</b></a>
+    <a class="all" href="/blog/alm/">목차</a>
+    <a class="next" href="/blog/alm/04-language-model.html"><span>다음</span><b>언어 모델</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
