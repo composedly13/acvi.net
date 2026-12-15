@@ -171,3 +171,14 @@ body.blog main{padding-bottom:120px}
   .gnav,.toc,.pnav,.foot,.video,.lf{display:none}
   .abody{display:block}
 }
+
+/* 점검 질문: 펼쳐 보는 답 */
+.prose .qa{border-top:1px solid var(--line)}
+.prose .qa details{border-bottom:1px solid var(--line)}
+.prose .qa summary{display:flex;gap:16px;align-items:baseline;padding:18px 0;cursor:pointer;list-style:none;color:var(--text);line-height:1.6}
+.prose .qa summary::-webkit-details-marker{display:none}
+.prose .qa summary span{flex:none;font-family:var(--mono);font-size:12px;color:var(--cyan)}
+.prose .qa summary::after{content:"+";margin-left:auto;padding-left:16px;font-family:var(--mono);color:var(--dim)}
+.prose .qa details[open] summary::after{content:"–"}
+.prose .qa summary:hover{color:var(--cyan)}
+.prose .qa details > div{padding:0 0 22px 36px;color:var(--mist);font-size:16px}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>머리말 &amp; 목차 — 오디오 언어 모델 원리 머리말 — acvi</title>
+<meta name="description" content="오디오 언어 모델 원리 머리말 — 머리말 &amp; 목차, 소리를 듣고 답하는 AI, 7편 구성">
+<link rel="canonical" href="https://acvi.net/blog/alm/00-preface.html">
+<meta property="og:title" content="머리말 &amp; 목차 — 오디오 언어 모델 원리 머리말 — acvi">
+<meta property="og:description" content="오디오 언어 모델 원리 머리말 — 머리말 &amp; 목차, 소리를 듣고 답하는 AI, 7편 구성">
+<meta property="og:url" content="https://acvi.net/blog/alm/00-preface.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/alm/">오디오 언어 모델 원리</a><span aria-hidden="true">/</span><span aria-current="page">머리말</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">오디오 언어 모델 원리 · 머리말</p>
+    <h1>머리말 &amp; 목차</h1>
+    <p class="desc">소리를 듣고 답하는 AI, 7편 구성</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-15">2026.12.15</time></dd></div><div><dt>주제</dt><dd>연재 구성 · ALM의 부품</dd></div><div><dt>선행 지식</dt><dd>없음</dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+
+      <h2>소리를 듣고 답하는 AI</h2>
+      <p>휴대폰에 녹음 파일 하나를 올리고 이렇게 물어본다고 해 보자. "이 소리에서 무슨 일이 일어나고 있어?" 몇 초 뒤 답이 돌아온다. "유리가 깨지는 소리가 나고, 1초쯤 뒤에 개가 짖기 시작합니다. 실내이고, 멀리서 텔레비전 소리가 작게 들립니다."</p>
+      <p>이런 일을 하는 모델을 <em>오디오 언어 모델</em>(Audio Language Model, 줄여서 ALM)이라고 부른다. 글로 묻고 글로 답하는 ChatGPT 같은 언어 모델에 <strong>귀</strong>를 달아 준 모델이다. 받아쓰기만 하는 음성 인식과 달리, ALM은 말소리뿐 아니라 빗소리, 기계음, 음악까지 듣고 그에 대해 자유롭게 설명하거나 질문에 답한다. 더 나아가 글 대신 목소리로 대답하는 모델도 같은 뿌리에서 나왔다.</p>
+      <p>이 연재는 ALM이 <strong>안에서 실제로 무엇을 하는지</strong>를 처음부터 끝까지 따라간다. 마이크가 잡은 파형이 숫자의 줄이 되고, 그 줄이 언어 모델이 읽을 수 있는 모양으로 바뀌고, 다시 글이나 소리가 되어 나오기까지의 과정이다. 인공지능이나 신호처리를 미리 알 필요는 없다. 필요한 개념은 쓰이는 자리에서 처음부터 설명한다.</p>
+
+      <h2>ALM의 네 부품</h2>
+      <p>ALM은 하나의 거대한 덩어리처럼 보이지만, 뜯어 보면 역할이 분명한 부품 네 개로 이루어져 있다. 사람에 빗대면 귀, 귀와 머리를 잇는 신경, 머리, 그리고 입이다.</p>
+      <figure>
+        <div class="scr"><svg class="sch pfig-svg" viewBox="0 0 720 300" role="img" aria-label="오디오 언어 모델의 부품: 소리, 인코더, 어댑터, LLM, 글 답과 코덱을 거친 말 답"><path class="g-l" d="M0 0V300M40 0V300M80 0V300M120 0V300M160 0V300M200 0V300M240 0V300M280 0V300M320 0V300M360 0V300M400 0V300M440 0V300M480 0V300M520 0V300M560 0V300M600 0V300M640 0V300M680 0V300M720 0V300M0 0H720M0 40H720M0 80H720M0 120H720M0 160H720M0 200H720M0 240H720M0 280H720"/><path class="s-sig" d="M24.0 120.0L25.0 120.4L26.0 121.4L27.0 121.8L28.0 121.1L29.0 121.1L30.0 122.3L31.0 122.4L32.0 120.0L33.0 117.6L34.0 117.8L35.0 117.9L36.0 114.4L37.0 109.9L38.0 110.4L39.0 115.8L40.0 120.0L41.0 121.2L42.0 125.0L43.0 133.2L44.0 138.4L45.0 134.3L46.0 125.8L47.0 121.6L48.0 120.0L49.0 113.8L50.0 104.4L51.0 102.0L52.0 109.0L53.0 115.4L54.0 114.6L55.0 113.5L56.0 120.0L57.0 128.7L58.0 129.6L59.0 125.4L60.0 127.1L61.0 135.1L62.0 137.5L63.0 129.4L64.0 120.0L65.0 117.4L66.0 115.5L67.0 106.4L68.0 96.3L69.0 97.2L70.0 108.2L71.0 117.2L72.0 120.0L73.0 124.7L74.0 135.0L75.0 141.6L76.0 136.8L77.0 127.1L78.0 123.2L79.0 123.7L80.0 120.0L81.0 112.2L82.0 109.1L83.0 113.1L84.0 116.3L85.0 113.6L86.0 110.7L87.0 113.8L88.0 120.0L89.0 122.5L90.0 122.0L91.0 124.0L92.0 128.5L93.0 129.9L94.0 126.2L95.0 121.7L96.0 120.0L97.0 119.2L98.0 117.2L99.0 115.5L100.0 116.2L101.0 118.4L102.0 119.6L103.0 119.9L104.0 120.0"/><text class="t-mi" x="64" y="176" text-anchor="middle">소리</text><rect class="s-ax" x="136" y="92" width="128" height="56" rx="3"/><text class="t-tx" x="200" y="126" text-anchor="middle">인코더</text><text class="t-lb" x="200" y="172" text-anchor="middle">귀 · 4편</text><rect class="s-ax" x="296" y="92" width="128" height="56" rx="3"/><text class="t-tx" x="360" y="126" text-anchor="middle">어댑터</text><text class="t-lb" x="360" y="172" text-anchor="middle">다리 · 5편</text><rect class="s-sig" x="456" y="92" width="128" height="56" rx="3"/><text class="t-tx" x="520" y="126" text-anchor="middle">LLM</text><text class="t-lb" x="520" y="172" text-anchor="middle">머리 · 2·3편</text><path class="s-win" d="M110 120H134M128 115L134 120L128 125"/><path class="s-win" d="M266 120H294M288 115L294 120L288 125"/><path class="s-win" d="M426 120H454M448 115L454 120L448 125"/><path class="s-win" d="M586 120H622M616 115L622 120L616 125"/><text class="t-c" x="630" y="117">글 답</text><text class="t-lb" x="630" y="137">텍스트</text><path class="s-dash" d="M576 150V222H596"/><path class="s-win" d="M590 217L596 222L590 227"/><rect class="s-ax" x="598" y="200" width="80" height="44" rx="3"/><text class="t-tx" x="638" y="227" text-anchor="middle">코덱</text><text class="t-lb" x="638" y="266" text-anchor="middle">입 · 6편</text><path class="s-win" d="M680 222H692M686 217L692 222L686 227"/><text class="t-p" x="696" y="227">말</text></svg></div>
+        <figcaption>ALM의 부품. 인코더가 소리를 벡터 열로 바꾸고, 어댑터가 그 열을 LLM이 읽는 모양으로 맞추고, LLM이 답을 쓴다. 말로 답하려면 코덱이 필요하다</figcaption>
+      </figure>
+      <dl class="kv">
+        <dt>인코더 (귀)</dt><dd>소리를 짧은 구간마다 하나씩, 숫자 묶음(벡터)의 줄로 바꾼다. 무엇을 듣도록 학습했는지에 따라 담는 정보가 달라진다. 4편</dd>
+        <dt>어댑터 (다리)</dt><dd>인코더가 낸 벡터 열을 언어 모델이 읽는 단어 벡터와 같은 모양으로 바꾸고, 개수도 줄인다. ALM 설계의 핵심. 5편</dd>
+        <dt>LLM (머리)</dt><dd>대규모 언어 모델. 앞에 놓인 것을 읽고 다음 단어를 하나씩 쓴다. 구조는 2편, 학습 과정은 3편</dd>
+        <dt>코덱 (입)</dt><dd>소리를 유한한 "소리 단어"로 쪼개고 다시 소리로 되돌린다. 모델이 목소리로 답하려면 필요하다. 6편</dd>
+      </dl>
+      <p>마지막 7편에서 이 부품들을 조립해, 실제로 공개된 ALM들이 각 자리에 무엇을 썼는지 한 장의 표로 읽는 방법을 정리한다.</p>
+
+      <h2>읽는 순서</h2>
+      <p>1편은 출발점이다. 소리가 모델 입력이 되는 과정을 숫자로 따라가며, 이후 모든 편에서 쓰는 계산(소리 1초가 몇 개의 벡터가 되는가)을 익힌다. 2편과 3편은 언어 모델 자체를 다룬다. 이미 Transformer와 LLM 학습을 알고 있다면 건너뛰어도 되지만, 5편의 어댑터 설명이 두 편의 그림을 그대로 쓰므로 훑어보기를 권한다.</p>
+      <p>소리를 주파수로 나눠 보는 원리(스펙트로그램)는 이 연재에서 짧게만 다룬다. 자세한 유도는 <a href="/blog/dsp/">디지털 파형 주파수 분석 원리</a> 연재에 있다.</p>
+      <div class="note"><b>실습</b>각 편에는 직접 실행해 볼 수 있는 짧은 Python 코드가 있다. 2편에서 60줄짜리 미니 GPT를, 5편에서 작은 ALM을 직접 만들어 돌려 본다. 노트북 CPU로도 돌아가는 크기다.</div>
+
+      <h2>목차</h2>
+      <ol class="series-toc">
+<li><a href="/blog/alm/01-audio-input.html">소리에서 모델 입력까지</a></li><li>신경망 &amp; Transformer<small>준비 중</small></li><li>LLM 학습 3단계<small>준비 중</small></li><li>오디오 인코더<small>준비 중</small></li><li>오디오와 LLM의 연결<small>준비 중</small></li><li>이산 토큰 &amp; 뉴럴 코덱<small>준비 중</small></li><li>듣고 말하고 생각하는 모델<small>준비 중</small></li>
+      </ol>
+
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <span class="prev"></span>
+    <a class="all" href="/blog/alm/">목차</a>
+    <a class="next" href="/blog/alm/01-audio-input.html"><span>다음</span><b>소리에서 모델 입력까지</b></a>
+  </nav>
+
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
