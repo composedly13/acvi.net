@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>방이 만드는 소리 — 연재 — acvi</title>
+<meta name="description" content="acvi 연재 — 방이 만드는 소리: 잔향, 에코, 하울링. 방이 소리를 바꾸는 방식, 잔향·에코 제거·하울링·콘서트홀·리버브">
+<link rel="canonical" href="https://acvi.net/blog/room/">
+<meta property="og:title" content="방이 만드는 소리 — 연재 — acvi">
+<meta property="og:description" content="acvi 연재 — 방이 만드는 소리: 잔향, 에코, 하울링. 방이 소리를 바꾸는 방식, 잔향·에코 제거·하울링·콘서트홀·리버브">
+<meta property="og:url" content="https://acvi.net/blog/room/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><span aria-current="page">방이 만드는 소리</span></nav>
+
+  <section class="bhero">
+    <p class="kicker">연재 · 음향 신호처리 · 2026.12 —</p>
+    <h1>방이 만드는 소리</h1>
+    <p class="desc">잔향, 에코, 하울링</p>
+    <dl class="meta"><div><dt>구성</dt><dd>5편</dd></div><div><dt>그림</dt><dd>장편 영상 장면 · 시연 소리</dd></div><div><dt>선행 지식</dt><dd>없음 · 필요한 개념은 글 안에서</dd></div><div><dt>함께 보기</dt><dd><a href="/blog/dsp/">디지털 파형 주파수 분석 원리</a></dd></div></dl>
+  </section>
+
+  <section class="band" aria-labelledby="eps-h">
+    <div class="sh"><h2 id="eps-h"><span class="no" aria-hidden="true">01</span>목차</h2><p class="sh-r">1편부터</p></div>
+    <ol class="eps">
+      <li><a href="/blog/room/01-room"><span class="no">1편</span><span class="t"><b>빈 방에서 목소리가 울리는 이유</b><span>손뼉 한 번이 방을 도는 길 · 메아리와 잔향 · 꼬리의 길이: 잔향 시간 · 커튼은 높은 소리를 잘 빨아들인다</span></span><time datetime="2026-12-17">2026.12.17</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="/blog/room/02-echo"><span class="no">2편</span><span class="t"><b>영상 통화 에코를 지우는 방법</b><span>에코가 생기는 길 · 내 노트북 안에서 보면 · 스피커에서 마이크까지의 가짜 응답 · 가짜 응답을 고쳐 가는 과정</span></span><time datetime="2026-12-17">2026.12.17</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="/blog/room/03-howl"><span class="no">3편</span><span class="t"><b>노래방 하울링이 생기는 이유</b><span>노래방 소리가 지나는 길 · 한 바퀴 돌 때 커지는지 작아지는지 · 하울링이 한 높이에서만 나는 이유 · 마이크 방향과 하울링</span></span><time datetime="2026-12-17">2026.12.17</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="/blog/room/04-hall"><span class="no">4편</span><span class="t"><b>콘서트홀 소리를 설계하는 방법</b><span>좋은 잔향은 무엇을 듣느냐에 달렸다 · 세이빈과 잔향 시간 계산 · 가장 많이 빨아들이는 것: 관객 · 잔향 시간이 같아도 다른 소리</span></span><time datetime="2026-12-17">2026.12.17</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="/blog/room/05-reverb"><span class="no">5편</span><span class="t"><b>리버브로 방을 흉내 내는 방법</b><span>진짜 방을 쓰던 시절 · 숫자로 소리를 늦추기: 지연과 되먹임 · 고리 하나로는 부족한 이유 · 꼬리의 소리 빛깔 다듬기</span></span><time datetime="2026-12-17">2026.12.17</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

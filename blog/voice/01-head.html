@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>녹음한 내 목소리가 낯선 이유 — 목소리의 신호처리 1편 — acvi</title>
+<meta name="description" content="목소리의 신호처리 1편 — 녹음한 내 목소리가 낯선 이유. 목소리가 만들어지는 곳: 성대와 관 · 남의 귀와 마이크에 닿는 길 · 나에게만 있는 또 하나의 길: 뼈 · 두 목소리를 높이별로 나눠 보기">
+<link rel="canonical" href="https://acvi.net/blog/voice/01-head">
+<meta property="og:title" content="녹음한 내 목소리가 낯선 이유 — 목소리의 신호처리 1편 — acvi">
+<meta property="og:description" content="목소리의 신호처리 1편 — 녹음한 내 목소리가 낯선 이유. 목소리가 만들어지는 곳: 성대와 관 · 남의 귀와 마이크에 닿는 길 · 나에게만 있는 또 하나의 길: 뼈 · 두 목소리를 높이별로 나눠 보기">
+<meta property="og:url" content="https://acvi.net/blog/voice/01-head">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/voice/">목소리의 신호처리</a><span aria-hidden="true">/</span><span aria-current="page">1편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">목소리의 신호처리 · 1편</p>
+    <h1>녹음한 내 목소리가 낯선 이유</h1>
+    <p class="desc">목소리가 만들어지는 곳: 성대와 관 · 남의 귀와 마이크에 닿는 길 · 나에게만 있는 또 하나의 길: 뼈 · 두 목소리를 높이별로 나눠 보기</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>목소리가 만들어지는 곳: 성대와 관 · 남의 귀와 마이크에 닿는 길 · 나에게만 있는 또 하나의 길: 뼈 · 두 목소리를 높이별로 나눠 보기</dd></div><div><dt>선행 지식</dt><dd>없음</dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>내 목소리를 녹음해서 들어 보면, 낯선 사람 목소리처럼 들려요. 휴대폰 녹음 버튼을 누르고 몇 마디 한 뒤, 다시 틀어 본 거예요. 분명 내가 한 말인데, 어딘가 남의 목소리 같아요. 생각보다 가늘고, 가볍게 들려요. 내가 늘 듣던 목소리보다, 굵은 느낌이 빠져 있어요.</p>
+      <p>그런데 옆 사람은 평소 목소리랑 똑같다고 해요. 가족이나 친구에게 들려줘도, 원래 네 목소리 맞다고 해요. 어색하게 느끼는 사람은 목소리 주인인 나 하나뿐이에요. 녹음기가 고장 난 것도, 옆 사람 귀가 이상한 것도 아니에요. 이건 거의 모든 사람이 똑같이 겪는 일이에요. 이유는 소리가 귀까지 오는 길에 있어요.</p>
+      <figure>
+        <img src="/blog/voice/img/01-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="가족이나 친구에게 들려줘도, 원래 네 목소리 맞다고 해요.">
+        <figcaption>가족이나 친구에게 들려줘도, 원래 네 목소리 맞다고 해요.</figcaption>
+      </figure>
+      <p>오늘은 내 목소리가 내 귀에 어떻게 들어오는지 따라가 볼게요. 그 전에, 목소리가 어디서 만들어지는지부터 볼게요.</p>
+      <h2>목소리가 만들어지는 곳: 성대와 관</h2>
+      <p>목소리는 목 안의 성대에서 시작해요. 침을 삼킬 때 오르내리는 목 앞쪽 볼록한 곳, 그 안쪽이에요. 성대는 숨길 양옆에 붙은 얇은 막 두 장이에요. 숨만 쉴 때는 두 막이 양쪽으로 벌어져 있어요.</p>
+      <p>그래서 공기가 막힘 없이 드나들어요. 말을 하려고 하면, 두 막이 가운데로 모여 숨길을 닫아요. 숨을 내쉬며 말을 하면, 두 막이 빠르게 붙었다 떨어졌다 해요. 아래에서 숨이 밀고 올라오면, 닫힌 막이 잠깐 벌어져요. 공기가 조금 빠져나가면, 막은 다시 붙어요. 이게 아주 빠르게 되풀이되는 거예요.</p>
+      <p>그때마다 공기가 톡, 톡 끊겨 나가요. 이 짧은 공기 덩어리들이 줄줄이 이어져서 소리가 돼요. 남자 목소리는 1초에 백 번쯤, 여자 목소리는 이백 번쯤 떨려요. 1초에 백 번이면, 한 번 떨리는 데 100분의 1초가 걸려요. 너무 빨라서, 눈으로 보면 막이 흐릿하게 번져 보여요. 어린아이는 더 빨라서, 1초에 삼백 번쯤 떨리기도 해요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/01-01.m4a"></audio>
+        <figcaption>그때마다 공기가 톡, 톡 끊겨 나가요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/voice/img/01-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="남자 목소리는 1초에 백 번쯤, 여자 목소리는 이백 번쯤 떨려요.">
+        <figcaption>남자 목소리는 1초에 백 번쯤, 여자 목소리는 이백 번쯤 떨려요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/01-02.m4a"></audio>
+        <figcaption>남자 목소리는 1초에 백 번쯤, 여자 목소리는 이백 번쯤 떨려요.</figcaption>
+      </figure>
+      <p>이 떨림의 빠르기가 목소리의 높이예요. 빨리 떨리면 높은 소리, 천천히 떨리면 낮은 소리예요. 높은 음을 낼 때는, 성대가 팽팽해지면서 더 빨리 떨려요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/01-03.m4a"></audio>
+        <figcaption>빨리 떨리면 높은 소리, 천천히 떨리면 낮은 소리예요.</figcaption>
+      </figure>
+      <p>그런데 성대에서 막 나온 소리는 그냥 부르르 하는 버즈 소리에 가까워요. 성대 소리만 따로 들을 수 있다면, 말소리처럼 들리지 않아요. 이 버즈 소리 안에는 여러 높이의 소리가 함께 섞여 있어요. 백 번 떨리는 소리에는, 이백 번, 삼백 번짜리 소리도 들어 있어요. 그림의 막대 하나하나가, 그렇게 섞인 높이들이에요. 이 소리가 목과 입 안을 지나면서, 비로소 내 목소리가 돼요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/01-04.m4a"></audio>
+        <figcaption>백 번 떨리는 소리에는, 이백 번, 삼백 번짜리 소리도 들어 있어요.</figcaption>
+      </figure>
+      <p>그림에서 목부터 입까지 이어진 어두운 길이, 그 빈 공간이에요. 목과 입 안의 빈 공간은 관 같은 역할을 해요. 성대에서 입술까지, 구부러진 관을 쭉 펴서 그려 볼게요. 어른 남자라면, 길이가 17센티미터쯤 돼요. 관은 길이와 굵기에 따라, 잘 울리는 높이가 정해져 있어요. 관은 어떤 높이의 소리는 키우고, 어떤 높이는 줄여요.</p>
+      <p>잘 울리는 높이의 막대는 커지고, 나머지는 작아져요. 그래서 고르던 막대들 위에, 봉우리가 몇 개 생겨요. 입 모양을 바꾸면 관 모양이 바뀌고, 키우는 높이도 바뀌어요. 아 할 때는 입이 크게 벌어지고, 혀가 아래로 내려가요. 이 할 때는 혀가 앞쪽 위로 올라가서, 입 안이 좁아져요.</p>
+      <figure>
+        <img src="/blog/voice/img/01-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 고르던 막대들 위에, 봉우리가 몇 개 생겨요.">
+        <figcaption>그래서 고르던 막대들 위에, 봉우리가 몇 개 생겨요.</figcaption>
+      </figure>
+      <p>그래서 같은 높이로 아와 이를 말해도 다르게 들려요. 성대는 똑같이 떨리고, 관 모양만 바뀐 거예요. 목소리는 떨리는 성대와 모양을 바꾸는 관, 두 부분으로 볼 수 있어요. 성대는 소리의 높이를 정하고, 관은 소리의 색깔을 정해요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/01-05.m4a"></audio>
+        <figcaption>그래서 같은 높이로 아와 이를 말해도 다르게 들려요.</figcaption>
+      </figure>
+      <h2>남의 귀와 마이크에 닿는 길</h2>
+      <p>이제 이 목소리가 다른 사람 귀에 닿는 길을 볼게요. 먼저 옆 사람과 마이크에 닿는 길부터 볼게요. 소리는 입에서 나와 공기를 타고 퍼져요. 입 앞의 공기 알갱이가 밀렸다 당겨졌다 하며, 옆 알갱이를 밀어요. 알갱이가 날아가는 게 아니라, 떨림만 차례로 건너가는 거예요. 이 떨림은 1초에 340미터쯤 나아가요.</p>
+      <p>1미터 옆 사람에게는, 300분의 1초도 안 걸려 닿아요. 옆 사람 귀에는 공기를 지나온 소리만 들어가요. 공기 떨림은 귓구멍으로 들어가, 안쪽의 얇은 막을 흔들어요. 이 막이 고막이에요. 고막 너머, 달팽이처럼 말린 귀 안쪽이 떨림을 받아 뇌로 보내요. 소리를 듣는다는 건, 결국 귀 안쪽이 떨린다는 뜻이에요.</p>
+      <p>마이크도 마찬가지예요. 마이크 안에도 고막처럼 얇은 판이 하나 있어요. 공기가 떨리면, 이 판도 똑같이 떨려요. 마이크는 공기의 떨림을 받아 그대로 기록해요. 판의 떨림이 전기 신호로 바뀌어, 휴대폰에 저장되는 거예요. 녹음을 다시 틀면, 스피커가 그 떨림을 공기에 되살려요.</p>
+      <figure>
+        <img src="/blog/voice/img/01-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="마이크 안에도 고막처럼 얇은 판이 하나 있어요.">
+        <figcaption>마이크 안에도 고막처럼 얇은 판이 하나 있어요.</figcaption>
+      </figure>
+      <p>그래서 녹음한 목소리는 옆 사람이 듣는 목소리와 거의 같아요. 마이크도, 옆 사람 귀도, 공기로 온 소리만 받으니까요. 여기까지가 남이 듣는 내 목소리예요.</p>
+      <h2>나에게만 있는 또 하나의 길: 뼈</h2>
+      <p>그런데 나 자신에게는 길이 하나 더 있어요. 물론 내 입에서 나온 소리도, 공기를 타고 내 귀에 들어가요. 이 길은 옆 사람이 듣는 길과 같아요. 성대의 떨림이 목과 턱, 머리뼈를 타고 곧바로 귀 안쪽까지 전해져요. 공기로 나가지 않고, 몸속을 지나 바로 가는 길이에요. 이걸 뼈 전도라고 불러요.</p>
+      <p>말하는 동안, 머리 전체가 아주 조금씩 같이 떨리고 있는 거예요. 목에 손을 대고 아 소리를 내 보면, 손끝에 떨림이 느껴져요. 귀를 막고 말해 보면, 목소리가 머릿속에서 울리듯 크게 들려요. 귀를 막으면, 공기로 들어오던 소리는 줄어들어요.</p>
+      <figure>
+        <img src="/blog/voice/img/01-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="말하는 동안, 머리 전체가 아주 조금씩 같이 떨리고 있는 거예요.">
+        <figcaption>말하는 동안, 머리 전체가 아주 조금씩 같이 떨리고 있는 거예요.</figcaption>
+      </figure>
+      <p>그런데 뼈로 오는 길은 막히지 않아서, 그 소리가 또렷이 드러나요. 그게 뼈를 타고 온 소리예요. 귀를 막고 들리는 그 소리가, 평소에도 늘 섞여 있던 소리예요. 뼈는 낮은 떨림을 잘 전하고, 높은 떨림은 잘 못 전해요. 잘게 떨리는 높은 소리는, 뼈와 살을 지나며 금방 약해져요. 느리게 떨리는 낮은 소리는, 끝까지 살아남아 귀 안쪽에 닿아요.</p>
+      <p>그래서 뼈로 들어온 소리에는 낮은 소리가 많아요. 뼈 길은 낮은 소리를 골라서 보내는 셈이에요. 평소 내가 듣는 목소리는 공기로 온 소리에, 뼈로 온 낮은 소리가 더해진 거예요. 두 길로 온 소리는 귀 안쪽에서 하나로 섞여요.</p>
+      <figure>
+        <img src="/blog/voice/img/01-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="평소 내가 듣는 목소리는 공기로 온 소리에, 뼈로 온 낮은 소리가 더해진 거예요.">
+        <figcaption>평소 내가 듣는 목소리는 공기로 온 소리에, 뼈로 온 낮은 소리가 더해진 거예요.</figcaption>
+      </figure>
+      <p>그래서 나는 둘을 따로 구별하지 못하고, 한 목소리로 들어요. 그래서 내 귀에는 내 목소리가 더 굵고 묵직하게 들려요. 되짚어 보면, 남에게는 길이 하나, 나에게는 길이 두 개예요.</p>
+      <h2>두 목소리를 높이별로 나눠 보기</h2>
+      <p>두 목소리를 높이별로 나눠서 그려 볼게요. 앞에서 본 막대 그림처럼, 소리를 높이별로 늘어놓는 거예요. 가로는 소리의 높이, 세로는 그 높이의 소리가 얼마나 큰지예요. 왼쪽으로 갈수록 낮은 소리, 오른쪽으로 갈수록 높은 소리예요. 막대가 높을수록, 그 높이의 소리가 크다는 뜻이에요. 공기로 온 목소리는 이런 모양이에요.</p>
+      <p>이 모양이 마이크가 받는 모양이고, 옆 사람이 듣는 모양이에요. 가운데쯤 봉우리가 있고, 낮은 쪽은 그리 크지 않아요. 뼈로 온 소리를 더하면, 왼쪽 낮은 쪽이 불룩하게 올라가요. 오른쪽 높은 쪽은 거의 그대로예요. 이게 내 귀에 들리는 내 목소리 모양이에요. 녹음기는 이 불룩한 부분을 못 들어요.</p>
+      <p>마이크는 공기 떨림만 받으니까, 머리뼈 속 떨림은 닿지 않아요. 그래서 녹음에는 공기로 온 모양만 남아요. 그래서 녹음된 목소리는 낮은 쪽이 빠진, 가볍고 가는 소리가 돼요. 두 모양을 겹쳐 보면, 차이는 왼쪽 낮은 쪽에만 있어요. 평생 들어 온 내 목소리와 다르니, 낯설게 느껴지는 거예요. 나는 늘 듣던 불룩한 모양을, 내 목소리로 알고 있어요.</p>
+      <figure>
+        <img src="/blog/voice/img/01-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="마이크는 공기 떨림만 받으니까, 머리뼈 속 떨림은 닿지 않아요.">
+        <figcaption>마이크는 공기 떨림만 받으니까, 머리뼈 속 떨림은 닿지 않아요.</figcaption>
+      </figure>
+      <p>가족과 친구는 처음부터 녹음과 같은 모양을 들어 왔고요. 그래서 녹음을 듣고 어색한 사람은 나뿐인 거예요.</p>
+      <h2>녹음에 낮은 소리를 채워 보기</h2>
+      <p>이 차이는 반대로도 확인할 수 있어요. 녹음에서 빠진 낮은 쪽을, 거꾸로 채워 넣어 보는 거예요. 녹음한 목소리에서 낮은 소리를 조금 키워 주면, 내가 평소 듣던 목소리에 가까워져요. 완전히 똑같지는 않아도, 낯선 느낌이 꽤 줄어들어요. 이렇게 높이별로 소리의 크기를 바꾸는 장치를 이퀄라이저라고 불러요. 소리를 높이별로 몇 칸으로 나누고, 칸마다 크기 손잡이를 단 거예요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/01-06.m4a"></audio>
+        <figcaption>녹음한 목소리에서 낮은 소리를 조금 키워 주면</figcaption>
+      </figure>
+      <p>왼쪽 손잡이를 올리면 낮은 소리가, 오른쪽을 올리면 높은 소리가 커져요. 음악 앱에서 저음을 올리는 바로 그 기능이에요. 저음은 낮은 소리라는 뜻이에요. 방송이나 노래를 녹음할 때도, 목소리를 다듬으려고 이 장치를 늘 써요. 목소리가 가늘면 낮은 쪽을, 답답하면 높은 쪽을 올려요.</p>
+      <figure>
+        <img src="/blog/voice/img/01-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="왼쪽 손잡이를 올리면 낮은 소리가, 오른쪽을 올리면 높은 소리가 커져요.">
+        <figcaption>왼쪽 손잡이를 올리면 낮은 소리가, 오른쪽을 올리면 높은 소리가 커져요.</figcaption>
+      </figure>
+      <h2>남이 듣는 내 목소리</h2>
+      <p>다른 사람들이 듣는 내 목소리는 녹음된 쪽이에요. 남에게는 녹음된 목소리가, 늘 듣던 내 목소리예요. 내가 듣는 쪽은 나만 들을 수 있는 목소리예요. 이 목소리를 그대로 들어 본 사람은, 세상에 나 하나뿐이에요. 둘 다 같은 성대에서 나왔고, 귀에 닿는 길만 달라요. 어느 한쪽이 가짜인 게 아니라, 둘 다 진짜 내 목소리예요.</p>
+      <figure>
+        <img src="/blog/voice/img/01-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이 목소리를 그대로 들어 본 사람은, 세상에 나 하나뿐이에요.">
+        <figcaption>이 목소리를 그대로 들어 본 사람은, 세상에 나 하나뿐이에요.</figcaption>
+      </figure>
+      <h2>정리</h2>
+      <p>정리하면, 목소리는 성대의 떨림이 목과 입이라는 관을 지나며 만들어져요. 성대는 높이를 정하고, 관은 색깔을 정해요. 남에게는 공기로만, 나에게는 공기와 뼈로 함께 전해져요. 뼈는 낮은 소리를 잘 전해서, 내 귀에는 낮은 소리가 더해져요.</p>
+      <p>그래서 나는 내 목소리를 더 굵고 묵직하게 들어요. 뼈로 온 낮은 소리가 빠지면, 녹음된 목소리가 돼요. 그래서 녹음 속 내 목소리는, 가늘고 낯설게 들리는 거예요. 다음 편에서는 같은 높이로 말해도 아와 이가 다르게 들리는 이유를, 관 모양으로 자세히 볼게요.</p>
+      <figure>
+        <img src="/blog/voice/img/01-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 나는 내 목소리를 더 굵고 묵직하게 들어요.">
+        <figcaption>그래서 나는 내 목소리를 더 굵고 묵직하게 들어요.</figcaption>
+      </figure>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <span class="prev"></span>
+    <a class="all" href="/blog/voice/">목차</a>
+    <a class="next" href="/blog/voice/02-formant"><span>다음</span><b>아와 이가 다르게 들리는 이유</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>노래 한 소절로 곡을 찾는 방법 — 음악을 듣는 컴퓨터 4편 — acvi</title>
+<meta name="description" content="음악을 듣는 컴퓨터 4편 — 노래 한 소절로 곡을 찾는 방법. 지난 편 되짚기 · 통째로 겹쳐 보기의 한계 · 소리 그림에서 밝은 점 고르기 · 점 두 개로 만드는 지문">
+<link rel="canonical" href="https://acvi.net/blog/music/04-search">
+<meta property="og:title" content="노래 한 소절로 곡을 찾는 방법 — 음악을 듣는 컴퓨터 4편 — acvi">
+<meta property="og:description" content="음악을 듣는 컴퓨터 4편 — 노래 한 소절로 곡을 찾는 방법. 지난 편 되짚기 · 통째로 겹쳐 보기의 한계 · 소리 그림에서 밝은 점 고르기 · 점 두 개로 만드는 지문">
+<meta property="og:url" content="https://acvi.net/blog/music/04-search">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/music/">음악을 듣는 컴퓨터</a><span aria-hidden="true">/</span><span aria-current="page">4편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">음악을 듣는 컴퓨터 · 4편</p>
+    <h1>노래 한 소절로 곡을 찾는 방법</h1>
+    <p class="desc">지난 편 되짚기 · 통째로 겹쳐 보기의 한계 · 소리 그림에서 밝은 점 고르기 · 점 두 개로 만드는 지문</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>지난 편 되짚기 · 통째로 겹쳐 보기의 한계 · 소리 그림에서 밝은 점 고르기 · 점 두 개로 만드는 지문</dd></div><div><dt>앞 편</dt><dd><a href="/blog/music/03-beat">컴퓨터가 박자를 찾는 방법</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>카페에 앉아 있는데, 스피커에서 처음 듣는 노래가 흘러나와요. 마음에 드는데, 제목도 가수도 몰라요. 휴대폰에서 곡 찾기 앱을 켜고, 스피커 쪽으로 들어 올려요. 앱은 몇 초 동안 주변 소리를 들어요. 그 사이에도 옆자리 사람들은 이야기를 나누고, 컵 부딪히는 소리도 나요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/04-01.m4a"></audio>
+        <figcaption>카페에 앉아 있는데, 스피커에서 처음 듣는 노래가 흘러나와요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/04-02.m4a"></audio>
+        <figcaption>앱은 몇 초 동안 주변 소리를 들어요.</figcaption>
+      </figure>
+      <p>그런데 잠시 뒤, 화면에 곡 제목이 떠요. 노래 전체가 아니라, 한 소절 남짓만 듣고 찾아낸 거예요. 앱이 가진 곡 목록은 아주 길어요. 그 긴 목록에서, 시끄러운 카페 소리 몇 초와 맞는 곡을 골라낸 거예요. 오늘은 노래 한 소절로 곡을 찾는 방법을 볼게요.</p>
+      <figure>
+        <img src="/blog/music/img/04-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그런데 잠시 뒤, 화면에 곡 제목이 떠요.">
+        <figcaption>그런데 잠시 뒤, 화면에 곡 제목이 떠요.</figcaption>
+      </figure>
+      <h2>지난 편 되짚기</h2>
+      <p>먼저 지난 편들을 짧게 되짚을게요. 소리는 공기의 떨림이고, 그 떨림은 같은 모양을 되풀이해요. 1초에 되풀이되는 횟수를 진동수라고 하고, 이게 음 높이를 정해요. 지난 편에서는 박자를 찾으면서, 소리 그림 하나를 썼어요. 소리를 짧은 조각으로 잘라서, 조각마다 들어 있는 높이를 세로로 칠한 그림이에요. 가로는 시간, 세로는 높이, 밝기는 그 높이의 세기예요.</p>
+      <p>밝은 곳일수록, 그 순간 그 높이의 떨림이 세게 들어 있다는 뜻이에요. 이 그림을 스펙트로그램이라고 하는데, 여기서는 소리 그림이라고 부를게요. 그때는 이 그림에서, 새로 밝아지는 순간을 찾았고요. 노래 한 곡을 소리 그림으로 그리면, 밝은 무늬가 빽빽하게 이어져요. 목소리와 기타는 가운데쯤에, 가로로 길게 줄을 남겨요. 큰북은 아래쪽에, 하이햇은 위쪽에 짧은 자국을 남기고요.</p>
+      <figure>
+        <img src="/blog/music/img/04-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그때는 이 그림에서, 새로 밝아지는 순간을 찾았고요.">
+        <figcaption>그때는 이 그림에서, 새로 밝아지는 순간을 찾았고요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/04-03.m4a"></audio>
+        <figcaption>노래 한 곡을 소리 그림으로 그리면, 밝은 무늬가 빽빽하게 이어져요.</figcaption>
+      </figure>
+      <p>오늘은 이 그림 위에서 곡을 찾을 거예요.</p>
+      <h2>통째로 겹쳐 보기의 한계</h2>
+      <p>가장 쉬운 방법부터 생각해 볼게요. 들은 소리를, 목록에 있는 곡들과 하나하나 통째로 겹쳐 보는 거예요. 첫 편에서 소리를 복사해 밀어 겹쳐 본 것과 비슷해요.</p>
+      <p>그런데 이 방법에는 문제가 세 가지 있어요. 첫째, 앱은 들은 소리가 곡의 어디쯤인지 몰라요. 들은 몇 초가 곡의 처음일 수도, 중간이나 끝일 수도 있어요.</p>
+      <p>그러면 곡마다 모든 자리에 대 봐야 해서, 비교할 일이 아주 많아져요. 곡이 3분이고 0.01초 간격으로 대 보면, 한 곡에만 1만 8천 자리예요. 둘째, 카페 소리에는 노래만 있지 않아요. 말소리와 그릇 소리가 섞이면, 떨림 모양이 원래 곡과 크게 달라져요. 스피커와 방의 울림도, 모양을 조금씩 바꾸고요. 떨림 모양을 그대로 겹쳐 보면, 이런 차이 때문에 잘 맞지 않아요.</p>
+      <figure>
+        <img src="/blog/music/img/04-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="떨림 모양을 그대로 겹쳐 보면, 이런 차이 때문에 잘 맞지 않아요.">
+        <figcaption>떨림 모양을 그대로 겹쳐 보면, 이런 차이 때문에 잘 맞지 않아요.</figcaption>
+      </figure>
+      <p>셋째, 곡 목록이 너무 길어요. 곡 하나하나를 통째로 겹쳐 보면, 답을 얻기까지 한참 걸려요. 그래서 곡 전체 대신, 곡을 대표하는 작은 표시만 남겨서 비교해요. 사람의 지문처럼, 작지만 그 곡에만 있는 표시예요. 이 표시를 소리 지문이라고 불러요. 좋은 지문은 잡음이 섞여도 그대로 남고, 곡마다 달라야 해요.</p>
+      <h2>소리 그림에서 밝은 점 고르기</h2>
+      <p>지문을 만들려면, 먼저 소리 그림에서 가장 밝은 점만 골라요. 그림을 작은 동네 여러 개로 나눴다고 생각해 볼게요. 동네마다, 주변 어느 곳보다 밝은 점 하나를 찾아요. 산으로 치면, 그 동네에서 가장 높은 봉우리예요. 목소리 줄에서도, 북 자국에서도 봉우리가 하나씩 뽑혀요. 봉우리만 남기고, 나머지는 모두 지워요.</p>
+      <p>그러면 빽빽하던 무늬가, 흩어진 점 몇 개로 바뀌어요. 밤하늘의 별자리처럼 보여서, 이 점 그림을 별자리 지도라고도 불러요. 점 하나는, 언제 어떤 높이가 세게 울렸는지를 뜻해요. 점 하나가 별 하나, 점들이 모인 모양이 그 곡의 별자리예요. 점은 곡 전체에 걸쳐 고르게 흩어지도록 골라요. 조용한 부분에서도, 시끄러운 부분에서도 1초에 몇 개씩은 남게 하는 거예요.</p>
+      <figure>
+        <img src="/blog/music/img/04-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그러면 빽빽하던 무늬가, 흩어진 점 몇 개로 바뀌어요.">
+        <figcaption>그러면 빽빽하던 무늬가, 흩어진 점 몇 개로 바뀌어요.</figcaption>
+      </figure>
+      <p>그래야 곡의 어느 몇 초를 들어도, 그 안에 점이 있어요. 밝은 점을 고르는 데는 이유가 있어요. 가장 밝은 점은, 잡음이 조금 섞여도 여전히 그 동네에서 가장 밝아요. 소리가 전체로 커지거나 작아져도, 가장 밝은 자리는 그대로고요.</p>
+      <p>그래서 점의 자리, 곧 시간과 높이만 적어 두면 돼요. 밝기 숫자는 버리고, 자리만 남기는 거예요. 같은 곡을 카페에서 녹음해서 점을 골라 볼게요. 원래 곡의 점들이, 꽤 많이 같은 자리에 다시 나타나요. 잡음 때문에 몇 개는 사라지고, 엉뚱한 점이 몇 개 새로 생기기도 해요. 그래도 같은 자리에 남은 점이 많아요.</p>
+      <figure>
+        <img src="/blog/music/img/04-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="밝기 숫자는 버리고, 자리만 남기는 거예요.">
+        <figcaption>밝기 숫자는 버리고, 자리만 남기는 거예요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/04-04.m4a"></audio>
+        <figcaption>밝기 숫자는 버리고, 자리만 남기는 거예요.</figcaption>
+      </figure>
+      <h2>점 두 개로 만드는 지문</h2>
+      <p>이제 이 점들로 지문을 만들어요. 점 하나만으로는 지문이 되기 어려워요. 어떤 높이가 세게 울리는 일은, 수많은 곡에서 흔하게 일어나거든요.</p>
+      <p>예를 들어 440헤르츠 라 음 자리의 점은, 셀 수 없이 많은 곡에 있어요. 그래서 점 두 개를 짝지어요. 점 하나를 기준으로 정하고, 바로 뒤쪽의 작은 구역을 봐요. 그 구역 안에 있는 점들과, 하나씩 짝을 지어요. 기준 점 하나에서, 짝이 몇 개씩 생겨요. 짝마다 숫자 세 개를 적어요.</p>
+      <p>첫 점의 높이, 둘째 점의 높이, 그리고 두 점 사이의 시간 차예요. 예를 들면 440헤르츠, 660헤르츠, 0.3초 같은 묶음이에요. 이 숫자 세 개 묶음이, 지문 하나예요. 기준 점이 곡의 몇 초에 있는지도, 따로 함께 적어 둬요. 짝을 지으면, 훨씬 드문 표시가 돼요. 높이를 100칸으로 나눴다고 하면, 점 하나는 100가지뿐이에요.</p>
+      <figure>
+        <img src="/blog/music/img/04-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="짝을 지으면, 훨씬 드문 표시가 돼요.">
+        <figcaption>짝을 지으면, 훨씬 드문 표시가 돼요.</figcaption>
+      </figure>
+      <p>짝은 높이 100가지, 또 100가지, 시간 차 50가지를 곱해서 50만 가지예요. 가짓수가 많을수록, 다른 곡에서 우연히 같은 지문이 나올 일이 줄어요. 시간 차를 쓰는 데도 이유가 있어요. 곡의 10초에서 들었든 30초에서 들었든, 두 점 사이는 똑같이 0.3초예요.</p>
+      <p>그래서 노래를 처음부터 듣지 않아도, 같은 지문이 나와요. 점마다 짝을 여러 개 지으니까, 몇 초만 들어도 지문이 많이 나오고요.</p>
+      <h2>목록에서 지문 맞춰 보기</h2>
+      <p>앱은 미리, 목록의 모든 곡에 같은 일을 해 둬요. 곡마다 소리 그림을 그리고, 점을 골라, 지문을 만들어요. 지문마다, 어느 곡의 몇 초에서 나왔는지도 같이 적어요. 이 지문들을, 사전처럼 차례대로 정리해서 큰 목록을 만들어요. 사전에서 낱말을 찾을 때, 첫 장부터 다 읽지는 않아요. 차례를 따라가면, 그 낱말이 있는 쪽으로 바로 가요.</p>
+      <p>지문 목록도 같아서, 숫자 세 개로 바로 그 칸을 찾아가요. 그 칸에는, 같은 지문을 가진 곡과 그 시각이 적혀 있어요. 그래서 목록이 아무리 길어도, 찾는 시간은 크게 늘지 않아요. 카페에서 들은 몇 초에서도 지문을 만들어서, 하나씩 목록에서 찾아요. 맞는 지문이 여러 곡에서 나와요. 진짜 곡도 있지만, 우연히 같은 지문을 가진 다른 곡도 섞여 있어요.</p>
+      <figure>
+        <img src="/blog/music/img/04-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="카페에서 들은 몇 초에서도 지문을 만들어서, 하나씩 목록에서 찾아요.">
+        <figcaption>카페에서 들은 몇 초에서도 지문을 만들어서, 하나씩 목록에서 찾아요.</figcaption>
+      </figure>
+      <p>그래서 맞은 개수만 세면, 헷갈릴 수 있어요. 여기서 시간을 한 번 더 확인해요. 들은 소리의 2초 자리 지문이, 어떤 곡의 72초 자리에서 나왔다고 해 볼게요. 72 빼기 2는 70, 들은 소리가 곡의 70초쯤부터 시작했다는 뜻이에요. 진짜 곡이라면, 다른 지문들도 모두 이 70초에 들어맞아요. 들은 소리의 5초 자리 지문은, 그 곡의 75초 자리에서 나오는 식이에요.</p>
+      <p>우연히 맞은 지문은, 이 차이가 제각각이에요. 어떤 건 12초, 어떤 건 130초처럼 흩어져요. 곡마다, 차이 값별로 몇 개가 맞았는지 막대를 쌓아 봐요. 진짜 곡은, 한 차이 값에 막대가 높이 솟아요. 다른 곡들은, 낮은 막대가 여기저기 흩어져 있고요.</p>
+      <p>그래서 맞은 개수가 아니라, 한 값에 모인 개수로 곡을 골라요. 같은 내용을 점 그림으로도 볼 수 있어요. 가로에 들은 소리의 시각, 세로에 곡의 시각을 놓고, 맞은 지문마다 점을 찍어요. 진짜 곡이면, 점들이 비스듬한 곧은 줄 하나 위에 모여요. 우연히 맞은 점들은, 줄 없이 여기저기 흩어지고요. 앱은 이 줄이 가장 뚜렷한 곡을 골라서, 제목을 띄워요.</p>
+      <figure>
+        <img src="/blog/music/img/04-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="같은 내용을 점 그림으로도 볼 수 있어요.">
+        <figcaption>같은 내용을 점 그림으로도 볼 수 있어요.</figcaption>
+      </figure>
+      <p>줄의 자리를 보면, 곡의 몇 초부터 들었는지도 알 수 있어요.</p>
+      <h2>잡음에 강한 이유</h2>
+      <p>이 방법이 잡음에 강한 이유를 정리해 볼게요. 들어 보면, 노래 위에 말소리와 그릇 소리가 섞여 있어요. 말소리와 그릇 소리는, 노래와 다른 자리에 점을 만들어요. 그런 점으로 만든 지문은, 목록에서 맞는 곡이 거의 없어요. 맞더라도 시간 차이가 제각각이라, 한 줄로 모이지 않아요. 노래의 밝은 점 일부가, 말소리에 가려도 괜찮아요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/04-05.m4a"></audio>
+        <figcaption>들어 보면, 노래 위에 말소리와 그릇 소리가 섞여 있어요.</figcaption>
+      </figure>
+      <p>지문이 아주 많이 나오니까, 그중 일부만 맞아도 줄이 드러나요. 그래서 시끄러운 카페에서도, 몇 초면 곡을 찾을 수 있어요. 다만 소리가 너무 작거나 잡음이 훨씬 크면, 남는 점이 모자라서 못 찾기도 해요.</p>
+      <figure>
+        <img src="/blog/music/img/04-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="지문이 아주 많이 나오니까, 그중 일부만 맞아도 줄이 드러나요.">
+        <figcaption>지문이 아주 많이 나오니까, 그중 일부만 맞아도 줄이 드러나요.</figcaption>
+      </figure>
+      <p>그런데 콧노래를 불러서 찾으면, 이 방법은 잘 안 돼요. 같은 곡이어도, 콧노래는 원래 녹음과 전혀 다른 소리예요. 들어 보면, 가락은 같아도 악기 소리가 하나도 없어요. 음 높이도 원곡보다 낮거나 높을 수 있고, 빠르기도 조금씩 달라요. 목소리의 배음도, 원곡 가수와 달라요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/04-06.m4a"></audio>
+        <figcaption>들어 보면, 가락은 같아도 악기 소리가 하나도 없어요.</figcaption>
+      </figure>
+      <p>그러면 소리 그림의 밝은 점이, 원곡과 다른 자리에 생겨요. 지문이 거의 맞지 않아서, 곡을 찾지 못해요. 이 방법은 똑같은 녹음을 찾는 데 맞춰져 있거든요. 콧노래로 찾을 때는, 다른 방식이 필요해요. 정확한 음 높이 대신, 가락이 올라가고 내려가는 모양을 비교하는 방법이에요. 낮게 시작하든 높게 시작하든, 올라가고 내려가는 모양은 같으니까요.</p>
+      <figure>
+        <img src="/blog/music/img/04-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="콧노래로 찾을 때는, 다른 방식이 필요해요.">
+        <figcaption>콧노래로 찾을 때는, 다른 방식이 필요해요.</figcaption>
+      </figure>
+      <p>빠르기가 달라도 맞출 수 있게, 늘이고 줄여 가며 비교해요. 그래서 콧노래 찾기는, 오늘 본 지문 찾기와 따로 만들어요.</p>
+      <h2>정리</h2>
+      <p>정리하면, 곡 찾기 앱은 먼저 들은 소리를 소리 그림으로 그려요. 그림에서 가장 밝은 점만 남겨서, 별자리 같은 점 지도를 만들어요. 점 두 개를 짝지어, 높이 두 개와 시간 차로 지문을 만들어요. 미리 만든 큰 지문 목록에서, 같은 지문을 찾아요. 시간 차이가 한 값으로 모이는 곡이, 찾던 곡이에요. 다음에 카페에서 곡 찾기 앱을 켜면, 그 안에서 별자리를 맞춰 보고 있다는 걸 떠올려 보세요.</p>
+      <figure>
+        <img src="/blog/music/img/04-11.webp" width="1440" height="810" loading="lazy" decoding="async" alt="시간 차이가 한 값으로 모이는 곡이, 찾던 곡이에요.">
+        <figcaption>시간 차이가 한 값으로 모이는 곡이, 찾던 곡이에요.</figcaption>
+      </figure>
+      <p>다음 편에서는 노래에서 목소리만 떼어 내는 방법을 볼게요.</p>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/music/03-beat"><span>이전</span><b>컴퓨터가 박자를 찾는 방법</b></a>
+    <a class="all" href="/blog/music/">목차</a>
+    <a class="next" href="/blog/music/05-separate"><span>다음</span><b>노래에서 목소리만 떼어 내는 방법</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

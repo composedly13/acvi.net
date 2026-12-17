@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>콘서트홀 소리를 설계하는 방법 — 방이 만드는 소리 4편 — acvi</title>
+<meta name="description" content="방이 만드는 소리 4편 — 콘서트홀 소리를 설계하는 방법. 좋은 잔향은 무엇을 듣느냐에 달렸다 · 세이빈과 잔향 시간 계산 · 가장 많이 빨아들이는 것: 관객 · 잔향 시간이 같아도 다른 소리">
+<link rel="canonical" href="https://acvi.net/blog/room/04-hall">
+<meta property="og:title" content="콘서트홀 소리를 설계하는 방법 — 방이 만드는 소리 4편 — acvi">
+<meta property="og:description" content="방이 만드는 소리 4편 — 콘서트홀 소리를 설계하는 방법. 좋은 잔향은 무엇을 듣느냐에 달렸다 · 세이빈과 잔향 시간 계산 · 가장 많이 빨아들이는 것: 관객 · 잔향 시간이 같아도 다른 소리">
+<meta property="og:url" content="https://acvi.net/blog/room/04-hall">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/room/">방이 만드는 소리</a><span aria-hidden="true">/</span><span aria-current="page">4편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">방이 만드는 소리 · 4편</p>
+    <h1>콘서트홀 소리를 설계하는 방법</h1>
+    <p class="desc">좋은 잔향은 무엇을 듣느냐에 달렸다 · 세이빈과 잔향 시간 계산 · 가장 많이 빨아들이는 것: 관객 · 잔향 시간이 같아도 다른 소리</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>좋은 잔향은 무엇을 듣느냐에 달렸다 · 세이빈과 잔향 시간 계산 · 가장 많이 빨아들이는 것: 관객 · 잔향 시간이 같아도 다른 소리</dd></div><div><dt>앞 편</dt><dd><a href="/blog/room/03-howl">노래방 하울링이 생기는 이유</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>공연장에 들어가 자리에 앉으면, 무대가 꽤 멀리 있어요. 그런데 연주가 시작되면, 소리가 객석 끝까지 넉넉하게 와서 몸을 감싸듯이 들려요. 클래식 공연에서는 보통, 무대에 마이크도 커다란 스피커도 없어요. 같은 연주를 넓은 체육관에서 들으면, 소리가 웅웅 뭉개져요. 작은 연습실에서 들으면, 메마르고 얇게 들리고요. 소리를 객석까지 잘 실어 나르는 건, 공연장이라는 방 자체예요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/04-01.m4a"></audio>
+        <figcaption>같은 연주를 넓은 체육관에서 들으면, 소리가 웅웅 뭉개져요.</figcaption>
+      </figure>
+      <p>그래서 콘서트홀은, 짓기 전에 소리부터 설계해요. 오늘은 콘서트홀의 소리를 어떻게 설계하는지 볼게요. 그 전에, 앞 편들 내용을 잠깐 되짚어 볼게요. 방에서 손뼉을 치면, 소리가 벽에 부딪혀 여러 길로, 늦게, 작게 돌아와요. 그 반사가 촘촘히 쌓여 길게 끌리는 꼬리, 이걸 잔향이라고 했어요. 세기가 백만분의 일로 줄기까지 걸리는 시간은, 잔향 시간이라고 했고요.</p>
+      <figure>
+        <img src="/blog/room/img/04-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="오늘은 콘서트홀의 소리를 어떻게 설계하는지 볼게요.">
+        <figcaption>오늘은 콘서트홀의 소리를 어떻게 설계하는지 볼게요.</figcaption>
+      </figure>
+      <p>지난 두 편에서는, 기계가 에코를 지우는 법과 하울링을 봤어요. 오늘은 기계 없이, 방의 크기와 모양과 재료만으로 소리를 다듬는 이야기예요.</p>
+      <h2>좋은 잔향은 무엇을 듣느냐에 달렸다</h2>
+      <p>먼저, 어떤 잔향이 좋은지부터 정해야 해요. 1편에서 본 것처럼, 좋은 잔향 길이는 그 방에서 무엇을 듣느냐에 따라 달라요. 말은 짧은 글자 소리가 빠르게 이어진 거예요. 꼬리가 길면, 앞 글자의 꼬리가 뒤 글자를 덮어요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/04-02.m4a"></audio>
+        <figcaption>꼬리가 길면, 앞 글자의 꼬리가 뒤 글자를 덮어요.</figcaption>
+      </figure>
+      <p>그래서 강의실은, 잔향 시간을 1초가 안 되게 맞춰요. 음악은 앞 음의 꼬리가 다음 음 밑에 깔려야, 음들이 부드럽게 이어져요. 그래서 오케스트라를 위한 콘서트홀은, 잔향 시간을 2초 안팎으로 맞춰요. 노래 가사를 알아들어야 하는 오페라 극장은, 그 사이쯤으로 맞추고요. 돌로 지은 커다란 성당은, 잔향이 몇 초 넘게 이어지기도 해요. 잔향이 너무 길면, 빠른 악절의 음들이 서로 뭉개져요.</p>
+      <figure>
+        <img src="/blog/room/img/04-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="돌로 지은 커다란 성당은, 잔향이 몇 초 넘게 이어지기도 해요.">
+        <figcaption>돌로 지은 커다란 성당은, 잔향이 몇 초 넘게 이어지기도 해요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/04-03.m4a"></audio>
+        <figcaption>잔향이 너무 길면, 빠른 악절의 음들이 서로 뭉개져요.</figcaption>
+      </figure>
+      <p>너무 짧으면, 1편에서 들은 것처럼 악기 소리가 메마르게 들리고요. 이 목표를 맞추려면, 잔향 시간이 무엇으로 정해지는지 알아야 해요. 방이 클수록 꼬리가 길고, 소리를 빨아들이는 물건이 많을수록 꼬리가 짧아요. 방이 크면 벽에 덜 자주 부딪혀서, 소리가 더 천천히 줄어요.</p>
+      <h2>세이빈과 잔향 시간 계산</h2>
+      <p>1890년대에, 미국 하버드 대학에 새 강의실이 하나 지어졌어요. 그런데 소리가 너무 울려서, 강의를 알아듣기 어려웠어요. 젊은 물리학자 세이빈이, 이 문제를 맡았어요. 세이빈은 조용한 밤에, 오르간 파이프 소리를 울리다가 뚝 끊었어요. 그리고 남은 소리가 들리지 않게 될 때까지, 걸린 시간을 쟀어요. 근처 극장에서 의자 방석을 빌려 와서, 강의실에 조금씩 늘려 가며 다시 쟀어요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/04-04.m4a"></audio>
+        <figcaption>그런데 소리가 너무 울려서, 강의를 알아듣기 어려웠어요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/04-05.m4a"></audio>
+        <figcaption>세이빈은 조용한 밤에, 오르간 파이프 소리를 울리다가 뚝 끊었어요.</figcaption>
+      </figure>
+      <p>방석이 늘수록, 소리가 남는 시간은 규칙적으로 줄었어요. 이렇게 찾은 세이빈 공식으로, 잔향 시간은 0.16 곱하기 부피, 나누기 흡음량이에요. 부피는 방 안 공기의 양으로, 가로 곱하기 세로 곱하기 높이예요. 흡음량은, 방 안의 모든 면이 소리를 얼마나 빨아들이는지 다 더한 값이에요. 세이빈은 이걸, 활짝 열린 창문으로 바꿔서 생각했어요. 열린 창문으로 나간 소리는 돌아오지 않으니, 소리를 다 빨아들이는 셈이에요.</p>
+      <figure>
+        <img src="/blog/room/img/04-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이렇게 찾은 세이빈 공식으로, 잔향 시간은 0.16 곱하기 부피, 나누기 흡음량이에요.">
+        <figcaption>이렇게 찾은 세이빈 공식으로, 잔향 시간은 0.16 곱하기 부피, 나누기 흡음량이에요.</figcaption>
+      </figure>
+      <p>벽 100제곱미터가 소리를 절반만 빨아들이면, 열린 창문 50제곱미터와 같다고 쳐요. 이렇게 바꾼 창문 넓이를, 모든 면에서 다 더한 게 흡음량이에요. 식을 말로 하면, 부피가 크면 길어지고 흡음이 많으면 짧아진다는 거예요. 쉬운 숫자로 계산해 볼게요. 가로, 세로, 높이가 모두 10미터인 방이 있어요. 부피는 10 곱하기 10 곱하기 10, 1000세제곱미터예요.</p>
+      <p>흡음량은 80제곱미터라고 해 볼게요. 0.16 곱하기 1000은 160, 이걸 80으로 나누면 2초예요. 이번에는 커튼을 더 달아서, 흡음량을 160으로 두 배 늘려 볼게요. 160 나누기 160, 잔향 시간이 1초로 절반이 돼요. 흡음은 80 그대로 두고 부피만 두 배로 늘리면, 4초가 되고요. 실제 콘서트홀은, 부피가 2만 세제곱미터쯤 되기도 해요.</p>
+      <figure>
+        <img src="/blog/room/img/04-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이번에는 커튼을 더 달아서, 흡음량을 160으로 두 배 늘려 볼게요.">
+        <figcaption>이번에는 커튼을 더 달아서, 흡음량을 160으로 두 배 늘려 볼게요.</figcaption>
+      </figure>
+      <p>2초를 얻으려면, 흡음량은 0.16 곱하기 2만 나누기 2, 1600제곱미터면 돼요. 세이빈은 이 생각으로, 1900년에 문을 연 보스턴 심포니홀의 소리를 설계했어요.</p>
+      <h2>가장 많이 빨아들이는 것: 관객</h2>
+      <p>콘서트홀에서 소리를 가장 많이 빨아들이는 건, 벽이 아니에요. 객석에 앉은 사람들이에요. 옷과 머리카락, 몸은 부드러워서, 부딪힌 소리를 꽤 많이 빨아들여요.</p>
+      <p>그래서 같은 홀도, 객석이 비었을 때와 꽉 찼을 때 잔향이 달라요. 아까 그 2만 세제곱미터 홀을 다시 볼게요. 의자가 딱딱한 나무라서, 텅 빈 홀의 흡음량이 800이라고 해 볼게요. 0.16 곱하기 2만 나누기 800, 잔향은 4초예요. 여기에 관객 2000명이 앉아서, 흡음량이 800 늘었다고 해 볼게요. 흡음량이 1600이 되니, 잔향은 2초로 줄어요.</p>
+      <p>빈 홀에서 연습할 때와 공연할 때, 소리가 크게 달라지는 거예요. 그래서 요즘 콘서트홀 의자는, 천을 씌우고 속을 푹신하게 채워요. 빈 의자 하나가, 사람이 앉은 의자와 비슷하게 소리를 빨아들이도록요.</p>
+      <figure>
+        <img src="/blog/room/img/04-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="빈 의자 하나가, 사람이 앉은 의자와 비슷하게 소리를 빨아들이도록요.">
+        <figcaption>빈 의자 하나가, 사람이 앉은 의자와 비슷하게 소리를 빨아들이도록요.</figcaption>
+      </figure>
+      <p>그러면 객석이 차든 비든, 잔향이 크게 달라지지 않아요. 객석을 늘리면, 흡음량도 함께 늘어서 잔향이 짧아져요. 그래서 좌석이 많은 홀일수록, 부피를 더 크게 키워야 해요. 콘서트홀 천장이 아주 높은 데에는, 이런 까닭도 있어요. 그렇다고 홀을 끝없이 키울 수는 없어요. 무대에서 멀어질수록, 악기 소리가 약해지고 반사도 늦게 와요.</p>
+      <p>그래서 많은 콘서트홀이, 2천 석 안팎으로 지어져요.</p>
+      <h2>잔향 시간이 같아도 다른 소리</h2>
+      <p>잔향 시간이 똑같은 두 홀도, 소리가 꽤 다르게 들릴 수 있어요. 차이는, 소리가 객석에 도착하는 순서와 방향에 있어요. 객석의 한 자리에서, 소리가 오는 길을 따라가 볼게요. 가장 먼저, 무대에서 곧장 오는 직접음이 와요. 바로 뒤이어, 벽이나 천장에 한 번 튕긴 첫 반사들이 와요. 그다음에 수많은 반사가 쌓인 잔향 꼬리가 따라오고요.</p>
+      <p>직접음 뒤 0.08초쯤 안에 온 반사는, 귀가 직접음과 하나로 묶어서 들어요. 그래서 이 이른 반사는, 소리를 더 크고 또렷하게 만들어 줘요. 0.08초 동안 소리는, 340 곱하기 0.08, 27미터쯤 가요.</p>
+      <p>그래서 첫 반사를 만드는 벽은, 객석에서 너무 멀면 안 돼요. 첫 반사가 어느 쪽에서 오느냐도 중요해요. 천장에서 온 반사는, 두 귀에 거의 똑같이 도착해요. 옆벽에서 온 반사는, 한쪽 귀에 먼저, 더 크게 도착해요. 두 귀가 조금씩 다른 소리를 들으면, 소리가 넓게 퍼져 있다고 느껴요.</p>
+      <figure>
+        <img src="/blog/room/img/04-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 첫 반사를 만드는 벽은, 객석에서 너무 멀면 안 돼요.">
+        <figcaption>그래서 첫 반사를 만드는 벽은, 객석에서 너무 멀면 안 돼요.</figcaption>
+      </figure>
+      <p>그래서 옆벽 반사가 많으면, 소리가 나를 감싸는 느낌이 들어요.</p>
+      <h2>신발 상자형 홀과 포도밭형 홀</h2>
+      <p>이제 홀의 모양을 볼게요. 오래된 이름난 홀 중에는, 기다란 상자처럼 생긴 홀이 많아요. 신발 상자를 닮았다고 해서, 신발 상자형 홀이라고 불러요. 빈의 무지크페라인, 보스턴 심포니홀이 이런 모양이에요. 폭은 20미터 안팎으로 좁고, 천장은 높아요. 폭이 좁으니 옆벽이 객석 가까이 있어서, 옆벽 반사가 일찍, 많이 와요.</p>
+      <p>벽에는 조각과 기둥, 발코니가 많아서, 소리를 여러 방향으로 흩뜨려요. 다른 모양으로, 무대를 가운데 두고 객석이 층층이 둘러싼 홀도 있어요. 언덕을 따라 층층이 가꾼 포도밭을 닮아서, 포도밭형 홀이라고 불러요. 1963년에 문을 연 베를린 필하모니가 대표적이에요. 서울의 롯데콘서트홀도 이 모양이에요. 객석이 무대를 둘러싸니, 많은 사람이 무대 가까이 앉을 수 있어요.</p>
+      <figure>
+        <img src="/blog/room/img/04-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="객석이 무대를 둘러싸니, 많은 사람이 무대 가까이 앉을 수 있어요.">
+        <figcaption>객석이 무대를 둘러싸니, 많은 사람이 무대 가까이 앉을 수 있어요.</figcaption>
+      </figure>
+      <p>대신 홀이 넓어서, 바깥 옆벽은 객석에서 멀리 떨어져 있어요. 그래서 객석 덩어리마다 낮은 벽을 둘러서, 그 벽이 가까운 반사를 만들어 줘요. 무대 위 천장에는, 반사판을 매달아요. 천장이 아주 높으면, 천장에서 튕긴 소리가 너무 늦게 와요. 반사판을 낮게 매달면, 무대 소리를 객석으로 일찍 돌려보내요. 무대 위 연주자들도, 서로의 소리를 잘 듣게 되고요.</p>
+      <p>많은 홀은, 공연에 맞춰 반사판 높이를 바꿀 수 있게 만들어요.</p>
+      <h2>피하는 모양: 오목한 벽</h2>
+      <p>홀을 설계할 때 피하는 모양도 있어요. 안쪽으로 둥글게 파인, 오목한 벽이에요. 오목한 거울이 빛을 한 점에 모으듯, 오목한 벽은 소리를 한곳에 모아요. 그 자리에서는 반사가 유난히 크게 들리고, 다른 자리는 반사가 모자라요. 모인 반사가 늦게 오면, 따로 떨어진 메아리로 들리고요. 런던의 로열 앨버트 홀은, 둥근 지붕에서 메아리가 돌아오는 걸로 유명했어요.</p>
+      <p>1969년에 천장 아래 커다란 원반들을 매달아서, 메아리를 크게 줄였어요. 둥근 모양을 꼭 써야 할 때는, 면을 잘게 나누거나 울퉁불퉁하게 만들어요. 울퉁불퉁한 면은, 소리를 한곳에 모으지 않고 여러 방향으로 흩뜨려요. 이렇게 흩뜨리는 걸 확산이라고 해요. 함부르크의 엘프필하모니는, 벽과 천장을 만 장쯤의 판으로 덮었어요. 판마다 작은 홈이 다르게 파여 있어서, 소리를 고르게 흩뜨려요.</p>
+      <figure>
+        <img src="/blog/room/img/04-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="둥근 모양을 꼭 써야 할 때는, 면을 잘게 나누거나 울퉁불퉁하게 만들어요.">
+        <figcaption>둥근 모양을 꼭 써야 할 때는, 면을 잘게 나누거나 울퉁불퉁하게 만들어요.</figcaption>
+      </figure>
+      <h2>짓기 전에 미리 들어 보기</h2>
+      <p>홀은 한 번 지으면 고치기 어려워서, 짓기 전에 소리를 미리 들어 봐요. 첫 번째 방법은, 홀을 작게 줄인 모형이에요. 10분의 1 크기 모형이면, 1편에서 본 파장도 10분의 1로 줄여야 해요.</p>
+      <p>그래서 진짜보다 열 배 높은 소리를 써서 재요. 작은 불꽃 소리를 터뜨리고, 객석 자리마다 작은 마이크로 응답을 받아요. 두 번째 방법은 컴퓨터예요. 컴퓨터 안에 홀을 만들고, 무대에서 소리 화살을 수없이 쏘아요. 화살은 벽에 튕길 때마다, 그 면이 빨아들이는 만큼 약해져요. 한 자리에 도착한 화살들을 시간 순서로 모으면, 그 자리의 충격 응답이 돼요.</p>
+      <p>조용한 방에서 녹음한 연주에 이 응답을 합성곱으로 입히면, 아직 없는 홀의 소리가 들려요. 설계자는 이 소리를 들어 보며, 벽의 각도나 재료를 고쳐요. 홀을 다 지은 뒤에도, 실제로 재 보고 반사판과 커튼으로 마지막 조정을 해요. 정리해 볼게요. 음악을 위한 홀은 잔향 2초 안팎, 말을 위한 방은 1초가 안 되게 맞춰요. 잔향 시간은, 부피가 크면 길고 흡음이 많으면 짧아요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/04-06.m4a"></audio>
+        <figcaption>조용한 방에서 녹음한 연주에 이 응답을 합성곱으로 입히면, 아직 없는 홀의 소리가 들려요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/room/img/04-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="홀을 다 지은 뒤에도, 실제로 재 보고 반사판과 커튼으로 마지막 조정을 해요.">
+        <figcaption>홀을 다 지은 뒤에도, 실제로 재 보고 반사판과 커튼으로 마지막 조정을 해요.</figcaption>
+      </figure>
+      <p>객석의 사람도 소리를 빨아들여서, 의자를 사람과 비슷하게 만들어요. 옆벽의 첫 반사는 감싸는 느낌을 주고, 소리를 한곳에 모으는 오목한 벽은 피해요. 다음 편에서는, 리버브로 방의 울림을 흉내 내는 방법을 볼게요.</p>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/room/03-howl"><span>이전</span><b>노래방 하울링이 생기는 이유</b></a>
+    <a class="all" href="/blog/room/">목차</a>
+    <a class="next" href="/blog/room/05-reverb"><span>다음</span><b>리버브로 방을 흉내 내는 방법</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

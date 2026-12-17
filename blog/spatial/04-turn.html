@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>고개를 돌려도 소리가 제자리인 이유 — 공간 음향 4편 — acvi</title>
+<meta name="description" content="공간 음향 4편 — 고개를 돌려도 소리가 제자리인 이유. 실제 세상에서 고개를 돌리면 · 이어폰에서 고개를 돌리면 · 고개 각도를 재는 센서 · 소리를 반대로 돌리기">
+<link rel="canonical" href="https://acvi.net/blog/spatial/04-turn">
+<meta property="og:title" content="고개를 돌려도 소리가 제자리인 이유 — 공간 음향 4편 — acvi">
+<meta property="og:description" content="공간 음향 4편 — 고개를 돌려도 소리가 제자리인 이유. 실제 세상에서 고개를 돌리면 · 이어폰에서 고개를 돌리면 · 고개 각도를 재는 센서 · 소리를 반대로 돌리기">
+<meta property="og:url" content="https://acvi.net/blog/spatial/04-turn">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/spatial/">공간 음향</a><span aria-hidden="true">/</span><span aria-current="page">4편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">공간 음향 · 4편</p>
+    <h1>고개를 돌려도 소리가 제자리인 이유</h1>
+    <p class="desc">실제 세상에서 고개를 돌리면 · 이어폰에서 고개를 돌리면 · 고개 각도를 재는 센서 · 소리를 반대로 돌리기</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>실제 세상에서 고개를 돌리면 · 이어폰에서 고개를 돌리면 · 고개 각도를 재는 센서 · 소리를 반대로 돌리기</dd></div><div><dt>앞 편</dt><dd><a href="/blog/spatial/03-earbud">이어폰 속 소리를 머리 밖에 놓는 방법</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>카페 창가에 앉아 있는데, 오른쪽 테이블에서 웃음소리가 나요. 고개를 돌려 그쪽을 보면, 웃음소리는 여전히 그 테이블에서 나요. 이번에는 이어폰으로 영상을 보면서, 고개를 오른쪽으로 돌려 볼게요. 화면 속 목소리가, 고개를 따라 같이 돌아와요. 오늘은 고개를 돌려도 소리가 제자리에 있는 이유를 차례로 볼게요.</p>
+      <p>먼저 앞 편들에서 본 것을 짧게 되짚어 볼게요. 소리가 왼쪽에서 나면, 왼쪽 귀에 먼저, 오른쪽 귀에 조금 늦게 닿아요. 이 늦음을 도착 시간 차이라고 불렀어요. 먼 쪽 귀에는 머리에 가려 조금 작게 닿는데, 이건 크기 차이라고 불렀고요. 귓바퀴 굴곡은 높은 소리 쪽에 홈을 패서, 앞뒤와 위아래를 알려 줘요. 방향마다 두 귀에 들어가는 소리가 바뀌는 방식을 모은 기록이, 머리 전달 함수예요.</p>
+      <figure>
+        <img src="/blog/spatial/img/04-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이 늦음을 도착 시간 차이라고 불렀어요.">
+        <figcaption>이 늦음을 도착 시간 차이라고 불렀어요.</figcaption>
+      </figure>
+      <p>지난 편에서는, 이 기록으로 소리를 걸러서 이어폰으로 넣었어요. 그런데 그 방향은, 머리를 기준으로 정해 둔 방향이었어요. 머리가 돌면, 정해 둔 방향도 머리와 함께 돌아요.</p>
+      <h2>실제 세상에서 고개를 돌리면</h2>
+      <p>실제 세상에서 고개를 돌리면 무슨 일이 생기는지부터 볼게요. 내 바로 앞에 스피커가 하나 있다고 해 볼게요. 소리는 두 귀에 동시에, 같은 크기로 닿아요.</p>
+      <p>이제 고개를 오른쪽으로 30도 돌려 볼게요. 스피커는 그대로인데, 코끝이 가리키는 쪽이 오른쪽으로 옮겨 갔어요. 그러면 머리를 기준으로, 스피커는 왼쪽 30도에 놓여요. 왼쪽 귀는 스피커에 조금 가까워지고, 오른쪽 귀는 조금 멀어져요. 소리는 왼쪽 귀에 먼저 닿고, 오른쪽 귀에는 1천분의 0.26초쯤 늦게 닿아요. 오른쪽 귀는 머리 그늘에 조금 들어가서, 높은 소리가 살짝 작아지고요.</p>
+      <figure>
+        <img src="/blog/spatial/img/04-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="오른쪽 귀는 머리 그늘에 조금 들어가서, 높은 소리가 살짝 작아지고요.">
+        <figcaption>오른쪽 귀는 머리 그늘에 조금 들어가서, 높은 소리가 살짝 작아지고요.</figcaption>
+      </figure>
+      <p>귓바퀴 홈의 모양도, 왼쪽 30도에 맞게 바뀌어요. 고개를 90도까지 돌리면, 스피커는 머리 기준으로 정확히 왼쪽 옆이에요. 이때 시간 차이가 가장 커서, 1천분의 0.7초쯤이에요.</p>
+      <p>그런데 우리는 스피커가 움직였다고 느끼지 않아요. 뇌는 귀에 들어온 단서만 보지 않거든요. 내 고개가 얼마나 돌았는지도 함께 알아요. 귀 안쪽 깊은 곳에는, 머리가 도는 걸 느끼는 작은 기관이 있어요. 그 안의 액체가 머리가 돌 때 출렁이면서, 회전을 알려 줘요. 목 근육도, 고개가 얼마나 돌아갔는지 뇌에 알려 주고요.</p>
+      <p>뇌는 이 두 가지를 맞대어 봐요. 고개는 오른쪽으로 30도, 소리는 머리 기준 왼쪽으로 30도 옮겨 갔어요. 둘이 딱 같은 만큼 반대로 움직였으니, 소리는 제자리에 있다고 읽어요. 바깥 세상을 기준으로 보면, 스피커 방향은 처음부터 정면 그대로예요. 머리 기준 방향에 고개 각도를 더하면, 세상 기준 방향이 나와요. 왼쪽 30도에 오른쪽 30도를 더해서, 다시 정면이 되는 거예요.</p>
+      <figure>
+        <img src="/blog/spatial/img/04-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="바깥 세상을 기준으로 보면, 스피커 방향은 처음부터 정면 그대로예요.">
+        <figcaption>바깥 세상을 기준으로 보면, 스피커 방향은 처음부터 정면 그대로예요.</figcaption>
+      </figure>
+      <p>그래서 고개를 아무리 돌려도, 카페 웃음소리는 그 테이블에 머물러요. 들어 볼게요. 그림 속 머리가 오른쪽으로 돌면, 머리 기준으로 소리는 왼쪽으로 옮겨 가요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/spatial/snd/04-01.m4a"></audio>
+        <figcaption>그림 속 머리가 오른쪽으로 돌면, 머리 기준으로 소리는 왼쪽으로 옮겨 가요.</figcaption>
+      </figure>
+      <h2>이어폰에서 고개를 돌리면</h2>
+      <p>이제 같은 일을 이어폰으로 해 볼게요. 지난 편처럼, 머리 전달 함수로 걸러서 소리를 정면에 놓았어요. 고개를 오른쪽으로 30도 돌려 볼게요. 이어폰은 귀에 꽂혀 있어서, 귀와 함께 30도 돌아요. 쓰는 기록은 여전히 정면 기록이에요.</p>
+      <p>그래서 두 귀에 들어가는 소리는 하나도 바뀌지 않아요. 고개는 30도 돌았는데, 소리는 머리 기준으로 꼼짝도 안 했어요. 그러니 소리가 고개와 함께 30도 따라 돌았다고 읽어요. 어디를 봐도 소리가 늘 코앞에 있으니, 머리에 붙어 다니는 느낌이 들어요. 실제로 머리에 붙어 다니는 소리는, 거의 내 몸에서 나는 소리뿐이에요.</p>
+      <figure>
+        <img src="/blog/spatial/img/04-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="실제로 머리에 붙어 다니는 소리는, 거의 내 몸에서 나는 소리뿐이에요.">
+        <figcaption>실제로 머리에 붙어 다니는 소리는, 거의 내 몸에서 나는 소리뿐이에요.</figcaption>
+      </figure>
+      <p>그래서 이런 소리는, 머리 안이나 머리 바로 곁으로 끌려 들어오기 쉬워요. 실험에서도, 고개를 따라 단서가 바뀌면 소리가 머리 밖에 더 잘 놓였어요. 소리를 머리 밖에 붙잡아 두려면, 고개를 돌린 만큼 단서도 바뀌어야 해요. 같은 장면을 이어폰 소리로 들어 볼게요. 그림 속 머리가 돌아도, 소리는 계속 가운데에 있어요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/spatial/snd/04-02.m4a"></audio>
+        <figcaption>그림 속 머리가 돌아도, 소리는 계속 가운데에 있어요.</figcaption>
+      </figure>
+      <h2>고개 각도를 재는 센서</h2>
+      <p>그러려면 먼저, 고개가 얼마나 돌았는지 알아야 해요. 요즘 이어폰 가운데에는, 움직임을 재는 작은 센서가 들어 있는 것이 많아요. 손톱보다 훨씬 작은 칩 하나예요. 그 안에서 고개가 도는 걸 재는 부분을 자이로라고 불러요. 칩 안에는 아주 작은 조각이, 쉬지 않고 앞뒤로 떨고 있어요. 칩이 돌면, 떨던 조각이 옆으로 살짝 밀려요.</p>
+      <p>빨리 돌수록, 더 많이 밀려요. 밀린 정도를 재면, 지금 1초에 몇 도씩 돌고 있는지 나와요. 자이로가 바로 알려 주는 건 각도가 아니라, 도는 빠르기예요. 각도는 이 빠르기를 차곡차곡 더해서 구해요.</p>
+      <figure>
+        <img src="/blog/spatial/img/04-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="밀린 정도를 재면, 지금 1초에 몇 도씩 돌고 있는지 나와요.">
+        <figcaption>밀린 정도를 재면, 지금 1초에 몇 도씩 돌고 있는지 나와요.</figcaption>
+      </figure>
+      <p>예를 들어 1백분의 1초마다 빠르기를 읽는다고 해 볼게요. 고개가 1초에 90도 빠르기로 돌면, 1백분의 1초 동안 0.9도를 돌아요. 읽을 때마다 0.9도씩 더해 가요. 1초 동안 백 번을 더하면, 90도가 돼요. 고개를 멈추면 빠르기가 0이라, 더해도 각도가 그대로 머물러요.</p>
+      <p>다만 작은 오차가 문제예요. 센서 값에는 아주 작은 어긋남이 늘 섞여 있어요. 가만히 있어도, 아주 조금씩 돌고 있다고 읽힐 수 있어요. 한 번은 작아도, 계속 더하다 보면 쌓여요.</p>
+      <p>그래서 시간이 지나면, 앞이라고 여긴 쪽이 조금씩 옆으로 밀려요. 같은 칩에는 기울기를 재는 부분도 함께 들어 있어요. 이 부분은 중력을 느껴서, 고개를 숙이거나 젖힌 정도는 바로잡을 수 있어요.</p>
+      <figure>
+        <img src="/blog/spatial/img/04-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 시간이 지나면, 앞이라고 여긴 쪽이 조금씩 옆으로 밀려요.">
+        <figcaption>그래서 시간이 지나면, 앞이라고 여긴 쪽이 조금씩 옆으로 밀려요.</figcaption>
+      </figure>
+      <p>하지만 좌우로 도는 각도는, 중력만으로는 알 수 없어요. 이 밀림을 바로잡는 방법은, 뒤에서 다시 볼게요.</p>
+      <h2>소리를 반대로 돌리기</h2>
+      <p>고개 각도를 알았으니, 이제 소리를 반대로 돌려요. 소리를 세상 기준으로 정면에 두고 싶다고 해 볼게요. 고개가 오른쪽으로 30도 돌면, 소리는 머리 기준 왼쪽 30도에 있어야 해요.</p>
+      <p>그래서 정면 기록 대신, 왼쪽 30도 기록을 꺼내 써요. 세상 기준 방향에서 고개 각도를 빼면, 머리 기준 방향이 나와요. 정면 0도에서 오른쪽 30도를 빼서, 왼쪽 30도예요. 왼쪽 30도 기록으로 거르면, 왼쪽 귀 소리가 조금 먼저, 조금 크게 들어가요. 실제 스피커 앞에서 고개를 돌렸을 때와 같은 변화가 생기는 거예요. 고개를 90도까지 돌리면, 왼쪽 옆 기록을 써요.</p>
+      <p>고개를 반대로 왼쪽으로 돌리면, 이번에는 오른쪽 기록을 쓰고요. 고개가 움직이는 동안, 기록을 쉬지 않고 바꿔 가요. 기록은 띄엄띄엄 있어서, 그 사이 방향은 가까운 기록을 섞어서 만들어요. 기록을 한순간에 갈아 끼우면, 딸깍 하는 잡음이 날 수 있어요.</p>
+      <figure>
+        <img src="/blog/spatial/img/04-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="기록은 띄엄띄엄 있어서, 그 사이 방향은 가까운 기록을 섞어서 만들어요.">
+        <figcaption>기록은 띄엄띄엄 있어서, 그 사이 방향은 가까운 기록을 섞어서 만들어요.</figcaption>
+      </figure>
+      <p>그래서 앞 기록에서 다음 기록으로, 아주 짧게 겹쳐서 넘어가요. 목소리는 정면, 기타는 왼쪽 앞이라면, 둘 다 고개 각도만큼 반대로 돌려요. 그러면 무대 전체가, 방 안에 그대로 머무는 것처럼 들려요.</p>
+      <p>반대로 돌려 준 소리를 들어 볼게요. 그림 속 머리가 돌면, 소리는 다시 실제 세상처럼 왼쪽으로 옮겨 가요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/spatial/snd/04-03.m4a"></audio>
+        <figcaption>그림 속 머리가 돌면, 소리는 다시 실제 세상처럼 왼쪽으로 옮겨 가요.</figcaption>
+      </figure>
+      <h2>늦음의 한계</h2>
+      <p>그런데 고개가 돈 걸 소리에 담기까지는, 시간이 걸려요. 센서를 읽고, 기록을 고르고, 소리를 걸러서, 이어폰에서 내보내야 해요. 무선으로 소리를 주고받으면, 그 길에서도 시간이 더 들어요. 고개를 빠르게, 1초에 200도 빠르기로 돌린다고 해 볼게요. 늦음이 1천분의 100초, 그러니까 0.1초라고 해 볼게요. 그동안 고개는 200 곱하기 0.1, 20도를 더 돌아요.</p>
+      <p>지금 나오는 소리는, 아직 20도 전의 고개 각도로 계산된 거예요. 그래서 그 순간에는, 소리가 고개를 따라 20도 끌려가요. 고개가 멈추면, 소리는 그제야 원래 자리로 스르르 돌아가요. 고개를 돌릴 때마다 끌려갔다 돌아오니, 제자리에 있는 느낌이 흐려져요. 늦음이 1천분의 20초면, 같은 빠르기에서 4도만 끌려가요. 실험에서는 늦음이 1천분의 수십 초를 넘으면, 알아채는 사람이 늘어나요.</p>
+      <figure>
+        <img src="/blog/spatial/img/04-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="고개를 돌릴 때마다 끌려갔다 돌아오니, 제자리에 있는 느낌이 흐려져요.">
+        <figcaption>고개를 돌릴 때마다 끌려갔다 돌아오니, 제자리에 있는 느낌이 흐려져요.</figcaption>
+      </figure>
+      <p>늦음이 짧은 경우부터 들어 볼게요. 이번에는 늦음이 긴 경우예요. 소리가 고개를 따라왔다가, 한 박자 늦게 제자리로 돌아가요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/spatial/snd/04-04.m4a"></audio>
+        <figcaption>늦음이 짧은 경우부터 들어 볼게요.</figcaption>
+      </figure>
+      <h2>앞뒤 헷갈림이 줄어드는 이유</h2>
+      <p>고개를 따라 소리를 돌리면, 좋은 점이 하나 더 있어요. 지난 편에서, 남의 귀 기록을 쓰면 앞 소리가 뒤로 넘어가기 쉽다고 했어요. 바로 앞과 바로 뒤는, 두 귀 차이가 똑같이 0이라서요. 첫 편에서 봤듯이, 실제 세상에서는 고개를 살짝 돌리면 이게 풀려요. 소리가 앞에 있으면, 고개를 왼쪽으로 돌릴 때 오른쪽 귀에 먼저 닿아요. 뒤에 있으면, 똑같이 돌려도 왼쪽 귀에 먼저 닿고요.</p>
+      <p>이어폰에서도 고개를 따라 기록을 바꿔 주면, 이 단서가 그대로 살아나요. 앞에 놓은 소리라면, 고개를 왼쪽으로 돌릴 때 오른쪽 귀에 먼저 들어가요. 귓바퀴 단서가 남의 것이어도, 뇌는 이 변화로 소리가 앞에 있다고 알아요. 실험에서도, 고개를 따라 소리를 바꿔 주면 앞뒤 헷갈림이 크게 줄었어요.</p>
+      <p>이제 앞이 어디인지 정하는 문제를 볼게요. 휴대폰으로 영상을 보면, 목소리는 화면 쪽에서 나야 자연스러워요. 그래서 화면이 있는 쪽을 앞으로 정해 둬요.</p>
+      <figure>
+        <img src="/blog/spatial/img/04-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 화면이 있는 쪽을 앞으로 정해 둬요.">
+        <figcaption>그래서 화면이 있는 쪽을 앞으로 정해 둬요.</figcaption>
+      </figure>
+      <p>그런데 버스가 모퉁이를 돌면, 내 몸과 휴대폰이 함께 돌아요. 고개 센서만 보면, 이것도 고개를 돌린 걸로 읽혀서 목소리가 화면 옆으로 비켜나요. 그래서 어떤 제품은 휴대폰 속 움직임 센서도 함께 읽어요. 머리와 휴대폰이 함께 돌면, 앞도 함께 옮겨요. 머리만 돌았을 때만, 소리를 반대로 돌리는 거예요. 또 고개를 한쪽으로 한동안 두면, 그쪽을 새 앞으로 천천히 다시 맞춰요.</p>
+      <p>앞에서 본, 센서 오차로 앞이 조금씩 밀리는 문제도 이렇게 바로잡혀요.</p>
+      <h2>정리</h2>
+      <p>정리해 볼게요. 실제 세상에서 고개를 돌리면, 두 귀 단서가 반대쪽으로 바뀌어요. 뇌는 고개가 돈 만큼과 맞대어 보고, 소리가 제자리에 있다고 알아요. 이어폰 소리는 고개를 따라 돌아서, 머리에 붙은 것처럼 들려요. 이어폰 속 자이로는 도는 빠르기를 더해서, 고개 각도를 재요. 그만큼 반대로 돌린 방향의 머리 전달 함수를 골라서, 소리를 걸러요.</p>
+      <figure>
+        <img src="/blog/spatial/img/04-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그만큼 반대로 돌린 방향의 머리 전달 함수를 골라서, 소리를 걸러요.">
+        <figcaption>그만큼 반대로 돌린 방향의 머리 전달 함수를 골라서, 소리를 걸러요.</figcaption>
+      </figure>
+      <p>늦음이 짧아야, 소리가 끌려가지 않고 제자리에 머물러요. 고개 움직임이 살아나면, 앞뒤 헷갈림도 줄어들어요. 다음 편에서는 영화관 소리가 사방에서 나는 방법을 볼게요.</p>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/spatial/03-earbud"><span>이전</span><b>이어폰 속 소리를 머리 밖에 놓는 방법</b></a>
+    <a class="all" href="/blog/spatial/">목차</a>
+    <a class="next" href="/blog/spatial/05-cinema"><span>다음</span><b>영화관 소리가 사방에서 나는 방법</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

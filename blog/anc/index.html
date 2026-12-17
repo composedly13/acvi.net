@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>노이즈 캔슬링 — 연재 — acvi</title>
+<meta name="description" content="acvi 연재 — 노이즈 캔슬링: 소리로 소리를 지우는 방법. 이어폰이 반대 소리를 더해 소음을 지우는 원리, 상쇄 간섭에서 자동차 실내까지">
+<link rel="canonical" href="https://acvi.net/blog/anc/">
+<meta property="og:title" content="노이즈 캔슬링 — 연재 — acvi">
+<meta property="og:description" content="acvi 연재 — 노이즈 캔슬링: 소리로 소리를 지우는 방법. 이어폰이 반대 소리를 더해 소음을 지우는 원리, 상쇄 간섭에서 자동차 실내까지">
+<meta property="og:url" content="https://acvi.net/blog/anc/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><span aria-current="page">노이즈 캔슬링</span></nav>
+
+  <section class="bhero">
+    <p class="kicker">연재 · 음향 신호처리 · 2026.12 —</p>
+    <h1>노이즈 캔슬링</h1>
+    <p class="desc">소리로 소리를 지우는 방법</p>
+    <dl class="meta"><div><dt>구성</dt><dd>6편</dd></div><div><dt>그림</dt><dd>장편 영상 장면 · 시연 소리</dd></div><div><dt>선행 지식</dt><dd>없음 · 필요한 개념은 글 안에서</dd></div><div><dt>함께 보기</dt><dd><a href="/blog/dsp/">디지털 파형 주파수 분석 원리</a></dd></div></dl>
+  </section>
+
+  <section class="band" aria-labelledby="eps-h">
+    <div class="sh"><h2 id="eps-h"><span class="no" aria-hidden="true">01</span>목차</h2><p class="sh-r">1편부터</p></div>
+    <ol class="eps">
+      <li><a href="/blog/anc/01-cancel"><span class="no">1편</span><span class="t"><b>소리를 더해서 소음을 지우는 원리</b><span>소리는 공기 압력의 오르내림 · 같은 소리 둘을 더하면, 반 박자 늦추면 · 어려운 점 세 가지 · 늦음과 물결 길이</span></span><time datetime="2026-12-17">2026.12.17</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="/blog/anc/02-loop"><span class="no">2편</span><span class="t"><b>반대 소리를 스스로 고치는 계산</b><span>문제를 손잡이 하나로 줄이기 · 손잡이를 돌릴 방향 정하기 · 숫자로 따라가는 고치기 계산 · 고치는 폭이 크면 생기는 일</span></span><time datetime="2026-12-17">2026.12.17</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="/blog/anc/03-earbud"><span class="no">3편</span><span class="t"><b>바깥 마이크와 안쪽 마이크가 하는 일</b><span>바깥 마이크: 미리 듣고 짐작하기 · 짐작이 틀리는 두 경우: 끼움새와 바람 · 안쪽 마이크: 결과를 보고 고치기 · 되먹임의 약점: 늘 한발 늦음</span></span><time datetime="2026-12-17">2026.12.17</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="/blog/anc/04-ambient"><span class="no">4편</span><span class="t"><b>주변음 모드가 바깥소리를 들려주는 방법</b><span>이어폰을 끼면 먹먹해지는 이유 · 바깥 마이크로 깎인 소리 채우기 · 두 길로 오는 소리의 시간 차 · 내 목소리가 웅웅 울리는 이유</span></span><time datetime="2026-12-17">2026.12.17</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="/blog/anc/05-voicecall"><span class="no">5편</span><span class="t"><b>통화할 때 내 목소리만 남기는 방법</b><span>입과 이어폰 사이의 거리 · 첫 번째 실마리: 방향 · 두 번째 실마리: 지금 말하고 있는지 · 세 번째 실마리: 소리의 생김새</span></span><time datetime="2026-12-17">2026.12.17</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="/blog/anc/06-car"><span class="no">6편</span><span class="t"><b>자동차 실내 소음을 지우는 방법</b><span>차 안 웅웅 소리의 출처 · 이어폰과 자동차의 차이 · 엔진 소리: 회전수로 미리 알기 · 타이어와 노면 소리: 먼저 듣기</span></span><time datetime="2026-12-17">2026.12.17</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

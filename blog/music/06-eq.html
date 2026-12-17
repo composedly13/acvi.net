@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이퀄라이저가 소리를 바꾸는 방법 — 음악을 듣는 컴퓨터 6편 — acvi</title>
+<meta name="description" content="음악을 듣는 컴퓨터 6편 — 이퀄라이저가 소리를 바꾸는 방법. 지난 편 되짚기 · 이퀄라이저 화면 읽기 · 소리를 높이별로 나누는 필터 · 종 모양과 선반 모양">
+<link rel="canonical" href="https://acvi.net/blog/music/06-eq">
+<meta property="og:title" content="이퀄라이저가 소리를 바꾸는 방법 — 음악을 듣는 컴퓨터 6편 — acvi">
+<meta property="og:description" content="음악을 듣는 컴퓨터 6편 — 이퀄라이저가 소리를 바꾸는 방법. 지난 편 되짚기 · 이퀄라이저 화면 읽기 · 소리를 높이별로 나누는 필터 · 종 모양과 선반 모양">
+<meta property="og:url" content="https://acvi.net/blog/music/06-eq">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/music/">음악을 듣는 컴퓨터</a><span aria-hidden="true">/</span><span aria-current="page">6편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">음악을 듣는 컴퓨터 · 6편</p>
+    <h1>이퀄라이저가 소리를 바꾸는 방법</h1>
+    <p class="desc">지난 편 되짚기 · 이퀄라이저 화면 읽기 · 소리를 높이별로 나누는 필터 · 종 모양과 선반 모양</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>지난 편 되짚기 · 이퀄라이저 화면 읽기 · 소리를 높이별로 나누는 필터 · 종 모양과 선반 모양</dd></div><div><dt>앞 편</dt><dd><a href="/blog/music/05-separate">노래에서 목소리만 떼어 내는 방법</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>버스에서 이어폰으로 노래를 듣는데, 북과 베이스 소리가 왠지 얇게 들려요. 음악 앱의 설정을 열면, 이퀄라이저라는 화면이 있어요. 세로 막대가 여러 개 나란히 서 있고, 막대마다 손잡이가 하나씩 달려 있어요. 맨 왼쪽 손잡이를 위로 올리면, 낮은 북소리와 베이스가 두툼해져요. 맨 오른쪽 손잡이를 올리면, 찰랑이는 심벌 소리가 또렷해지고요. 가운데 손잡이를 내리면, 목소리가 조금 뒤로 물러나요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/06-01.m4a"></audio>
+        <figcaption>맨 왼쪽 손잡이를 위로 올리면, 낮은 북소리와 베이스가 두툼해져요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/music/img/06-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="맨 오른쪽 손잡이를 올리면, 찰랑이는 심벌 소리가 또렷해지고요.">
+        <figcaption>맨 오른쪽 손잡이를 올리면, 찰랑이는 심벌 소리가 또렷해지고요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/06-02.m4a"></audio>
+        <figcaption>가운데 손잡이를 내리면, 목소리가 조금 뒤로 물러나요.</figcaption>
+      </figure>
+      <p>노래 파일은 그대로인데, 손잡이 몇 개로 소리가 달라져요. 이퀄라이저는 다 섞여서 들어온 소리 한 줄기를 받아서, 이 일을 해요. 오늘은 이퀄라이저가 소리를 바꾸는 방법을 볼게요.</p>
+      <h2>지난 편 되짚기</h2>
+      <p>먼저 지난 편들을 짧게 되짚을게요. 소리는 공기의 떨림이고, 1초에 떨리는 횟수를 진동수라고 해요. 진동수가 크면 높은 소리, 작으면 낮은 소리예요. 노래 한 곡에는, 낮은 높이부터 높은 높이까지 여러 떨림이 한꺼번에 들어 있어요. 높이별 세기를 시간에 따라 칠한 그림을, 우리는 소리 그림이라고 불렀어요. 지난 편에서는 소리 그림의 칸마다 숫자를 곱해서, 목소리만 남겼어요.</p>
+      <figure>
+        <img src="/blog/music/img/06-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="높이별 세기를 시간에 따라 칠한 그림을, 우리는 소리 그림이라고 불렀어요.">
+        <figcaption>높이별 세기를 시간에 따라 칠한 그림을, 우리는 소리 그림이라고 불렀어요.</figcaption>
+      </figure>
+      <p>이퀄라이저도 높이마다 숫자를 곱하는데, 그 숫자가 시간에 따라 바뀌지 않아요.</p>
+      <h2>이퀄라이저 화면 읽기</h2>
+      <p>이퀄라이저 화면을 자세히 볼게요. 막대 아래에는, 60, 250, 1천, 4천, 1만 6천 같은 숫자가 적혀 있어요. 이 숫자는 헤르츠, 그러니까 소리의 높이예요. 왼쪽 막대는 낮은 소리를, 오른쪽으로 갈수록 높은 소리를 맡아요. 막대 사이의 숫자는, 똑같이 더해지지 않고 네 배씩 커져요. 우리 귀는 두 배 차이를 늘 같은 거리로 느껴서, 이렇게 벌려 놓는 거예요.</p>
+      <p>손잡이의 높이는, 그 높이의 소리를 몇 배로 할지예요. 가운데 줄에 있으면 그대로, 위로 올리면 크게, 아래로 내리면 작게 해요. 노래 하나를 놓고, 이 일을 천천히 따라가 볼게요. 낮은 베이스, 가운데의 목소리, 높은 심벌이 섞여 있다고 할게요. 이퀄라이저는 먼저, 이 소리를 높이별로 나눠요. 나눈 소리마다, 손잡이가 정한 만큼 크기를 바꿔요.</p>
+      <figure>
+        <img src="/blog/music/img/06-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="나눈 소리마다, 손잡이가 정한 만큼 크기를 바꿔요.">
+        <figcaption>나눈 소리마다, 손잡이가 정한 만큼 크기를 바꿔요.</figcaption>
+      </figure>
+      <p>그리고 다시 하나로 더해요. 베이스만 두 배로 하고 나머지를 그대로 두면, 더한 소리에서 베이스만 커져요. 들어 보면, 같은 노래인데 아래쪽이 두툼해졌어요. 손잡이와 손잡이 사이의 높이도, 그냥 건너뛰지 않아요. 손잡이 끝을 부드러운 선으로 이으면, 높이마다 몇 배인지 정한 곡선이 돼요. 이 곡선 하나가, 이퀄라이저가 하는 일 전부예요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/06-03.m4a"></audio>
+        <figcaption>들어 보면, 같은 노래인데 아래쪽이 두툼해졌어요.</figcaption>
+      </figure>
+      <p>손잡이를 움직이면, 그 근처의 곡선만 불룩 솟거나 움푹 꺼져요.</p>
+      <h2>소리를 높이별로 나누는 필터</h2>
+      <p>이제 소리를 높이별로 나누는 방법을 볼게요. 막대 하나가 맡은 일은, 특정 높이 근처만 키우거나 줄이는 거예요. 이렇게 어떤 높이만 골라서 바꾸는 장치를, 필터라고 해요. 이퀄라이저는 필터 여러 개를 줄지어 이어 놓은 거예요. 필터의 원리는 생각보다 단순해요. 소리를 조금 늦춘 사본을 만들어서, 원래 소리와 더하는 거예요.</p>
+      <p>예를 들어 1천분의 1초, 그러니까 1밀리초 늦춘 사본을 더해 볼게요. 1천 헤르츠 소리는, 한 번 떨리는 데 꼭 1밀리초가 걸려요. 그래서 1밀리초 늦춰도, 마루는 마루와, 골은 골과 겹쳐요. 둘을 더하면, 물결이 두 배로 커져요. 500 헤르츠 소리는, 한 번 떨리는 데 2밀리초가 걸려요. 1밀리초 늦추면 꼭 반 번 늦어서, 마루가 골과 겹쳐요.</p>
+      <figure>
+        <img src="/blog/music/img/06-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 1밀리초 늦춰도, 마루는 마루와, 골은 골과 겹쳐요.">
+        <figcaption>그래서 1밀리초 늦춰도, 마루는 마루와, 골은 골과 겹쳐요.</figcaption>
+      </figure>
+      <p>둘을 더하면, 올라간 만큼 내려가서 0이 돼요. 들어 보면, 500 헤르츠는 사라지고 1천 헤르츠만 커져서 남아요. 같은 늦춤인데, 높이에 따라 커지기도 하고 사라지기도 해요. 높이마다 몇 배가 되는지 그려 보면, 산과 골짜기가 되풀이되는 곡선이 나와요. 1천, 2천, 3천 헤르츠에서는 두 배, 500, 1천5백, 2천5백 헤르츠에서는 0이에요. 늦추는 시간과 섞는 비율을 바꾸면, 이 곡선의 모양도 바뀌어요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/06-04.m4a"></audio>
+        <figcaption>들어 보면, 500 헤르츠는 사라지고 1천 헤르츠만 커져서 남아요.</figcaption>
+      </figure>
+      <p>더 짧게 늦추는 예도 볼게요. 컴퓨터 안의 소리는, 흔히 1초에 4만 8천 개의 숫자로 적혀 있어요. 지금 숫자와 바로 앞 숫자의 평균을 내면, 아주 조금 늦춘 사본을 더하는 셈이에요. 천천히 떨리는 낮은 소리는, 이웃한 두 숫자가 거의 같아서 평균을 내도 그대로예요. 아주 빨리 떨리는 높은 소리는, 이웃한 숫자가 위아래로 엇갈려서 평균이 0에 가까워요. 이웃 숫자의 평균만으로, 높은 소리를 줄이는 필터가 된 거예요.</p>
+      <figure>
+        <img src="/blog/music/img/06-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="천천히 떨리는 낮은 소리는, 이웃한 두 숫자가 거의 같아서 평균을 내도 그대로예요.">
+        <figcaption>천천히 떨리는 낮은 소리는, 이웃한 두 숫자가 거의 같아서 평균을 내도 그대로예요.</figcaption>
+      </figure>
+      <p>실제 이퀄라이저의 필터는, 지금 숫자에 바로 앞 숫자 두 개와 방금 계산한 결과 두 개를 함께 섞어요. 섞는 비율 다섯 개만 바꾸면, 산이 솟는 자리와 높이와 폭을 원하는 대로 정할 수 있어요. 손잡이를 움직이면, 앱은 이 비율을 새로 계산해서 바꿔 끼우는 거예요.</p>
+      <h2>종 모양과 선반 모양</h2>
+      <p>이퀄라이저 막대 하나에 쓰는 필터는, 보통 종 모양이에요. 가운데 높이를 가장 많이 바꾸고, 멀어질수록 덜 바꾸다가, 멀리서는 그대로 둬요. 손잡이를 올리면 종이 위로 솟고, 내리면 아래로 오목하게 꺼져요. 양 끝 막대에는, 다른 모양을 쓰기도 해요. 어느 높이보다 낮은 소리를, 모두 같은 만큼 키우거나 줄이는 모양이에요. 계단을 하나 오른 것처럼 생겨서, 선반 모양이라고 불러요.</p>
+      <p>낮은 쪽 선반은 북과 베이스를 통째로, 높은 쪽 선반은 반짝이는 소리를 통째로 바꿔요. 종에는 폭도 있어요. 넓은 종은, 가운데 둘레의 넓은 범위를 함께 바꿔요. 좁은 종은, 가운데 높이 바로 옆만 콕 집어서 바꾸고요. 폭은 큐라는 숫자로 나타내는데, 가운데 진동수를 폭으로 나눈 값이에요. 가운데가 1천 헤르츠고 폭이 500 헤르츠면, 큐는 2예요.</p>
+      <p>폭이 100 헤르츠로 좁아지면, 큐는 10이 되고요. 큐가 작으면 넓게, 크면 좁게 바꿔요. 넓은 종은, 소리의 느낌을 부드럽게 바꿀 때 써요. 목소리가 있는 가운데 높이를 넓게 조금 올리면, 목소리가 앞으로 나와요. 좁은 종은, 거슬리는 소리 하나를 골라 없앨 때 써요. 우리나라 전기는 1초에 60번 방향이 바뀌어서, 녹음에 낮은 웅 소리가 섞이기도 해요.</p>
+      <figure>
+        <img src="/blog/music/img/06-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="큐가 작으면 넓게, 크면 좁게 바꿔요.">
+        <figcaption>큐가 작으면 넓게, 크면 좁게 바꿔요.</figcaption>
+      </figure>
+      <p>이 웅 소리는 60 헤르츠와, 그 두 배, 세 배 높이에 생겨요. 그 높이들만 좁고 깊게 파내면, 바로 옆의 베이스는 거의 그대로 남아요. 들어 보면, 웅 소리만 빠지고 베이스는 남아 있어요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/06-05.m4a"></audio>
+        <figcaption>들어 보면, 웅 소리만 빠지고 베이스는 남아 있어요.</figcaption>
+      </figure>
+      <h2>데시벨과 폭</h2>
+      <p>손잡이 옆에는, 플러스 6, 마이너스 6 같은 숫자가 적혀 있어요. 단위는 데시벨이고, 크기를 얼마나 바꾸는지 나타내요. 0은 그대로, 플러스는 키우기, 마이너스는 줄이기예요. 물결의 높이를 두 배로 하면, 대략 플러스 6데시벨이에요. 절반으로 하면, 마이너스 6데시벨이고요. 두 배를 한 번 더 하면 네 배, 6을 한 번 더 더해서 플러스 12데시벨이에요.</p>
+      <p>열 배로 하면, 플러스 20데시벨이에요. 데시벨은 곱하기를 더하기로 바꿔 세서, 큰 차이도 작은 숫자로 적을 수 있어요. 이제 키우기보다 줄이기가 안전한 이유를 볼게요. 컴퓨터 안의 소리 숫자에는, 넘을 수 없는 천장과 바닥이 있어요. 많은 노래는, 이미 천장 가까이까지 크게 만들어져 있어요.</p>
+      <figure>
+        <img src="/blog/music/img/06-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="열 배로 하면, 플러스 20데시벨이에요.">
+        <figcaption>열 배로 하면, 플러스 20데시벨이에요.</figcaption>
+      </figure>
+      <p>여기서 베이스를 플러스 6, 두 배로 키우면, 물결 꼭대기가 천장을 넘으려 해요. 넘을 수는 없으니, 꼭대기가 천장에서 납작하게 잘려요. 잘린 물결에는 원래 없던 높은 떨림이 생겨서, 지직거리는 깨진 소리가 나요. 들어 보면, 낮은 소리가 거칠게 갈라져요. 같은 느낌을, 줄이기로 만들 수도 있어요. 베이스를 키우는 대신, 나머지 높이를 6데시벨 줄이는 거예요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/06-06.m4a"></audio>
+        <figcaption>들어 보면, 낮은 소리가 거칠게 갈라져요.</figcaption>
+      </figure>
+      <p>그러면 베이스가 나머지보다 6데시벨 큰 건 같고, 천장도 넘지 않아요. 전체가 조금 작아진 만큼은, 휴대폰의 소리 크기를 올리면 돼요. 스피커에서도 비슷한 일이 생겨요. 작은 스피커가 낮은 소리를 크게 내려면, 막이 훨씬 멀리 움직여야 해요. 막이 움직일 수 있는 거리를 넘으면, 여기서도 소리가 찌그러져요.</p>
+      <figure>
+        <img src="/blog/music/img/06-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="전체가 조금 작아진 만큼은, 휴대폰의 소리 크기를 올리면 돼요.">
+        <figcaption>전체가 조금 작아진 만큼은, 휴대폰의 소리 크기를 올리면 돼요.</figcaption>
+      </figure>
+      <p>그래서 크게 올리기보다, 거슬리는 쪽을 조금 줄이는 게 먼저예요.</p>
+      <h2>이어폰 버릇 고치기</h2>
+      <p>이퀄라이저는 스피커와 이어폰의 버릇을 고치는 데도 써요. 이어폰마다, 높이별로 소리를 내는 힘이 조금씩 달라요. 같은 크기의 소리를 넣어도, 어떤 이어폰은 낮은 소리가 약하게 나와요. 어떤 이어폰은, 특정 높이가 유난히 튀어나오고요. 이걸 재려면, 귀 모양을 본뜬 틀 안에 마이크를 넣고 이어폰을 씌워요. 낮은 소리부터 높은 소리까지 같은 크기로 차례로 틀고, 마이크에 닿은 크기를 적어요.</p>
+      <p>높이별로 적은 값을 이으면, 이 이어폰의 곡선이 나와요. 이 곡선을 위아래로 뒤집은 모양으로, 이퀄라이저를 맞춰요. 이어폰이 약한 곳은 올리고, 튀어나온 곳은 내리는 거예요. 둘을 겹치면, 높이마다 거의 고른 곡선이 돼요. 이어폰 이름을 고르면, 미리 맞춘 곡선을 넣어 주는 앱도 있어요. 사람의 귀도, 저마다 조금씩 달라요.</p>
+      <figure>
+        <img src="/blog/music/img/06-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="둘을 겹치면, 높이마다 거의 고른 곡선이 돼요.">
+        <figcaption>둘을 겹치면, 높이마다 거의 고른 곡선이 돼요.</figcaption>
+      </figure>
+      <p>어떤 휴대폰은 높이별로 작은 삐 소리를 들려주고, 들리는지 눌러 보게 해요. 잘 안 들리는 높이를 조금 올려서, 그 사람에게 맞는 곡선을 만들어요. 이것도 결국, 높이마다 숫자를 곱하는 같은 장치예요.</p>
+      <h2>정리</h2>
+      <p>정리하면, 이퀄라이저는 소리를 높이별로 나눠서 크기를 바꾸고, 다시 더해요. 막대 하나는 특정 높이 근처를 바꾸는 필터고, 필터는 늦춘 사본을 섞어서 만들어요. 종 모양과 선반 모양이 있고, 큐라는 숫자로 폭을 정해요. 두 배는 6데시벨이고, 키우기보다 줄이기가 깨짐 없이 안전해요. 이어폰의 버릇도, 뒤집은 곡선으로 고르게 맞춰요. 이번 연재에서 컴퓨터는, 늘 소리를 높이별로 나눠서 들었어요.</p>
+      <p>떨림의 횟수로 음 높이를 찾았고, 여러 음이 어울리는 화음을 봤어요. 소리가 커지는 순간으로 박자를 짚었고, 소리 그림의 밝은 점으로 곡을 찾았어요. 칸마다 체를 그려 목소리를 떼어 냈고, 오늘은 높이마다 크기를 바꿨어요. 음 높이에서 이퀄라이저까지, 모두 소리를 높이별로 나눠 보는 데서 시작했어요.</p>
+      <figure>
+        <img src="/blog/music/img/06-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="떨림의 횟수로 음 높이를 찾았고, 여러 음이 어울리는 화음을 봤어요.">
+        <figcaption>떨림의 횟수로 음 높이를 찾았고, 여러 음이 어울리는 화음을 봤어요.</figcaption>
+      </figure>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/music/05-separate"><span>이전</span><b>노래에서 목소리만 떼어 내는 방법</b></a>
+    <a class="all" href="/blog/music/">목차</a>
+    <span class="next"></span>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소리를 더해서 소음을 지우는 원리 — 노이즈 캔슬링 1편 — acvi</title>
+<meta name="description" content="노이즈 캔슬링 1편 — 소리를 더해서 소음을 지우는 원리. 소리는 공기 압력의 오르내림 · 같은 소리 둘을 더하면, 반 박자 늦추면 · 어려운 점 세 가지 · 늦음과 물결 길이">
+<link rel="canonical" href="https://acvi.net/blog/anc/01-cancel">
+<meta property="og:title" content="소리를 더해서 소음을 지우는 원리 — 노이즈 캔슬링 1편 — acvi">
+<meta property="og:description" content="노이즈 캔슬링 1편 — 소리를 더해서 소음을 지우는 원리. 소리는 공기 압력의 오르내림 · 같은 소리 둘을 더하면, 반 박자 늦추면 · 어려운 점 세 가지 · 늦음과 물결 길이">
+<meta property="og:url" content="https://acvi.net/blog/anc/01-cancel">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/anc/">노이즈 캔슬링</a><span aria-hidden="true">/</span><span aria-current="page">1편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">노이즈 캔슬링 · 1편</p>
+    <h1>소리를 더해서 소음을 지우는 원리</h1>
+    <p class="desc">소리는 공기 압력의 오르내림 · 같은 소리 둘을 더하면, 반 박자 늦추면 · 어려운 점 세 가지 · 늦음과 물결 길이</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>소리는 공기 압력의 오르내림 · 같은 소리 둘을 더하면, 반 박자 늦추면 · 어려운 점 세 가지 · 늦음과 물결 길이</dd></div><div><dt>선행 지식</dt><dd>없음</dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>지하철 안이에요. 바퀴 소리, 환기 팬 소리, 웅웅거리는 소리가 계속 들려요. 이 소리들이 한데 섞여서, 쉬지 않고 귀로 들어와요. 이어폰의 노이즈 캔슬링을 켜면, 이 소리가 확 줄어들어요. 특히 바닥에 깔리는 낮은 웅웅 소리가 많이 줄어요. 안내 방송이나 사람 말소리는 그보다 덜 줄고요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/01-01.m4a"></audio>
+        <figcaption>지하철 안이에요.</figcaption>
+      </figure>
+      <p>그런데 이어폰은 소리를 막는 마개가 아니에요. 오히려 귀에 소리를 하나 더 틀어 줘요. 소리를 더했는데 조용해지는 거예요. 보통은 소리를 더하면 더 시끄러워지는데 말이에요. 오늘은 이 일이 어떻게 가능한지, 처음부터 차근차근 볼게요. 소리의 정체에서 시작해서, 이어폰 속까지 따라가 볼게요.</p>
+      <figure>
+        <img src="/blog/anc/img/01-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그런데 이어폰은 소리를 막는 마개가 아니에요.">
+        <figcaption>그런데 이어폰은 소리를 막는 마개가 아니에요.</figcaption>
+      </figure>
+      <h2>소리는 공기 압력의 오르내림</h2>
+      <p>먼저 소리가 무엇인지부터 볼게요. 스피커 앞의 공기를 아주 작은 알갱이로 그려 볼게요. 스피커 판이 앞으로 나오면, 앞의 공기가 눌려서 빽빽해져요. 판이 뒤로 물러나면, 공기가 늘어나서 듬성듬성해져요. 이 빽빽함과 듬성듬성함이 번갈아 가며 앞으로 퍼져 나가요. 알갱이 하나하나는 제자리에서 앞뒤로 조금씩 흔들릴 뿐이에요.</p>
+      <p>멀리 가는 건 알갱이가 아니라, 빽빽한 무늬예요. 줄 선 사람들이 앞사람 어깨를 차례로 미는 것과 비슷해요. 사람은 제자리에 있는데, 밀림만 줄을 따라 전해져요. 이게 소리예요. 이 무늬는 공기 속에서 1초에 약 340미터를 나아가요. 판이 1초에 100번 떨면, 빽빽한 곳도 1초에 100번 만들어져요.</p>
+      <figure>
+        <img src="/blog/anc/img/01-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="멀리 가는 건 알갱이가 아니라, 빽빽한 무늬예요.">
+        <figcaption>멀리 가는 건 알갱이가 아니라, 빽빽한 무늬예요.</figcaption>
+      </figure>
+      <p>이 떨림 횟수를 주파수라고 하고, 100번이면 100헤르츠라고 불러요. 떨림이 잦을수록 높은 소리, 드물수록 낮은 소리로 들려요. 사람 귀는 1초에 20번부터 2만 번쯤 떠는 소리까지 들어요. 귀 앞의 한 점에서 공기 압력을 재 보면, 압력이 올라갔다 내려갔다 하는 물결 모양이 그려져요. 위로 솟은 곳이 빽빽한 순간이고, 아래로 꺼진 곳이 듬성듬성한 순간이에요. 가운데 선은 아무 소리도 없을 때의 보통 압력이에요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/01-02.m4a"></audio>
+        <figcaption>이 떨림 횟수를 주파수라고 하고, 100번이면 100헤르츠라고 불러요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/anc/img/01-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="가운데 선은 아무 소리도 없을 때의 보통 압력이에요.">
+        <figcaption>가운데 선은 아무 소리도 없을 때의 보통 압력이에요.</figcaption>
+      </figure>
+      <p>물결이 높이 솟고 깊이 꺼질수록, 더 큰 소리예요. 귀는 바로 이 압력의 오르내림을 들어요. 정리하면, 소리는 공기 압력의 오르내림이에요. 그리고 이 오르내림은 물결 모양으로 그릴 수 있어요.</p>
+      <h2>같은 소리 둘을 더하면, 반 박자 늦추면</h2>
+      <p>이번에는 스피커 두 개가 같은 소리를 낸다고 해 볼게요. 두 물결이 같은 순간에 솟고, 같은 순간에 꺼지면, 높이가 같은 두 물결이, 같은 박자로 움직이는 거예요. 귀 앞에서는 두 압력이 그대로 더해져요. 솟은 곳에 솟은 곳이 더해져서 더 높이 솟고, 꺼진 곳에 꺼진 곳이 더해져서 더 깊이 꺼져요. 물결이 두 배로 커지고, 소리도 커져요. 높이 1에 높이 1을 더하면, 높이 2가 되는 거예요.</p>
+      <p>이제 둘째 스피커를 조금 늦게 움직여 볼게요. 첫째가 솟을 때 둘째는 꺼지도록, 딱 반 박자만 늦춰요. 반 박자는 물결 하나 길이의 딱 절반만큼이에요. 한쪽이 공기를 밀 때, 다른 쪽은 공기를 당겨요. 밀고 당기는 힘이 서로를 지워서, 귀 앞의 압력은 거의 움직이지 않아요. 한 순간을 골라서 숫자로 더해 볼게요.</p>
+      <figure>
+        <img src="/blog/anc/img/01-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이제 둘째 스피커를 조금 늦게 움직여 볼게요.">
+        <figcaption>이제 둘째 스피커를 조금 늦게 움직여 볼게요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/01-03.m4a"></audio>
+        <figcaption>한쪽이 공기를 밀 때, 다른 쪽은 공기를 당겨요.</figcaption>
+      </figure>
+      <p>첫째가 1만큼 솟을 때, 둘째는 1만큼 꺼져 있어요. 1에 빼기 1을 더하면, 합은 0이에요. 다른 순간을 골라도, 합은 늘 0 근처에 머물러요. 두 스피커는 분명히 소리를 내고 있는데, 귀에는 거의 아무것도 들리지 않아요. 이렇게 소리가 서로 지워지는 것을 상쇄 간섭이라고 불러요.</p>
+      <p>반대로, 소리가 커지는 쪽은 보강 간섭이라고 불러요. 두 소리가 부딪쳐서 멈추는 건 아니에요. 두 물결은 그대로 지나가고, 이 자리에서 더한 값이 0일 뿐이에요.</p>
+      <p>그래서 반대 소리는 귀 바로 앞에서 맞춰야 해요. 노이즈 캔슬링의 핵심은 이 한 가지예요. 지하철 소음이 첫째 스피커라면, 이어폰이 둘째 스피커 역할을 하는 거예요. 소음과 정반대로 움직이는 소리를 만들어서, 귀 앞에서 더하는 거예요. 소음과 반대 소리의 합이 0에 가까워지면 성공이에요.</p>
+      <figure>
+        <img src="/blog/anc/img/01-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 반대 소리는 귀 바로 앞에서 맞춰야 해요.">
+        <figcaption>그래서 반대 소리는 귀 바로 앞에서 맞춰야 해요.</figcaption>
+      </figure>
+      <h2>어려운 점 세 가지</h2>
+      <p>말은 쉽지만, 실제로 해 보면 어려운 점이 세 가지 있어요. 첫째, 소음이 어떻게 생겼는지 미리 알아야 해요. 모르는 소리는 뒤집을 수가 없어요.</p>
+      <p>그래서 이어폰 바깥쪽에는 작은 마이크가 달려 있어요. 이 마이크가 밖에서 들어오는 소음을 계속 듣고 있어요. 마이크는 공기의 오르내림을 전기 신호로 바꿔요.</p>
+      <p>그래서 칩은 소음의 모양을 숫자로 받아 볼 수 있어요. 칩은 받은 모양을 위아래로 뒤집어요. 솟은 곳은 꺼지게, 꺼진 곳은 솟게 바꾸는 거예요.</p>
+      <figure>
+        <img src="/blog/anc/img/01-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="솟은 곳은 꺼지게, 꺼진 곳은 솟게 바꾸는 거예요.">
+        <figcaption>솟은 곳은 꺼지게, 꺼진 곳은 솟게 바꾸는 거예요.</figcaption>
+      </figure>
+      <p>둘째, 뒤집은 소리를 제때 내야 해요. 반대 소리는 소음이 귀에 닿는 바로 그 순간에 나와야 해요. 마이크가 듣고, 칩이 계산하고, 스피커가 움직이기까지, 아주 짧지만 시간이 걸려요. 그 사이에 소음은 이미 귀 쪽으로 다가와 있어요. 바깥 마이크에서 귀 속까지는 겨우 몇 센티미터예요. 소리는 1만분의 1초 동안에도 3센티미터 넘게 나아가요.</p>
+      <p>그러니 계산에 쓸 수 있는 시간이 아주 짧아요. 늦게 나온 반대 소리는 소음과 어긋나요. 반 박자 어긋나야 할 것이 조금 더 밀리면, 지우는 힘이 약해져요. 많이 밀리면, 오히려 소음을 키우기도 해요. 반 박자가 더 밀려서 한 박자가 되면, 두 물결이 같은 순간에 솟아요. 앞에서 본 것처럼, 그러면 소리는 오히려 커져요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/01-04.m4a"></audio>
+        <figcaption>반 박자 어긋나야 할 것이 조금 더 밀리면, 지우는 힘이 약해져요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/01-05.m4a"></audio>
+        <figcaption>반 박자가 더 밀려서 한 박자가 되면, 두 물결이 같은 순간에 솟아요.</figcaption>
+      </figure>
+      <p>셋째, 소음은 계속 바뀌어요. 지하철 소음도 한순간도 똑같이 머물지 않아요. 열차가 빨라지고, 고개를 돌리고, 이어폰이 귀에서 살짝 움직여요. 그때마다 만들어야 할 반대 소리도 달라져요.</p>
+      <figure>
+        <img src="/blog/anc/img/01-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="지하철 소음도 한순간도 똑같이 머물지 않아요.">
+        <figcaption>지하철 소음도 한순간도 똑같이 머물지 않아요.</figcaption>
+      </figure>
+      <p>그래서 반대 소리는 한 번 만들고 끝이 아니라, 계속 새로 맞춰야 해요. 세 가지를 다시 보면, 미리 알기, 제때 내기, 계속 맞추기예요. 이 중에서 둘째와 셋째를 하나씩 더 자세히 볼게요.</p>
+      <h2>늦음과 물결 길이</h2>
+      <p>둘째 문제, 늦음 때문에 생기는 일을 조금 더 볼게요. 같은 만큼 늦어도, 어떤 소리는 괜찮고 어떤 소리는 망가져요. 어떤 소리가 괜찮은지는 물결 길이에 달려 있어요. 낮은 웅웅 소리는 물결이 길어요. 물결 하나가 지나가는 데 시간이 오래 걸려요. 1초에 100번 떠는 웅웅 소리라면, 물결 하나에 100분의 1초가 걸려요.</p>
+      <p>늦음이 1만분의 1초라면, 물결 하나의 100분의 1밖에 안 돼요. 그래서 조금 늦어도, 물결 길이에 비하면 아주 작은 어긋남이에요. 반대 소리가 거의 정확히 겹쳐서 잘 지워져요. 지우고 남는 소리는 처음의 약 6퍼센트예요. 높은 소리는 물결이 짧아요. 1초에 1000번 떠는 높은 소리라면, 물결 하나에 1000분의 1초가 걸려요.</p>
+      <figure>
+        <img src="/blog/anc/img/01-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 조금 늦어도, 물결 길이에 비하면 아주 작은 어긋남이에요.">
+        <figcaption>그래서 조금 늦어도, 물결 길이에 비하면 아주 작은 어긋남이에요.</figcaption>
+      </figure>
+      <p>똑같이 1만분의 1초 늦으면, 물결 하나의 10분의 1이 어긋나요. 같은 만큼 늦으면, 짧은 물결에서는 큰 어긋남이 돼요. 겹쳐야 할 곳에서 엇갈려서 잘 지워지지 않아요.</p>
+      <p>이번에는 처음 소리의 약 60퍼센트가 남아요. 그래서 노이즈 캔슬링은 열차의 웅웅 소리, 비행기 엔진 소리 같은 낮은 소리를 가장 잘 지워요. 사람 말소리나 그릇 부딪히는 소리 같은 높은 소리는 덜 지워져요.</p>
+      <p>그래서 노이즈 캔슬링을 켜도, 옆 사람 말소리는 꽤 들려요. 높은 소리는 대신 귀를 꽉 채우는 이어팁이 막아 줘요. 이어팁은 귀 통로 입구를 막는 말랑한 고무 마개예요. 마개는 높은 소리를 잘 막고, 낮은 소리는 잘 못 막아요. 낮은 소리는 전자 장치가 지우고, 높은 소리는 마개가 막는 셈이에요. 두 방법이 서로 모자란 쪽을 채워 주는 거예요.</p>
+      <figure>
+        <img src="/blog/anc/img/01-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="높은 소리는 대신 귀를 꽉 채우는 이어팁이 막아 줘요.">
+        <figcaption>높은 소리는 대신 귀를 꽉 채우는 이어팁이 막아 줘요.</figcaption>
+      </figure>
+      <h2>귀 앞 마이크와 계속 바뀌는 소음</h2>
+      <p>이제 셋째 문제, 계속 바뀌는 소음이에요. 이어폰 안쪽, 귀 바로 앞에도 마이크가 하나 더 있어요. 고막 바로 앞에서, 실제로 귀에 닿는 소리를 듣는 자리예요. 이 마이크는 지우고 남은 소리를 들어요. 남은 소리가 크면, 반대 소리가 아직 맞지 않다는 뜻이에요. 남은 소리가 0이면, 반대 소리가 소음과 딱 맞았다는 뜻이고요.</p>
+      <p>칩은 남은 소리가 줄어드는 쪽으로 반대 소리를 조금 고쳐요. 반대 소리를 조금 키우거나, 조금 앞당기는 식이에요. 한 번에 많이 고치지 않고, 조금씩만 고쳐요. 한꺼번에 크게 고치면, 지나쳐서 반대쪽으로 어긋나기 쉬워요. 다시 듣고, 또 조금 고쳐요. 듣고, 견주고, 고치기를 쉬지 않고 이어 가요.</p>
+      <figure>
+        <img src="/blog/anc/img/01-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="반대 소리를 조금 키우거나, 조금 앞당기는 식이에요.">
+        <figcaption>반대 소리를 조금 키우거나, 조금 앞당기는 식이에요.</figcaption>
+      </figure>
+      <p>1초에 수천 번 이걸 되풀이해요. 눈을 한 번 깜빡이는 사이에도 수백 번을 고치는 셈이에요. 그러다 보면 남은 소리가 점점 작아져요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/01-06.m4a"></audio>
+        <figcaption>1초에 수천 번 이걸 되풀이해요.</figcaption>
+      </figure>
+      <p>그래서 열차가 빨라지거나 고개를 돌려도, 금방 다시 맞춰져요. 이렇게 결과를 보면서 스스로 계산을 고쳐 가는 장치를 적응 필터라고 불러요. 필터는 소리 모양을 바꾸는 계산이고, 적응은 상황에 맞춰 바뀐다는 뜻이에요. 바깥 마이크는 앞으로 올 소음을 미리 듣고, 안쪽 마이크는 지우고 남은 소리를 확인해요. 두 마이크가 함께 일해서 반대 소리를 계속 맞춰 가요. 앞에서 본 세 가지 어려움이, 이렇게 하나씩 풀려요.</p>
+      <figure>
+        <img src="/blog/anc/img/01-11.webp" width="1440" height="810" loading="lazy" decoding="async" alt="두 마이크가 함께 일해서 반대 소리를 계속 맞춰 가요.">
+        <figcaption>두 마이크가 함께 일해서 반대 소리를 계속 맞춰 가요.</figcaption>
+      </figure>
+      <p>바깥 마이크로 소음을 미리 알고, 빠른 칩으로 제때 내고, 안쪽 마이크와 적응 필터로 계속 맞춰요.</p>
+      <h2>정리</h2>
+      <p>정리하면, 노이즈 캔슬링은 소리를 막는 게 아니라 소리로 소리를 지워요. 귀에 소리를 하나 더 틀었는데 조용해진 이유가 바로 이거예요. 소음을 듣고, 뒤집고, 제때 내고, 남은 소리를 보며 계속 고쳐요. 지하철에서 켜는 작은 스위치 뒤에서, 이 일이 1초에 수천 번 일어나요. 다음 편에서는 칩이 반대 소리를 조금씩 고치는 계산을 직접 따라가 볼게요.</p>
+      <figure>
+        <img src="/blog/anc/img/01-12.webp" width="1440" height="810" loading="lazy" decoding="async" alt="지하철에서 켜는 작은 스위치 뒤에서, 이 일이 1초에 수천 번 일어나요.">
+        <figcaption>지하철에서 켜는 작은 스위치 뒤에서, 이 일이 1초에 수천 번 일어나요.</figcaption>
+      </figure>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <span class="prev"></span>
+    <a class="all" href="/blog/anc/">목차</a>
+    <a class="next" href="/blog/anc/02-loop"><span>다음</span><b>반대 소리를 스스로 고치는 계산</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>블루투스 음질이 폰마다 다른 이유 — 디지털 오디오 3편 — acvi</title>
+<meta name="description" content="디지털 오디오 3편 — 블루투스 음질이 폰마다 다른 이유. 폰에서 무선 이어폰까지 · 보내기 전에 다시 줄이기: 코덱 · 코덱은 한 가지가 아니다 · 코덱마다 보내는 양">
+<link rel="canonical" href="https://acvi.net/blog/digital-audio/03-bt">
+<meta property="og:title" content="블루투스 음질이 폰마다 다른 이유 — 디지털 오디오 3편 — acvi">
+<meta property="og:description" content="디지털 오디오 3편 — 블루투스 음질이 폰마다 다른 이유. 폰에서 무선 이어폰까지 · 보내기 전에 다시 줄이기: 코덱 · 코덱은 한 가지가 아니다 · 코덱마다 보내는 양">
+<meta property="og:url" content="https://acvi.net/blog/digital-audio/03-bt">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/digital-audio/">디지털 오디오</a><span aria-hidden="true">/</span><span aria-current="page">3편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">디지털 오디오 · 3편</p>
+    <h1>블루투스 음질이 폰마다 다른 이유</h1>
+    <p class="desc">폰에서 무선 이어폰까지 · 보내기 전에 다시 줄이기: 코덱 · 코덱은 한 가지가 아니다 · 코덱마다 보내는 양</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>폰에서 무선 이어폰까지 · 보내기 전에 다시 줄이기: 코덱 · 코덱은 한 가지가 아니다 · 코덱마다 보내는 양</dd></div><div><dt>앞 편</dt><dd><a href="/blog/digital-audio/02-mp3">MP3가 크기를 줄이는 방법</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>무선 이어폰을 쓰다 보면, 폰을 바꿨을 때 소리가 달라졌다고 느낄 때가 있어요. 같은 이어폰에, 같은 노래를 틀었는데도 그래요. 어떤 폰에서는 높은 소리가 또렷한데, 다른 폰에서는 조금 뭉개져 들리기도 해요. 폰에서 이어폰까지 가는 블루투스 연결 안에서, 소리가 한 번 더 바뀌기 때문이에요. 오늘은 블루투스로 소리를 보낼 때, 폰마다 음질이 다른 이유를 볼게요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/digital-audio/snd/03-01.m4a"></audio>
+        <figcaption>어떤 폰에서는 높은 소리가 또렷한데, 다른 폰에서는 조금 뭉개져 들리기도 해요.</figcaption>
+      </figure>
+      <p>먼저 지난 편까지의 내용을 짧게 되짚어 볼게요. 디지털 소리는, 소리의 물결을 일정한 간격으로 재서 숫자로 적은 거예요. 음악 CD 방식은 1초에 44,100번 재고, 숫자 하나에 16비트를 써요. 비트는 0이나 1 하나를 적는 작은 칸이에요. 왼쪽과 오른쪽을 따로 적으면, 1초에 1,411,200비트예요. 킬로는 천이니까, 1초에 약 1,411킬로비트예요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/03-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="음악 CD 방식은 1초에 44,100번 재고, 숫자 하나에 16비트를 써요.">
+        <figcaption>음악 CD 방식은 1초에 44,100번 재고, 숫자 하나에 16비트를 써요.</figcaption>
+      </figure>
+      <p>이렇게 1초에 쓰는 비트 수를, 비트레이트라고 불러요. 지난 편에서 본 MP3는, 귀가 못 듣는 부분을 덜어 내서 이 양을 줄였어요. 흔히 쓰는 MP3는 1초에 128킬로비트, 원래의 약 11분의 1이었어요. 이렇게 크기를 줄이는 일을, 압축이라고 불러요.</p>
+      <h2>폰에서 무선 이어폰까지</h2>
+      <p>이제 폰에서 무선 이어폰까지, 소리가 어떻게 가는지 볼게요. 이어폰 단자에 꽂는 유선 이어폰은, 폰이 숫자를 전기 신호로 바꿔서 선으로 보내요. 무선 이어폰은 선이 없으니까, 숫자를 전파에 실어서 보내요. 이 전파 연결 방식이 블루투스예요. 이어폰은 받은 숫자를, 안에 든 작은 장치로 다시 전기 신호로 바꿔요. 숫자를 소리로 바꾸는 일이, 폰이 아니라 이어폰 안에서 일어나는 거예요.</p>
+      <p>그런데 전파로 보낼 수 있는 숫자의 양에는 한계가 있어요. 길에 비유하면, 블루투스는 폭이 좁은 길이에요. 1초 동안 이 길을 지나갈 수 있는 비트 수가 정해져 있는 거예요. 게다가 이 길은 노래만 다니는 길이 아니에요. 연결을 유지하는 신호나, 다른 기기와 주고받는 신호도 같이 다녀요. 전파가 깨져서 다시 보내야 할 때도, 같은 길을 써요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/03-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="게다가 이 길은 노래만 다니는 길이 아니에요.">
+        <figcaption>게다가 이 길은 노래만 다니는 길이 아니에요.</figcaption>
+      </figure>
+      <p>그래서 노래에 쓸 수 있는 몫은, 길 전체보다 꽤 적어요. 1초에 1,411킬로비트를 그대로 보내면, 이 몫을 안정적으로 지키기 어려워요. 제때 도착하지 못한 숫자가 생기면, 소리가 끊겨요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/digital-audio/snd/03-02.m4a"></audio>
+        <figcaption>제때 도착하지 못한 숫자가 생기면, 소리가 끊겨요.</figcaption>
+      </figure>
+      <p>정리하면, 블루투스는 1초에 보낼 수 있는 양이 넉넉하지 않은 길이에요.</p>
+      <h2>보내기 전에 다시 줄이기: 코덱</h2>
+      <p>그래서 폰은 이어폰으로 보내기 전에, 숫자 목록을 다시 줄여요. MP3가 크기를 줄였던 것과, 같은 종류의 일이에요. 줄이는 쪽과 푸는 쪽은, 짝이 맞아야 해요. 폰이 어떤 규칙으로 줄였는지 이어폰이 알아야, 다시 풀 수 있어요. 줄이고 푸는 이 규칙 한 벌을, 코덱이라고 불러요. 블루투스로 소리를 보내는 순서를, 처음부터 따라가 볼게요.</p>
+      <p>폰은 먼저 노래 파일을 열어요. MP3 파일이라면, 이걸 풀어서 다시 숫자 목록으로 만들어요. 알림 소리를 섞는 일도, 이 숫자 목록에서 해요. 그다음, 블루투스 코덱으로 이 숫자 목록을 다시 줄여요. 줄인 숫자를 작은 묶음으로 나눠서, 전파로 보내요. 이어폰은 묶음을 받아서, 같은 코덱으로 풀어요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/03-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그다음, 블루투스 코덱으로 이 숫자 목록을 다시 줄여요.">
+        <figcaption>그다음, 블루투스 코덱으로 이 숫자 목록을 다시 줄여요.</figcaption>
+      </figure>
+      <p>풀린 숫자 목록을 전기 신호로 바꾸고, 작은 스피커를 울려요. 그래서 귀에 닿는 소리는, 블루투스 코덱을 한 번 거친 소리예요. 이 코덱이 무엇이냐에 따라, 음질이 달라지는 거예요.</p>
+      <h2>코덱은 한 가지가 아니다</h2>
+      <p>그런데 코덱은 한 가지가 아니에요. 블루투스로 소리를 보내는 코덱은, 여러 회사가 만든 여러 가지가 있어요. 폰도 이어폰도, 그중 몇 가지만 알아요. 둘이 같은 코덱을 알아야만, 그 코덱을 쓸 수 있어요.</p>
+      <p>그래서 연결할 때, 폰과 이어폰이 서로 맞춰 보는 과정이 있어요. 폰이 이어폰에게, 알고 있는 코덱 목록을 물어봐요. 이어폰은 자기가 아는 코덱 목록을 알려 줘요. 폰은 둘 다 아는 코덱 중에서, 하나를 골라요. 보통은 그중에서, 폰이 먼저 쓰도록 정해 둔 코덱을 골라요. 모든 블루투스 음향 기기가 반드시 알아야 하는 코덱이 하나 있어요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/03-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이어폰은 자기가 아는 코덱 목록을 알려 줘요.">
+        <figcaption>이어폰은 자기가 아는 코덱 목록을 알려 줘요.</figcaption>
+      </figure>
+      <p>바로 SBC라는 코덱이에요. 그래서 다른 코덱이 하나도 안 맞아도, 최소한 SBC로는 소리가 나요. 이제 같은 이어폰을, 두 폰에 연결해 볼게요. 이 이어폰은 SBC와 AAC, 그리고 LDAC를 안다고 할게요.</p>
+      <p>첫 번째 폰은 SBC와 AAC를 알아요. 둘 다 아는 건 SBC와 AAC라서, 이 둘 중에서 골라요. 두 번째 폰은 SBC와 LDAC를 안다고 할게요.</p>
+      <p>그러면 이번에는 LDAC로 연결될 수 있어요. 같은 이어폰이라도, 폰에 따라 쓰는 코덱이 달라지는 거예요. 실제로 아이폰은 SBC와 AAC를 쓰고, LDAC는 쓰지 않아요. 안드로이드 폰은 기종에 따라, 아는 코덱이 조금씩 달라요. 안드로이드 폰에서는 개발자 옵션 화면에서, 지금 쓰는 코덱을 볼 수 있어요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/03-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="같은 이어폰이라도, 폰에 따라 쓰는 코덱이 달라지는 거예요.">
+        <figcaption>같은 이어폰이라도, 폰에 따라 쓰는 코덱이 달라지는 거예요.</figcaption>
+      </figure>
+      <p>정리하면, 폰과 이어폰이 둘 다 아는 코덱 중에서 하나가 골라져요.</p>
+      <h2>코덱마다 보내는 양</h2>
+      <p>이제 코덱마다 1초에 보내는 양을 비교해 볼게요. 기준은 원래 숫자 목록, 1초에 약 1,411킬로비트예요. SBC는 높은 음질 설정에서, 1초에 약 328킬로비트예요. 원래의 약 4분의 1이에요. SBC는 소리를 음높이별로, 4칸이나 8칸으로만 나눠요. MP3가 576칸으로 나눈 것에 비하면, 아주 거칠게 나누는 거예요.</p>
+      <p>대신 계산이 가벼워서, 작은 이어폰에서도 쉽게 풀 수 있어요. AAC는 MP3의 뒤를 잇는 방식이에요. 같은 양이라면, 보통 MP3보다 소리를 더 잘 지켜요. 블루투스에서는 흔히 1초에 약 256킬로비트로 보내요. aptX라는 코덱은, 원래 숫자 목록을 딱 4분의 1로 줄여요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/03-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="대신 계산이 가벼워서, 작은 이어폰에서도 쉽게 풀 수 있어요.">
+        <figcaption>대신 계산이 가벼워서, 작은 이어폰에서도 쉽게 풀 수 있어요.</figcaption>
+      </figure>
+      <p>그래서 1초에 약 352킬로비트예요. LDAC는 1초에 330, 660, 990킬로비트, 세 단계 중 하나로 보내요. 가장 높은 990킬로비트는, 원래의 약 70퍼센트예요.</p>
+      <p>그런데 양이 많다고, 무조건 소리가 좋은 건 아니에요. 줄이는 솜씨가 좋으면, 적은 양으로도 귀에는 비슷하게 들려요. 지난 편의 귀 모형처럼, 덜어 낼 곳을 잘 고르는 코덱이 있는 거예요. 또 같은 이름의 코덱이라도, 폰마다 설정과 솜씨가 달라요. SBC도 폰에 따라, 1초에 보내는 양을 더 낮게 정해 두기도 해요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/03-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="SBC도 폰에 따라, 1초에 보내는 양을 더 낮게 정해 두기도 해요.">
+        <figcaption>SBC도 폰에 따라, 1초에 보내는 양을 더 낮게 정해 두기도 해요.</figcaption>
+      </figure>
+      <p>그래서 같은 SBC라도, 폰마다 소리가 조금 다를 수 있어요. 그리고 이 코덱들은 모두, 풀었을 때 원래 숫자로 똑같이 돌아오지는 않아요. 조금씩은 덜어 내고 보내는 거예요.</p>
+      <p>정리하면, 코덱마다 1초에 보내는 양과 줄이는 솜씨가 달라요.</p>
+      <h2>이미 줄인 소리를 또 줄이면</h2>
+      <p>여기서 지난 편과 이어지는 문제가 하나 있어요. 폰에 담긴 노래가 MP3라면, 이미 한 번 줄인 소리예요. 폰은 이 MP3를 풀어서, 숫자 목록으로 만들어요.</p>
+      <p>하지만 MP3가 버린 칸은, 풀어도 돌아오지 않아요. 이 숫자 목록을, 블루투스 코덱이 다시 줄여요. 블루투스 코덱은 MP3가 무엇을 버렸는지 모르고, 따로 판단해요.</p>
+      <p>그래서 두 번 줄이면, 덜어 낸 것이 겹쳐 쌓여요. 지난 편에서, MP3를 다시 MP3로 바꿀 때마다 더 버려진다고 했던 것과 같아요. 한 번 줄일 때는 티가 안 나던 것이, 두 번째에는 들리기 시작하기도 해요. 원래 숫자 목록을 그대로 담은 파일이라도, 블루투스에서는 한 번은 줄여져요. 파일이 아무리 좋아도, 이어폰까지 가는 길에서 한 번 더 줄이는 거예요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/03-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="한 번 줄일 때는 티가 안 나던 것이, 두 번째에는 들리기 시작하기도 해요.">
+        <figcaption>한 번 줄일 때는 티가 안 나던 것이, 두 번째에는 들리기 시작하기도 해요.</figcaption>
+      </figure>
+      <p>그래서 블루투스에서는, 파일과 코덱 둘 다 소리에 영향을 줘요. 정리하면, 이미 줄인 소리를 다시 줄이면 덜어 낸 것이 쌓여요.</p>
+      <h2>길이 붐빌 때</h2>
+      <p>이번에는 길이 붐빌 때를 볼게요. 블루투스는 2.4기가헤르츠 대역의 전파를 써요. 많은 와이파이 공유기와 전자레인지도, 같은 대역을 써요. 사람이 많은 곳에서는, 주변 기기들의 전파가 이 대역에 몰려요. 블루투스는 부딪힘을 피하려고, 쓰는 주파수를 1초에 최대 1,600번 바꿔 가며 보내요. 그래도 다른 전파와 겹치면, 묶음 일부가 깨져서 도착해요.</p>
+      <p>사람 몸도 이 전파를 꽤 막아요. 폰을 뒷주머니에 넣으면, 몸이 가로막아서 연결이 약해지기도 해요. 깨진 묶음은 다시 보내야 하고, 다시 보내는 만큼 길이 더 좁아져요.</p>
+      <p>그래서 많은 폰과 이어폰은, 전파가 나빠지면 1초에 보내는 양을 낮춰요. LDAC라면 990에서 660, 다시 330킬로비트로 내려가요. 양이 줄어든 만큼, 더 많이 덜어 내야 해요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/03-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 많은 폰과 이어폰은, 전파가 나빠지면 1초에 보내는 양을 낮춰요.">
+        <figcaption>그래서 많은 폰과 이어폰은, 전파가 나빠지면 1초에 보내는 양을 낮춰요.</figcaption>
+      </figure>
+      <p>그래서 붐비는 곳에서는, 소리가 조금 거칠어질 수 있어요. 양을 낮춰도 모자라면, 그때는 소리가 잠깐씩 끊겨요. 끊기는 것보다는, 조금 거친 소리가 듣기에 낫기 때문에 양을 낮추는 거예요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/digital-audio/snd/03-03.m4a"></audio>
+        <figcaption>그래서 붐비는 곳에서는, 소리가 조금 거칠어질 수 있어요.</figcaption>
+      </figure>
+      <p>정리하면, 전파가 붐비면 보내는 양을 줄여서 끊김을 막아요.</p>
+      <h2>소리가 늦게 들리는 문제</h2>
+      <p>마지막으로, 소리가 늦게 들리는 문제를 볼게요. 블루투스 이어폰으로 영상을 보면, 입 모양과 소리가 어긋날 때가 있어요. 소리가 화면보다 조금 늦게 도착하기 때문이에요. 늦어지는 이유는, 여러 단계에 조금씩 나뉘어 있어요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/digital-audio/snd/03-04.m4a"></audio>
+        <figcaption>블루투스 이어폰으로 영상을 보면, 입 모양과 소리가 어긋날 때가 있어요.</figcaption>
+      </figure>
+      <p>먼저 코덱은, 숫자를 한 토막씩 모아서 줄여요. 토막이 다 모일 때까지 기다려야 하니까, 그만큼 늦어져요. 묶음을 전파로 보내고, 깨진 묶음을 다시 보내는 데도 시간이 들어요. 그리고 이어폰은 받은 묶음을, 바로 틀지 않고 조금 쌓아 둬요. 쌓아 둔 게 있어야, 묶음이 잠깐 늦게 와도 소리가 끊기지 않아요. 대신 쌓아 둔 만큼, 소리는 늦게 나와요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/03-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그리고 이어폰은 받은 묶음을, 바로 틀지 않고 조금 쌓아 둬요.">
+        <figcaption>그리고 이어폰은 받은 묶음을, 바로 틀지 않고 조금 쌓아 둬요.</figcaption>
+      </figure>
+      <p>다 합치면, 흔히 0.1초에서 0.3초쯤 늦어요. 0.2초면, 1초에 30장을 넘기는 영상에서 6장이에요. 그래서 많은 동영상 앱은, 이 늦음만큼 화면을 늦춰서 소리와 맞춰요. 게임처럼 바로 반응해야 하는 것은, 화면을 늦출 수가 없어요.</p>
+      <p>그래서 게임에서는, 소리가 늦게 들리는 게 더 잘 느껴져요. 쌓아 두는 양을 줄이면 덜 늦지만, 그만큼 끊기기 쉬워요. 음질과 끊김과 늦음 사이에서, 폰과 이어폰이 저마다 다르게 맞춰 둔 거예요. 정리해 볼게요. 블루투스는 1초에 보낼 수 있는 양이 넉넉하지 않은 길이에요.</p>
+      <p>그래서 폰은 보내기 전에, 코덱으로 숫자 목록을 다시 줄여요. 코덱은 폰과 이어폰이 둘 다 아는 것 중에서 하나가 골라지고요. 코덱마다 1초에 보내는 양과, 줄이는 솜씨가 달라요. 이미 줄인 MP3는 한 번 더 줄여지고, 붐비는 곳에서는 양이 더 낮아져요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/03-11.webp" width="1440" height="810" loading="lazy" decoding="async" alt="코덱은 폰과 이어폰이 둘 다 아는 것 중에서 하나가 골라지고요.">
+        <figcaption>코덱은 폰과 이어폰이 둘 다 아는 것 중에서 하나가 골라지고요.</figcaption>
+      </figure>
+      <p>그래서 같은 이어폰이라도, 폰에 따라 들리는 소리가 달라지는 거예요. 다음 편에서는 아무것도 버리지 않고 크기를 줄이는, 무손실 음원이 줄어드는 방법을 볼게요.</p>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/digital-audio/02-mp3"><span>이전</span><b>MP3가 크기를 줄이는 방법</b></a>
+    <a class="all" href="/blog/digital-audio/">목차</a>
+    <a class="next" href="/blog/digital-audio/04-lossless"><span>다음</span><b>무손실 음원이 줄어드는 방법</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

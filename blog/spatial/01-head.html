@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>눈을 감아도 소리 방향을 아는 이유 — 공간 음향 1편 — acvi</title>
+<meta name="description" content="공간 음향 1편 — 눈을 감아도 소리 방향을 아는 이유. 첫 번째 단서: 도착 시간 차이 · 두 번째 단서: 크기 차이 · 두 단서로 풀리지 않는 앞뒤 · 귓바퀴가 만드는 높이별 모양">
+<link rel="canonical" href="https://acvi.net/blog/spatial/01-head">
+<meta property="og:title" content="눈을 감아도 소리 방향을 아는 이유 — 공간 음향 1편 — acvi">
+<meta property="og:description" content="공간 음향 1편 — 눈을 감아도 소리 방향을 아는 이유. 첫 번째 단서: 도착 시간 차이 · 두 번째 단서: 크기 차이 · 두 단서로 풀리지 않는 앞뒤 · 귓바퀴가 만드는 높이별 모양">
+<meta property="og:url" content="https://acvi.net/blog/spatial/01-head">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/spatial/">공간 음향</a><span aria-hidden="true">/</span><span aria-current="page">1편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">공간 음향 · 1편</p>
+    <h1>눈을 감아도 소리 방향을 아는 이유</h1>
+    <p class="desc">첫 번째 단서: 도착 시간 차이 · 두 번째 단서: 크기 차이 · 두 단서로 풀리지 않는 앞뒤 · 귓바퀴가 만드는 높이별 모양</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>첫 번째 단서: 도착 시간 차이 · 두 번째 단서: 크기 차이 · 두 단서로 풀리지 않는 앞뒤 · 귓바퀴가 만드는 높이별 모양</dd></div><div><dt>선행 지식</dt><dd>없음</dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>눈을 감고 있어도, 누가 왼쪽에서 부르면 왼쪽인 걸 알아요. 고개를 돌리지 않아도, 손으로 그쪽을 바로 가리킬 수 있고요. 뒤에서 누가 걸어오면, 발소리만으로 뒤에 있는 걸 알아요. 귀는 두 개뿐인데, 앞인지 뒤인지, 위인지 아래인지도 꽤 잘 맞혀요. 눈은 앞쪽만 보지만, 귀는 사방에서 오는 소리를 다 들어요.</p>
+      <figure>
+        <img src="/blog/spatial/img/01-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="눈은 앞쪽만 보지만, 귀는 사방에서 오는 소리를 다 들어요.">
+        <figcaption>눈은 앞쪽만 보지만, 귀는 사방에서 오는 소리를 다 들어요.</figcaption>
+      </figure>
+      <p>그래서 보이지 않는 곳의 일을 먼저 알려 주는 게 귀예요. 오늘은 귀가 소리의 방향을 알아내는 방법을 차례로 볼게요. 단서는 모두 세 가지예요. 하나씩 풀어 보고, 마지막에는 이어폰이 이걸 쓰는 방법도 볼게요.</p>
+      <h2>첫 번째 단서: 도착 시간 차이</h2>
+      <p>먼저 소리가 왼쪽에서 난다고 해 볼게요. 소리는 공기 알갱이가 차례로 밀고 당기며 퍼지는 떨림이에요. 그래서 퍼지는 데 시간이 걸려요. 멀리서 공을 차면, 차는 모습이 먼저 보이고 소리는 조금 뒤에 들려요. 소리는 1초에 340미터쯤 가요. 소리는 왼쪽 귀에 먼저 닿고, 머리를 돌아 오른쪽 귀에 조금 늦게 닿아요.</p>
+      <p>오른쪽 귀까지 가는 길이, 왼쪽 귀까지 가는 길보다 길어서예요. 머리를 빙 돌아가는 만큼, 23센티미터쯤 더 가야 해요. 그 차이는 아주 짧아요. 직접 계산해 볼게요. 1초에 340미터면, 1천분의 1초에는 34센티미터를 가요. 더 가야 하는 길은 23센티미터니까, 그 3분의 2쯤이에요.</p>
+      <figure>
+        <img src="/blog/spatial/img/01-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="머리를 빙 돌아가는 만큼, 23센티미터쯤 더 가야 해요.">
+        <figcaption>머리를 빙 돌아가는 만큼, 23센티미터쯤 더 가야 해요.</figcaption>
+      </figure>
+      <p>가장 길어도 1천분의 0.7초쯤이에요. 눈을 한 번 깜빡이는 데 0.1초쯤 걸려요. 그보다 백 배 넘게 짧은 시간이에요. 뇌는 이 작은 시간 차이를 알아채요. 양쪽 귀에서 오는 신호는, 뇌로 가는 길에 한곳에서 처음 만나요. 거기 있는 신경 세포들이, 어느 쪽 신호가 먼저 왔는지 견줘요.</p>
+      <p>정면 가까이에서는 1천분의 0.02초 차이도 알아챌 수 있어요. 소리가 정면에 있으면 두 귀에 동시에 닿고, 옆으로 갈수록 차이가 커져요. 정면에서 조금만 비켜도, 한쪽 길이 조금 더 길어져요. 정확히 옆에 오면 차이가 가장 크고, 1천분의 0.7초가 돼요. 차이 0부터 0.7까지가, 정면부터 옆까지 차례로 맞춰져 있는 셈이에요. 시간 차이를 보면, 소리가 얼마나 옆에 있는지 알 수 있어요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/spatial/snd/01-01.m4a"></audio>
+        <figcaption>소리가 정면에 있으면 두 귀에 동시에 닿고</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/spatial/img/01-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="옆으로 갈수록 차이가 커져요.">
+        <figcaption>옆으로 갈수록 차이가 커져요.</figcaption>
+      </figure>
+      <p>이게 첫 번째 단서, 도착 시간 차이예요.</p>
+      <h2>두 번째 단서: 크기 차이</h2>
+      <p>두 번째 단서는 크기 차이예요. 머리는 소리를 가리는 벽이 되기도 해요. 벽 뒤에 서 있으면, 벽 너머 소리가 작게 들리는 것과 같아요. 소리가 왼쪽에서 오면, 오른쪽 귀는 머리 뒤에 숨은 셈이에요. 오른쪽 귀는 머리 그늘에 있어서, 소리가 조금 작게 들려요. 빛이 막히면 그림자가 생기듯, 소리가 막히면 소리 그늘이 생겨요.</p>
+      <p>다만 소리 그늘은 빛 그림자처럼 또렷하지 않아요. 소리는 물결처럼 막힌 곳을 돌아 들어가거든요. 얼마나 잘 돌아가는지는, 소리의 높이에 달려 있어요. 특히 높은 소리는 머리를 잘 돌아가지 못해서 그늘이 짙어요. 물결 하나의 길이는, 340미터를 1초에 떨리는 횟수로 나누면 나와요. 2000헤르츠는 340 나누기 2000, 17센티미터쯤이에요.</p>
+      <figure>
+        <img src="/blog/spatial/img/01-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="소리는 물결처럼 막힌 곳을 돌아 들어가거든요.">
+        <figcaption>소리는 물결처럼 막힌 곳을 돌아 들어가거든요.</figcaption>
+      </figure>
+      <p>물결이 머리만 해서, 머리에 많이 막혀요. 낮은 소리는 머리를 쉽게 돌아가서, 크기 차이가 거의 없어요. 200헤르츠는 340 나누기 200, 1.7미터예요. 머리보다 열 배쯤 큰 물결이라, 머리를 감싸고 그냥 지나가요. 모퉁이 너머 음악에서 낮은 쿵쿵 소리가 잘 들리는 것도 같은 이유예요. 그렇다고 높은 소리에 시간 차이를 쓰기도 어려워요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/spatial/snd/01-02.m4a"></audio>
+        <figcaption>낮은 소리는 머리를 쉽게 돌아가서, 크기 차이가 거의 없어요.</figcaption>
+      </figure>
+      <p>2000헤르츠는 1천분의 0.5초마다 한 번씩 떨려요. 두 귀 차이는 1천분의 0.7초까지 나서, 그보다 길어요. 그러면 뇌는 어느 물결끼리 짝인지 헷갈려요.</p>
+      <figure>
+        <img src="/blog/spatial/img/01-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그러면 뇌는 어느 물결끼리 짝인지 헷갈려요.">
+        <figcaption>그러면 뇌는 어느 물결끼리 짝인지 헷갈려요.</figcaption>
+      </figure>
+      <p>그래서 뇌는 낮은 소리는 시간 차이로, 높은 소리는 크기 차이로 방향을 재요. 둘이 나뉘는 경계는 대략 1500헤르츠쯤이에요. 말소리나 발소리처럼 여러 높이가 섞인 소리는, 두 단서를 함께 써요. 이렇게 두 번째 단서, 크기 차이까지 왔어요.</p>
+      <h2>두 단서로 풀리지 않는 앞뒤</h2>
+      <p>그런데 두 단서만으로는 풀리지 않는 문제가 있어요. 바로 앞뒤를 헷갈리는 문제예요. 바로 앞에서 나는 소리와 바로 뒤에서 나는 소리는, 두 귀에 똑같이 동시에 닿아요. 앞에서 오든 뒤에서 오든, 두 귀까지 가는 길이가 같으니까요. 시간 차이도, 크기 차이도 없어요. 정면과 뒤만 그런 것도 아니에요.</p>
+      <p>왼쪽 앞 40도와 왼쪽 뒤 40도도, 두 귀에 닿는 차이가 거의 같아요. 두 귀를 잇는 선을 거울로 삼아, 앞뒤가 맞바뀐 자리예요. 위아래로도 그런 자리가 이어져요. 같은 차이를 내는 자리가, 고리처럼 빙 둘러 있어요.</p>
+      <figure>
+        <img src="/blog/spatial/img/01-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="같은 차이를 내는 자리가, 고리처럼 빙 둘러 있어요.">
+        <figcaption>같은 차이를 내는 자리가, 고리처럼 빙 둘러 있어요.</figcaption>
+      </figure>
+      <p>그런데도 우리는 대개 앞뒤를 구별해요. 한 가지 방법은 고개를 살짝 돌리는 거예요. 앞에 있는 소리는, 고개를 왼쪽으로 돌리면 오른쪽 귀에 먼저 닿아요. 뒤에 있는 소리는, 똑같이 돌려도 왼쪽 귀에 먼저 닿고요. 차이가 어느 쪽으로 바뀌는지 보면, 앞뒤가 풀려요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/spatial/snd/01-03.m4a"></audio>
+        <figcaption>뒤에 있는 소리는, 똑같이 돌려도 왼쪽 귀에 먼저 닿고요.</figcaption>
+      </figure>
+      <p>그런데 고개를 돌리지 않고도, 짧은 소리 하나로 앞뒤를 맞힐 때가 많아요.</p>
+      <h2>귓바퀴가 만드는 높이별 모양</h2>
+      <p>여기서 귓바퀴가 일을 해요. 귓바퀴는 머리 옆에 붙은, 귀의 바깥 부분이에요. 귓바퀴는 울퉁불퉁 접힌 모양이에요. 바깥쪽에 둥근 테두리가 있고, 그 안쪽에 둔덕이 있어요. 귀 구멍 앞에는 오목한 그릇이 있고요. 흔히 소리를 모으는 깔때기로만 생각하지만, 그게 다가 아니에요.</p>
+      <p>이 주름이 소리를 살짝 바꿔서, 방향 표시를 붙여요. 소리가 귀 구멍으로 들어갈 때, 일부는 곧장 들어가고, 일부는 귓바퀴 주름에 부딪혀 조금 늦게 들어가요. 주름에 부딪혀 오는 길은, 2센티미터쯤 더 길어요. 1초에 340미터를 가니까, 2센티미터는 1만분의 0.6초쯤이에요. 곧장 온 소리와 늦게 온 소리가 겹치면서, 어떤 높이의 소리는 줄어들어요. 늦게 온 물결이 딱 반 박자 어긋나면, 산과 골이 만나 서로 지워져요.</p>
+      <figure>
+        <img src="/blog/spatial/img/01-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="1초에 340미터를 가니까, 2센티미터는 1만분의 0.6초쯤이에요.">
+        <figcaption>1초에 340미터를 가니까, 2센티미터는 1만분의 0.6초쯤이에요.</figcaption>
+      </figure>
+      <p>반 박자가 1만분의 0.6초면, 1초에 8500번쯤 떨리는 소리예요. 그래서 8500헤르츠 근처가 쑥 줄어들어요. 소리가 어느 방향에서 오느냐에 따라, 줄어드는 높이가 달라져요. 소리가 위에서 오면, 부딪히는 자리가 바뀌고 돌아오는 길이도 바뀌어요. 길이가 바뀌면, 반 박자가 어긋나는 높이도 따라 바뀌어요. 앞에서 온 소리와 뒤에서 온 소리는, 귀 안에서 높이별 모양이 조금 달라요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/spatial/snd/01-04.m4a"></audio>
+        <figcaption>소리가 어느 방향에서 오느냐에 따라, 줄어드는 높이가 달라져요.</figcaption>
+      </figure>
+      <p>뒤에서 온 소리는 귓바퀴 테두리에 가려서, 높은 소리가 더 약해져요. 뇌는 오랫동안 내 귓바퀴의 모양을 배워서, 이 차이로 앞뒤와 위아래를 알아내요. 귓바퀴에 본을 붙여 주름 모양을 바꾸는 실험이 있었어요. 처음에는 위아래를 거의 맞히지 못했어요.</p>
+      <p>그런데 몇 주를 지내자, 새 모양을 익혀서 다시 잘 맞혔어요. 본을 떼자, 원래 귀로도 바로 잘 맞혔고요. 이 단서는 높은 소리에서 생겨요.</p>
+      <figure>
+        <img src="/blog/spatial/img/01-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이 단서는 높은 소리에서 생겨요.">
+        <figcaption>이 단서는 높은 소리에서 생겨요.</figcaption>
+      </figure>
+      <p>그래서 낮은 소리만으로는 위아래를 알기 어려워요. 방향마다 소리가 귀에 들어가며 바뀌는 모양을, 머리 전달 함수라고 불러요. 귓바퀴만이 아니라, 머리와 어깨가 만드는 차이까지 다 들어 있어요. 방향 하나마다, 왼쪽 귀 몫과 오른쪽 귀 몫이 한 쌍씩 있어요. 귓바퀴 모양은 사람마다 달라서, 이 모양도 사람마다 조금씩 달라요. 이게 세 번째 단서, 귓바퀴가 만드는 높이별 모양이에요.</p>
+      <h2>거꾸로 쓰기: 이어폰 속 방향 만들기</h2>
+      <p>이걸 거꾸로 쓰면 재미있는 일이 생겨요. 지금까지는 소리가 귀에 들어가며 모양이 바뀌는 걸 봤어요. 거꾸로, 그 모양을 미리 만들어서 귀에 넣어 줄 수도 있어요. 이어폰은 소리를 귀 바로 안에 넣어 줘요.</p>
+      <p>그러면 소리가 머리도, 귓바퀴도 거치지 않아요. 왼쪽 소리는 왼쪽 귀에만, 오른쪽 소리는 오른쪽 귀에만 들어가요. 그래서 보통 음악은 머릿속 가운데에서 울리는 것처럼 들려요. 왼쪽에만 넣으면 왼쪽 귀 쪽으로 가지만, 여전히 머리 안이에요. 방향 단서가 하나도 없으니, 뇌가 바깥 자리를 정하지 못하는 거예요.</p>
+      <figure>
+        <img src="/blog/spatial/img/01-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="왼쪽에만 넣으면 왼쪽 귀 쪽으로 가지만, 여전히 머리 안이에요.">
+        <figcaption>왼쪽에만 넣으면 왼쪽 귀 쪽으로 가지만, 여전히 머리 안이에요.</figcaption>
+      </figure>
+      <p>그런데 소리에 미리 시간 차이, 크기 차이, 귓바퀴 모양을 입혀서 넣으면, 예를 들어 소리를 왼쪽 앞 50도에 놓고 싶다고 해 볼게요. 왼쪽 귀에는 조금 먼저, 조금 크게 넣어요. 오른쪽 귀에는 1천분의 0.4초쯤 늦게, 조금 작게 넣고요. 그리고 왼쪽 앞 50도에서 온 것 같은 귓바퀴 모양을 씌워요. 뇌는 그 소리가 머리 밖, 그 방향에서 났다고 느껴요. 방 울림을 조금 더해 주면, 바깥에 있는 느낌이 더 살아나요.</p>
+      <p>벽에서 돌아오는 울림도, 소리가 밖에 있다는 단서라서요. 이게 공간 음향이 소리를 머리 밖에 놓는 방법이에요. 그런데 남의 귓바퀴 모양을 쓰면, 앞뒤가 뒤바뀌어 들리기도 해요.</p>
+      <p>그래서 어떤 이어폰은 휴대폰 카메라로 내 귀 모양을 찍어서 맞춰요. 고개를 돌리면 이어폰 속 센서가 그걸 알아채고, 입히는 방향을 반대로 돌려요. 고개를 오른쪽으로 40도 돌리면, 머리 기준으로 소리는 40도 더 왼쪽이에요.</p>
+      <figure>
+        <img src="/blog/spatial/img/01-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="고개를 돌리면 이어폰 속 센서가 그걸 알아채고, 입히는 방향을 반대로 돌려요.">
+        <figcaption>고개를 돌리면 이어폰 속 센서가 그걸 알아채고, 입히는 방향을 반대로 돌려요.</figcaption>
+      </figure>
+      <p>그래서 50도에 40도를 더해, 왼쪽 90도로 입혀요. 그래서 고개를 돌려도, 소리는 제자리에 머무는 것처럼 들려요. 앞에서 본 고개 돌리기 단서도 살아나서, 앞뒤도 덜 헷갈려요. 고개가 움직이는 동안, 이 계산을 쉬지 않고 다시 해요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/spatial/snd/01-05.m4a"></audio>
+        <figcaption>그래서 고개를 돌려도, 소리는 제자리에 머무는 것처럼 들려요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/spatial/snd/01-06.m4a"></audio>
+        <figcaption>고개가 움직이는 동안, 이 계산을 쉬지 않고 다시 해요.</figcaption>
+      </figure>
+      <h2>정리</h2>
+      <p>정리하면, 귀 두 개로 방향을 아는 단서는 세 가지예요. 도착 시간 차이, 크기 차이, 그리고 귓바퀴가 만드는 높이별 모양이에요. 시간 차이는 낮은 소리에서, 소리가 얼마나 옆에 있는지 알려 줘요. 크기 차이는 높은 소리에서, 같은 걸 알려 주고요. 귓바퀴 모양은 앞뒤와 위아래를 갈라 줘요. 그리고 고개를 돌리면, 헷갈리던 앞뒤가 풀려요.</p>
+      <figure>
+        <img src="/blog/spatial/img/01-11.webp" width="1440" height="810" loading="lazy" decoding="async" alt="귓바퀴 모양은 앞뒤와 위아래를 갈라 줘요.">
+        <figcaption>귓바퀴 모양은 앞뒤와 위아래를 갈라 줘요.</figcaption>
+      </figure>
+      <p>이어폰의 공간 음향은, 이 단서를 모두 거꾸로 만들어 넣는 거예요. 다음 편에서는 귀 모양이 소리를 어떻게 바꾸는지, 위아래와 앞뒤를 가리는 단서를 자세히 볼게요.</p>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <span class="prev"></span>
+    <a class="all" href="/blog/spatial/">목차</a>
+    <a class="next" href="/blog/spatial/02-hrtf"><span>다음</span><b>귀 모양이 소리를 바꾸는 방법</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
