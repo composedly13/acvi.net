@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오토튠이 음정을 고치는 방법 — 목소리의 신호처리 4편 — acvi</title>
+<meta name="description" content="목소리의 신호처리 4편 — 오토튠이 음정을 고치는 방법. 맞는 음의 자리: 건반과 배수 · 얼마나 틀렸는지 재기 · 빨리 틀면 생기는 일 · 높이만 바꾸고 봉우리는 그대로">
+<link rel="canonical" href="https://acvi.net/blog/voice/04-autotune">
+<meta property="og:title" content="오토튠이 음정을 고치는 방법 — 목소리의 신호처리 4편 — acvi">
+<meta property="og:description" content="목소리의 신호처리 4편 — 오토튠이 음정을 고치는 방법. 맞는 음의 자리: 건반과 배수 · 얼마나 틀렸는지 재기 · 빨리 틀면 생기는 일 · 높이만 바꾸고 봉우리는 그대로">
+<meta property="og:url" content="https://acvi.net/blog/voice/04-autotune">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/voice/">목소리의 신호처리</a><span aria-hidden="true">/</span><span aria-current="page">4편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">목소리의 신호처리 · 4편</p>
+    <h1>오토튠이 음정을 고치는 방법</h1>
+    <p class="desc">맞는 음의 자리: 건반과 배수 · 얼마나 틀렸는지 재기 · 빨리 틀면 생기는 일 · 높이만 바꾸고 봉우리는 그대로</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>맞는 음의 자리: 건반과 배수 · 얼마나 틀렸는지 재기 · 빨리 틀면 생기는 일 · 높이만 바꾸고 봉우리는 그대로</dd></div><div><dt>앞 편</dt><dd><a href="/blog/voice/03-pitch">목소리 높이를 재는 방법</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>노래를 한 소절 녹음해서, 다시 들어 볼게요. 대부분은 괜찮은데, 한 음이 살짝 낮게 들려요. 틀렸다고 하기엔 애매하고, 맞았다고 하기엔 귀에 걸려요. 이때 음정 보정을 켜면, 그 음이 제자리에 딱 맞춰져요. 목소리는 그대로인데, 높이만 살짝 올라간 거예요. 이런 일을 하는 프로그램을 흔히 오토튠이라고 불러요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/04-01.m4a"></audio>
+        <figcaption>대부분은 괜찮은데, 한 음이 살짝 낮게 들려요.</figcaption>
+      </figure>
+      <p>원래는 한 회사가 만든 프로그램 이름이에요. 오늘은 오토튠이 음정을 고치는 방법을 차근차근 볼게요. 먼저 지난 편까지 본 내용을 짧게 되짚어 볼게요. 목소리는 목 안의 성대가 빠르게 떨리면서 시작해요. 성대가 1초에 떠는 횟수가 목소리 높이예요. 1초에 220번 떨면, 220헤르츠라고 적어요.</p>
+      <figure>
+        <img src="/blog/voice/img/04-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="1초에 220번 떨면, 220헤르츠라고 적어요.">
+        <figcaption>1초에 220번 떨면, 220헤르츠라고 적어요.</figcaption>
+      </figure>
+      <p>이 소리가 목과 입 안의 빈 공간, 곧 관을 지나며 목소리가 돼요. 관은 몇몇 높이를 크게 울려서, 산 모양 봉우리를 만들어요. 이 봉우리 자리가 아인지 이인지, 모음을 정했어요. 지난 편에서는 소리만 듣고 높이를 재는 방법을 봤어요. 물결에서 같은 모양이 되풀이되는 간격, 곧 주기를 찾았어요. 1을 주기로 나누면, 1초에 떠는 횟수가 나왔고요.</p>
+      <p>소리를 짧은 조각으로 잘라 조각마다 재면, 높이 선이 그려졌어요. 오토튠은 바로 이 높이 선에서 출발해요. 할 일은 크게 세 가지예요. 높이를 재고, 맞는 음을 찾고, 그 음으로 옮기는 거예요.</p>
+      <h2>맞는 음의 자리: 건반과 배수</h2>
+      <p>먼저 맞는 음이 어디에 있는지부터 볼게요. 피아노 건반을 다시 꺼내 볼게요. 가운데쯤 있는 라는 1초에 440번 떨려요. 한 옥타브 위의 라는 880, 아래 라는 220이었어요. 옥타브 하나를 올라가면, 떠는 횟수가 두 배가 돼요. 한 옥타브 안에는 흰 건반 일곱 개, 검은 건반 다섯 개, 모두 열두 개가 있어요.</p>
+      <p>바로 옆 건반으로 한 칸 옮기는 걸 반음이라고 불러요. 반음을 열두 번 올라가면, 한 옥타브 위의 같은 음이 돼요. 그러면 반음 하나가 몇 배인지 셈으로 구할 수 있어요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/04-02.m4a"></audio>
+        <figcaption>반음을 열두 번 올라가면, 한 옥타브 위의 같은 음이 돼요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/voice/img/04-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그러면 반음 하나가 몇 배인지 셈으로 구할 수 있어요.">
+        <figcaption>그러면 반음 하나가 몇 배인지 셈으로 구할 수 있어요.</figcaption>
+      </figure>
+      <p>여기서 흔한 오해가 하나 있어요. 220에서 440까지는 220이 늘어나요. 그런데 440에서 880까지는 440이 늘어나요. 같은 한 옥타브인데, 늘어나는 양이 달라요.</p>
+      <p>그래서 음 사이는 더하기가 아니라, 곱하기로 셈해야 해요. 같은 수를 열두 번 곱해서 2가 되는 수를 찾으면 돼요. 그 수는 약 1.0595예요. 반음 하나 올라갈 때마다, 떠는 횟수가 1.0595배가 되는 거예요. 라 440에 1.0595를 곱하면, 약 466이에요. 이게 라 바로 위의 검은 건반이에요.</p>
+      <p>한 번 더 곱하면 약 494, 시 음이에요. 이렇게 열두 번 곱해 가면, 880에 딱 도착해요. 높은 쪽으로 갈수록, 건반 사이 헤르츠 차이는 점점 벌어져요. 그래도 귀에는 반음 하나가 늘 같은 거리로 들려요. 귀는 차이가 아니라 비율로 높이를 듣기 때문이에요. 반음 하나를 다시 백 칸으로 나눠서, 한 칸을 1센트라고 불러요.</p>
+      <figure>
+        <img src="/blog/voice/img/04-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="높은 쪽으로 갈수록, 건반 사이 헤르츠 차이는 점점 벌어져요.">
+        <figcaption>높은 쪽으로 갈수록, 건반 사이 헤르츠 차이는 점점 벌어져요.</figcaption>
+      </figure>
+      <p>반음 하나는 100센트, 한 옥타브는 1200센트예요. 이제 높이를 잴 눈금자가 생긴 거예요.</p>
+      <h2>얼마나 틀렸는지 재기</h2>
+      <p>처음에 낮게 들린 그 음으로 돌아가 볼게요. 부르려던 음은 라, 220헤르츠예요. 그런데 재 보니, 1초에 215번 떨고 있었어요. 건반 눈금 위에 215를 점으로 찍어 볼게요. 라 220보다는 조금 아래, 그 아래 검은 건반보다는 위에 있어요. 아래 검은 건반은 약 207.7헤르츠예요.</p>
+      <p>둘 가운데 어느 쪽이 가까운지 재야 해요. 이것도 차이가 아니라 비율로 재요. 215는 220보다 반음의 10분의 4쯤 낮아요. 센트로 적으면, 40센트 낮은 거예요. 아래 검은 건반과는 60센트쯤 떨어져 있어요. 그러니 가장 가까운 음은 라예요.</p>
+      <figure>
+        <img src="/blog/voice/img/04-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="둘 가운데 어느 쪽이 가까운지 재야 해요.">
+        <figcaption>둘 가운데 어느 쪽이 가까운지 재야 해요.</figcaption>
+      </figure>
+      <p>건반마다 위아래 50센트씩, 자기 몫의 칸을 가진 셈이에요. 재어 낸 높이가 어느 칸에 들었는지만 보면 되는 거예요. 다만 칸 경계 근처에서는 조심해야 해요. 목소리가 경계 위를 오르내리면, 목표 음이 이쪽저쪽으로 바뀌어요.</p>
+      <p>그러면 고친 소리가 두 음 사이를 툭툭 뛰어요. 그래서 노래에 쓰이는 음만 후보로 남겨 두기도 해요. 쓰지 않는 건반을 빼면, 칸이 넓어져서 덜 헷갈려요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/04-03.m4a"></audio>
+        <figcaption>그러면 고친 소리가 두 음 사이를 툭툭 뛰어요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/voice/img/04-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="쓰지 않는 건반을 빼면, 칸이 넓어져서 덜 헷갈려요.">
+        <figcaption>쓰지 않는 건반을 빼면, 칸이 넓어져서 덜 헷갈려요.</figcaption>
+      </figure>
+      <p>이제 얼마나 옮길지 셈해 볼게요. 목표 220을 지금 높이 215로 나누면, 약 1.023이에요. 높이를 1.023배로, 그러니까 2.3퍼센트쯤 올리면 돼요. 반음 하나가 1.0595배였으니, 반음의 절반도 안 되는 작은 이동이에요.</p>
+      <h2>빨리 틀면 생기는 일</h2>
+      <p>이제 높이를 1.023배로 올리는 방법을 찾아볼게요. 가장 쉬운 방법은 녹음을 조금 빨리 트는 거예요. 테이프를 빨리 돌리면, 소리가 높아지는 것과 같아요. 물결이 빨리 지나가니, 1초에 떠는 횟수가 늘어나요. 1.023배 빨리 틀면, 215가 딱 220이 돼요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/04-04.m4a"></audio>
+        <figcaption>1.023배 빨리 틀면, 215가 딱 220이 돼요.</figcaption>
+      </figure>
+      <p>그런데 빨리 틀면, 소리 길이도 함께 줄어들어요. 1초짜리 음이 0.978초로 짧아져요. 이 음이 짧아지면, 다음 음이 앞으로 당겨져서 박자가 어긋나요. 한 옥타브를 올리려면 두 배 빨리 틀어야 하고, 길이는 절반이 돼요. 노래는 박자에 맞춰 흘러가니, 길이는 그대로 둬야 해요.</p>
+      <figure>
+        <img src="/blog/voice/img/04-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="한 옥타브를 올리려면 두 배 빨리 틀어야 하고, 길이는 절반이 돼요.">
+        <figcaption>한 옥타브를 올리려면 두 배 빨리 틀어야 하고, 길이는 절반이 돼요.</figcaption>
+      </figure>
+      <p>그래서 높이와 길이를 따로 다뤄야 해요. 빨리 틀기에는 문제가 하나 더 있어요. 이번에는 소리를 막대 그림으로 보면서 빨리 틀어 볼게요.</p>
+      <h2>높이만 바꾸고 봉우리는 그대로</h2>
+      <p>215헤르츠로 부른 아 소리예요. 막대가 215 간격으로 서 있고, 그 위에 관이 만든 봉우리가 있어요. 아의 첫째 봉우리는 700 근처, 둘째는 1200 근처였어요. 이 소리를 두 배 빨리 틀어 볼게요. 막대 간격이 두 배로 벌어지니, 높이가 한 옥타브 올라가요.</p>
+      <p>그런데 봉우리도 같이 두 배 자리로 밀려나요. 700이 1400으로, 1200이 2400으로 올라가요. 빨리 틀면 소리 속 모든 높이가 똑같이 두 배가 되니까요. 지난 편에서 봉우리 자리는 관의 길이로 정해졌어요. 관이 짧을수록 봉우리가 높았어요. 봉우리가 모두 두 배 자리에 있으면, 관 길이가 절반인 소리처럼 들려요.</p>
+      <p>17센티미터 관이 8.5센티미터로 줄어든 셈이에요. 그래서 아주 작은 동물이 말하는 것 같은 소리가 나요. 흔히 다람쥐 목소리라고 부르는 그 소리예요. 높이만 올리려 했는데, 목소리 주인이 바뀐 것처럼 들려요. 1.023배처럼 조금만 옮길 때도, 봉우리는 그만큼 같이 밀려요. 그러니 봉우리는 제자리에 두고, 막대 간격만 바꿔야 해요.</p>
+      <figure>
+        <img src="/blog/voice/img/04-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 아주 작은 동물이 말하는 것 같은 소리가 나요.">
+        <figcaption>그래서 아주 작은 동물이 말하는 것 같은 소리가 나요.</figcaption>
+      </figure>
+      <p>막대 간격은 성대가, 봉우리는 관이 정한다는 걸 떠올리면 돼요. 성대 떨림만 바꾸고, 관은 건드리지 않는 거예요.</p>
+      <h2>떨림 한 번씩 잘라 다시 놓기</h2>
+      <p>이걸 해내는 방법 가운데, 가장 그림으로 보기 쉬운 방법을 볼게요. 215헤르츠 아 소리의 물결을 크게 늘려 볼게요. 성대가 닫히며 공기를 톡 내보낼 때마다, 물결이 크게 출렁여요. 그 출렁임이 관 안에서 울리다가 잦아들고, 다음 톡이 와요. 이 울림 모양 안에, 관이 만든 봉우리 정보가 들어 있어요.</p>
+      <p>이제 톡이 올 때마다, 그 자리를 가운데 두고 조각을 하나씩 잘라요. 조각은 톡 하나를 가운데 두고, 앞뒤로 한 주기씩 걸쳐요. 조각 양 끝은 부드럽게 줄여서, 소리가 툭 끊기지 않게 해요.</p>
+      <p>이제 조각 사이 간격을 바꿔서 다시 늘어놓아요. 215헤르츠의 주기는 1을 215로 나눈 약 0.00465초예요. 220헤르츠의 주기는 약 0.00455초예요. 조각 간격을 0.00465초에서 0.00455초로 살짝 좁혀서 붙이는 거예요. 겹치는 곳은 두 조각을 그대로 더해요. 톡이 더 촘촘히 오니, 1초에 220번 떠는 소리가 돼요.</p>
+      <figure>
+        <img src="/blog/voice/img/04-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이제 조각 사이 간격을 바꿔서 다시 늘어놓아요.">
+        <figcaption>이제 조각 사이 간격을 바꿔서 다시 늘어놓아요.</figcaption>
+      </figure>
+      <p>그런데 조각 하나 안의 울림 모양은 손대지 않았어요. 그래서 관이 만든 봉우리는 제자리에 그대로 있어요. 막대 그림으로 보면, 막대 간격만 바뀌고 산 모양은 제자리예요. 두 배로 올려도 마찬가지예요. 막대 간격은 두 배로 벌어져도, 봉우리는 700과 1200 근처에 그대로 있어요.</p>
+      <p>이번에는 길이를 볼게요. 간격을 좁히면, 같은 조각 수로는 소리가 조금 일찍 끝나요. 1초 동안 원래 조각은 215개인데, 220개가 필요해요. 모자라는 다섯 개는, 조각 몇 개를 한 번씩 더 써서 채워요. 높이를 내릴 때는 반대로, 간격을 넓히고 조각을 몇 개 건너뛰어요. 이렇게 하면 길이는 그대로 두고, 높이만 바꿀 수 있어요.</p>
+      <figure>
+        <img src="/blog/voice/img/04-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="높이를 내릴 때는 반대로, 간격을 넓히고 조각을 몇 개 건너뛰어요.">
+        <figcaption>높이를 내릴 때는 반대로, 간격을 넓히고 조각을 몇 개 건너뛰어요.</figcaption>
+      </figure>
+      <p>두 배로 올린 소리를, 아까 빨리 튼 소리와 나란히 들어 볼게요. 빨리 튼 소리는 다람쥐 같아요. 조각으로 옮긴 소리는, 같은 사람이 높게 낸 소리로 들려요. 조각을 잘라 다시 붙이는 이 방법은, 높이를 바꾸는 여러 방법 가운데 하나예요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/04-05.m4a"></audio>
+        <figcaption>빨리 튼 소리는 다람쥐 같아요.</figcaption>
+      </figure>
+      <h2>목표 음까지 얼마나 빨리 옮길지</h2>
+      <p>마지막으로, 목표 음까지 얼마나 빨리 옮길지를 볼게요. 노래하는 목소리의 높이 선을 가까이서 볼게요. 한 음을 길게 부를 때도, 선은 가만히 있지 않아요. 1초에 다섯에서 일곱 번쯤, 위아래로 물결치며 떨어요. 이 떨림을 비브라토라고 불러요. 음을 바꿀 때는, 앞 음에서 다음 음으로 미끄러지듯 넘어가요.</p>
+      <p>이런 떨림과 미끄러짐이, 사람 목소리다운 느낌을 줘요. 오토튠에는 목표 음까지 얼마나 빨리 옮길지 정하는 손잡이가 있어요. 천천히 옮기도록 하면, 높이 선이 목표 쪽으로 서서히 끌려가요. 짧은 떨림과 미끄러짐은 거의 그대로 남고, 음의 가운데만 맞춰져요. 듣는 사람은 고친 줄 잘 모르고, 음이 깔끔하다고만 느껴요.</p>
+      <p>이번에는 즉시 옮기도록 해 볼게요. 재어 낸 높이가 어디에 있든, 바로 그 순간 목표 음으로 붙여요. 높이 선이 건반 높이에 딱 붙은 평평한 줄이 돼요. 비브라토의 떨림도 지워져요. 음이 바뀔 때는 미끄러짐 없이, 계단처럼 한 번에 뛰어요. 사람 목소리는 이렇게 움직이지 않으니, 기계 같은 소리로 들려요.</p>
+      <figure>
+        <img src="/blog/voice/img/04-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="재어 낸 높이가 어디에 있든, 바로 그 순간 목표 음으로 붙여요.">
+        <figcaption>재어 낸 높이가 어디에 있든, 바로 그 순간 목표 음으로 붙여요.</figcaption>
+      </figure>
+      <p>천천히 옮긴 소리와 즉시 옮긴 소리를 이어서 들어 볼게요. 이게 흔히 로봇 목소리라고 부르는 오토튠 효과예요. 원래는 음정 실수를 감추려던 기능인데, 이 소리 자체가 개성이 됐어요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/04-06.m4a"></audio>
+        <figcaption>천천히 옮긴 소리와 즉시 옮긴 소리를 이어서 들어 볼게요.</figcaption>
+      </figure>
+      <h2>정리</h2>
+      <p>오늘 내용을 정리해 볼게요. 오토튠은 먼저 짧은 조각마다 목소리 높이를 재요. 건반은 반음마다 1.0595배씩 높아지고, 열두 칸이 한 옥타브예요. 재어 낸 높이에서 가장 가까운 건반을 비율로 찾아요. 목표를 지금 높이로 나누면, 몇 배로 옮길지가 나와요. 그냥 빨리 틀면 길이가 줄고, 봉우리까지 밀려 다람쥐 목소리가 돼요.</p>
+      <figure>
+        <img src="/blog/voice/img/04-11.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그냥 빨리 틀면 길이가 줄고, 봉우리까지 밀려 다람쥐 목소리가 돼요.">
+        <figcaption>그냥 빨리 틀면 길이가 줄고, 봉우리까지 밀려 다람쥐 목소리가 돼요.</figcaption>
+      </figure>
+      <p>톡마다 조각을 잘라 간격만 바꿔 붙이면, 높이만 바뀌어요. 천천히 옮기면 자연스럽고, 즉시 옮기면 로봇 같은 소리가 나요. 다음 편에서는 전화 속 목소리가 답답하게 들리는 이유를 볼게요.</p>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/voice/03-pitch"><span>이전</span><b>목소리 높이를 재는 방법</b></a>
+    <a class="all" href="/blog/voice/">목차</a>
+    <a class="next" href="/blog/voice/05-phone"><span>다음</span><b>전화 목소리가 답답한 이유</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

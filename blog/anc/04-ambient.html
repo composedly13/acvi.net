@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주변음 모드가 바깥소리를 들려주는 방법 — 노이즈 캔슬링 4편 — acvi</title>
+<meta name="description" content="노이즈 캔슬링 4편 — 주변음 모드가 바깥소리를 들려주는 방법. 이어폰을 끼면 먹먹해지는 이유 · 바깥 마이크로 깎인 소리 채우기 · 두 길로 오는 소리의 시간 차 · 내 목소리가 웅웅 울리는 이유">
+<link rel="canonical" href="https://acvi.net/blog/anc/04-ambient">
+<meta property="og:title" content="주변음 모드가 바깥소리를 들려주는 방법 — 노이즈 캔슬링 4편 — acvi">
+<meta property="og:description" content="노이즈 캔슬링 4편 — 주변음 모드가 바깥소리를 들려주는 방법. 이어폰을 끼면 먹먹해지는 이유 · 바깥 마이크로 깎인 소리 채우기 · 두 길로 오는 소리의 시간 차 · 내 목소리가 웅웅 울리는 이유">
+<meta property="og:url" content="https://acvi.net/blog/anc/04-ambient">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/anc/">노이즈 캔슬링</a><span aria-hidden="true">/</span><span aria-current="page">4편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">노이즈 캔슬링 · 4편</p>
+    <h1>주변음 모드가 바깥소리를 들려주는 방법</h1>
+    <p class="desc">이어폰을 끼면 먹먹해지는 이유 · 바깥 마이크로 깎인 소리 채우기 · 두 길로 오는 소리의 시간 차 · 내 목소리가 웅웅 울리는 이유</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>이어폰을 끼면 먹먹해지는 이유 · 바깥 마이크로 깎인 소리 채우기 · 두 길로 오는 소리의 시간 차 · 내 목소리가 웅웅 울리는 이유</dd></div><div><dt>앞 편</dt><dd><a href="/blog/anc/03-earbud">바깥 마이크와 안쪽 마이크가 하는 일</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>카페 계산대 앞에서, 이어폰을 낀 채 줄을 서 있어요. 점원이 뭐라고 말하는데, 소리가 작고 먹먹하게 들려요. 음악을 끄고 노이즈 캔슬링도 껐는데, 그래도 또렷하지 않아요. 이어폰을 빼면 그제야 말이 잘 들려요.</p>
+      <p>그런데 주변음 모드를 켜면, 이어폰을 낀 채로도 말이 또렷해져요. 바깥소리가 이어폰을 뚫고 들어오는 것처럼 들려요. 사실은 이어폰이 바깥소리를 듣고, 귀에 다시 틀어 주는 거예요. 오늘은 주변음 모드가 바깥소리를 들려주는 방법을 볼게요.</p>
+      <p>먼저 지난 편들을 짧게 되짚어 볼게요. 소리는 공기 압력의 오르내림이고, 물결 모양으로 그릴 수 있어요. 소음과 정반대로 오르내리는 소리를 반대 소리라고 불러요. 둘을 귀 앞에서 더하면, 합이 0에 가까워져서 조용해져요. 이어폰 바깥쪽 마이크는 들어오는 소리를 미리 들어요. 안쪽 마이크는 귀 통로 쪽에서, 귀에 실제로 남은 소리를 들어요.</p>
+      <figure>
+        <img src="/blog/anc/img/04-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="소음과 정반대로 오르내리는 소리를 반대 소리라고 불러요.">
+        <figcaption>소음과 정반대로 오르내리는 소리를 반대 소리라고 불러요.</figcaption>
+      </figure>
+      <p>노이즈 캔슬링은 바깥 마이크로 들은 소리를 뒤집어서 내보냈어요. 주변음 모드도 같은 마이크를 써요. 다만 들은 소리를 뒤집지 않고, 그대로 귀에 틀어 줘요. 지우는 대신, 들려주는 거예요.</p>
+      <p>그런데 그냥 틀어 주기만 해서는 자연스럽게 들리지 않아요. 그 까닭을 하나씩 볼게요.</p>
+      <h2>이어폰을 끼면 먹먹해지는 이유</h2>
+      <p>먼저, 이어폰을 끼면 왜 먹먹해지는지 볼게요. 이어폰이 없을 때는, 바깥소리가 귀 통로로 곧장 들어가요. 이어폰을 끼면, 이어팁이 귀 통로 입구를 막아요. 이어팁은 귀 통로 입구를 막는 말랑한 고무 마개예요. 바깥소리는 마개와 이어폰 몸통을 지나면서 약해져요.</p>
+      <p>그런데 모든 소리가 똑같이 약해지지는 않아요. 낮은 소리는 마개를 꽤 잘 지나와요. 물결이 길고 느려서, 마개를 통째로 흔들어 그 떨림이 안으로 전해져요. 높은 소리는 마개에 막혀서 훨씬 많이 줄어요. 높은 소리일수록 더 많이 막히는 거예요. 1편에서 본 것처럼, 마개는 높은 소리를 잘 막고 낮은 소리는 잘 못 막아요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/04-01.m4a"></audio>
+        <figcaption>낮은 소리는 마개를 꽤 잘 지나와요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/anc/img/04-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="물결이 길고 느려서, 마개를 통째로 흔들어 그 떨림이 안으로 전해져요.">
+        <figcaption>물결이 길고 느려서, 마개를 통째로 흔들어 그 떨림이 안으로 전해져요.</figcaption>
+      </figure>
+      <p>그래서 귀에 닿는 바깥소리는, 낮은 쪽만 남은 모양이 돼요. 말소리를 또렷하게 만드는 건 높은 쪽 소리예요. 스, 츠 같은 소리는 높은 쪽에 많이 모여 있어요. 그 높은 쪽이 빠지니까, 말이 뭉개지고 먹먹하게 들려요. 하나가 더 있어요. 열린 귀 통로는, 3000헤르츠 근처 소리를 저절로 조금 키워 줘요.</p>
+      <p>귀 통로는 안쪽 끝이 고막으로 막힌 짧은 관이라서, 이 높이에서 소리가 울려요. 이어폰으로 입구까지 막으면, 이 울림이 사라지거나 다른 높이로 옮겨 가요. 그래서 막힌 귀는 소리가 작아질 뿐 아니라, 높이마다 크기가 달라져요. 이렇게 귀를 막아서 생기는 차이를, 높이별로 그려 볼게요. 왼쪽은 낮은 소리, 오른쪽은 높은 소리예요. 왼쪽은 거의 그대로 들어오고, 오른쪽으로 갈수록 많이 깎여요.</p>
+      <figure>
+        <img src="/blog/anc/img/04-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 막힌 귀는 소리가 작아질 뿐 아니라, 높이마다 크기가 달라져요.">
+        <figcaption>그래서 막힌 귀는 소리가 작아질 뿐 아니라, 높이마다 크기가 달라져요.</figcaption>
+      </figure>
+      <p>주변음 모드가 채워야 할 몫이 바로 이 깎인 부분이에요.</p>
+      <h2>바깥 마이크로 깎인 소리 채우기</h2>
+      <p>이제 바깥 마이크로 이 깎인 부분을 채워 볼게요. 바깥 마이크는 이어폰 바깥면에 있어서, 막히기 전의 소리를 들어요. 칩은 이 소리를 받아서, 이어폰 스피커로 귀 속에 틀어 줘요. 귀 속에는 이제 두 소리가 함께 있어요. 마개를 지나 새어 든 소리, 그리고 스피커가 다시 틀어 준 소리예요. 둘을 더한 것이 고막에 닿아요.</p>
+      <p>목표는 이 합이, 이어폰을 안 꼈을 때의 소리와 같아지는 거예요. 그러려면 높이마다 채우는 양이 달라야 해요. 바깥소리 크기를 1이라고 해 볼게요. 낮은 소리는 0.9가 새어 들어온다고 해 볼게요.</p>
+      <figure>
+        <img src="/blog/anc/img/04-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="목표는 이 합이, 이어폰을 안 꼈을 때의 소리와 같아지는 거예요.">
+        <figcaption>목표는 이 합이, 이어폰을 안 꼈을 때의 소리와 같아지는 거예요.</figcaption>
+      </figure>
+      <p>그러면 스피커는 0.1만 채우면 돼요. 높은 소리는 0.1만 새어 들어온다고 해 볼게요. 그러면 스피커가 0.9를 채워야 해요. 모든 높이를 똑같이 키워서 틀면, 낮은 소리는 넘치고 높은 소리는 모자라요.</p>
+      <p>그래서 칩은 바깥 마이크 소리를 높이별로 나눠서, 칸마다 다르게 키워요. 3000헤르츠 근처는, 사라진 귀 통로의 울림만큼 조금 더 채워요. 이렇게 높이별로 크기를 맞추는 일을 이퀄라이저라고 불러요. 음악 앱에서 높은 소리, 낮은 소리를 올리고 내리는 것과 같은 일이에요.</p>
+      <figure>
+        <img src="/blog/anc/img/04-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="음악 앱에서 높은 소리, 낮은 소리를 올리고 내리는 것과 같은 일이에요.">
+        <figcaption>음악 앱에서 높은 소리, 낮은 소리를 올리고 내리는 것과 같은 일이에요.</figcaption>
+      </figure>
+      <p>그런데 막히는 모양은 이어폰마다, 귀마다 조금씩 달라요. 그래서 어떤 이어폰은 안쪽 마이크로 귀 속 소리를 듣고, 채우는 양을 고쳐요. 2편에서 본 것처럼, 결과를 보면서 조금씩 맞춰 가는 거예요. 채운 소리와 새어 든 소리가 잘 맞으면, 이어폰이 없는 것처럼 들려요.</p>
+      <h2>두 길로 오는 소리의 시간 차</h2>
+      <p>그런데 여기에는 시간 문제가 숨어 있어요. 새어 든 소리는 마개를 지나 곧장 고막에 닿아요. 다시 틀어 준 소리는 마이크, 칩, 스피커를 차례로 거쳐서 와요.</p>
+      <p>그래서 아주 조금 늦게 닿아요. 같은 소리가 두 번, 조금 어긋나서 고막에 닿는 거예요. 1편에서 본 것처럼, 두 물결이 어긋나면 더해지는 모양이 달라져요. 두 소리의 크기가 비슷하다고 해 볼게요. 그리고 늦음이 1000분의 1초라고 해 볼게요. 1초에 500번 떠는 소리는, 물결 하나에 500분의 1초가 걸려요.</p>
+      <figure>
+        <img src="/blog/anc/img/04-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그리고 늦음이 1000분의 1초라고 해 볼게요.">
+        <figcaption>그리고 늦음이 1000분의 1초라고 해 볼게요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/04-02.m4a"></audio>
+        <figcaption>1초에 500번 떠는 소리는, 물결 하나에 500분의 1초가 걸려요.</figcaption>
+      </figure>
+      <p>1000분의 1초는 그 물결의 딱 절반이에요. 반 박자 어긋나니까, 두 소리가 서로 지워져요. 1초에 1000번 떠는 소리는, 1000분의 1초가 물결 하나 길이예요. 딱 한 박자 어긋나면 다시 같이 솟으니까, 소리가 커져요. 1500번에서는 다시 지워지고, 2000번에서는 다시 커져요. 높이를 따라가 보면, 지워지는 곳과 커지는 곳이 번갈아 나와요.</p>
+      <p>모양이 빗을 닮아서, 이걸 빗살 필터라고 불러요. 이렇게 섞인 소리는, 통 속에서 듣는 것처럼 쇳소리가 섞여 울려요. 늦음이 짧을수록, 처음 지워지는 곳이 높은 쪽으로 밀려나요. 늦음이 1만분의 1초면, 처음 지워지는 곳은 5000헤르츠예요.</p>
+      <p>그래서 주변음 모드는 아주 빨리 처리해야 해요. 휴대폰을 거치지 않고, 이어폰 안의 칩이 곧바로 처리해요. 노이즈 캔슬링과 마찬가지로, 아주 짧은 시간 안에 끝내야 하는 일이에요. 다행히 높은 소리는 마개가 많이 막아서, 새어 든 소리가 작아요. 두 소리 중 하나가 훨씬 작으면, 어긋나도 많이 지워지지 않아요. 늦음이 가장 티 나는 건, 두 소리가 비슷한 크기로 섞이는 높이예요.</p>
+      <figure>
+        <img src="/blog/anc/img/04-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="휴대폰을 거치지 않고, 이어폰 안의 칩이 곧바로 처리해요.">
+        <figcaption>휴대폰을 거치지 않고, 이어폰 안의 칩이 곧바로 처리해요.</figcaption>
+      </figure>
+      <h2>내 목소리가 웅웅 울리는 이유</h2>
+      <p>이번에는 내 목소리예요. 이어폰을 끼고 말하면, 내 목소리가 웅웅 크게 울려요. 손가락으로 두 귀를 막고 아 하고 말해도, 같은 일이 생겨요. 내 목소리는 입으로만 나오지 않아요. 목에서 생긴 떨림이 머리뼈를 타고 귀까지 전해져요. 그 떨림이 귀 통로 벽을 흔들어서, 귀 통로 안에도 소리가 생겨요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/04-03.m4a"></audio>
+        <figcaption>이어폰을 끼고 말하면, 내 목소리가 웅웅 크게 울려요.</figcaption>
+      </figure>
+      <p>귀가 열려 있으면, 이 소리 중 낮은 소리는 입구로 빠져나가요. 귀를 막으면, 빠져나갈 곳이 없어서 귀 통로 안에 갇혀요. 그래서 내 목소리의 낮은 쪽이 크게 들려요. 이걸 막힘 효과라고 불러요. 음식을 씹는 소리나 발소리가 쿵쿵 크게 들리는 것도 같은 까닭이에요. 주변음 모드로 바깥소리를 다시 틀어 줘도, 이 웅웅 소리는 그대로 남아요.</p>
+      <figure>
+        <img src="/blog/anc/img/04-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="귀가 열려 있으면, 이 소리 중 낮은 소리는 입구로 빠져나가요.">
+        <figcaption>귀가 열려 있으면, 이 소리 중 낮은 소리는 입구로 빠져나가요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/04-04.m4a"></audio>
+        <figcaption>귀가 열려 있으면, 이 소리 중 낮은 소리는 입구로 빠져나가요.</figcaption>
+      </figure>
+      <p>입에서 나온 목소리는 채워지지만, 갇힌 소리는 빠져나가지 못하니까요. 막힘 효과를 줄이는 방법은 세 가지가 있어요. 첫째, 이어폰에 작은 숨구멍을 내서, 갇힌 낮은 소리가 조금 빠져나가게 해요. 대신 구멍이 크면, 바깥 소음도 그만큼 더 들어와요.</p>
+      <p>둘째, 이어팁이 귀 통로 깊숙이 들어가면 덜해요. 잘 떨리는 입구 쪽 벽이, 막힌 공간 바깥에 남기 때문이에요. 셋째, 안쪽 마이크와 반대 소리를 써요. 안쪽 마이크는 귀 속에 갇힌 웅웅 소리를 들어요. 칩은 그 소리를 뒤집어서, 낮은 쪽만 반대 소리로 지워요. 3편에서 본 되먹임이, 내 목소리를 다듬는 데 쓰이는 거예요.</p>
+      <figure>
+        <img src="/blog/anc/img/04-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="셋째, 안쪽 마이크와 반대 소리를 써요.">
+        <figcaption>셋째, 안쪽 마이크와 반대 소리를 써요.</figcaption>
+      </figure>
+      <p>웅웅 소리는 낮은 소리라서, 되먹임이 잘 지울 수 있어요.</p>
+      <h2>갑자기 큰 소리가 날 때</h2>
+      <p>이번에는 갑자기 큰 소리가 날 때예요. 바로 옆에서 공사장 드릴이 돌기 시작했다고 해 볼게요. 주변음 모드가 이 소리를 그대로 틀어 주면, 귀가 아플 만큼 커져요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/04-05.m4a"></audio>
+        <figcaption>바로 옆에서 공사장 드릴이 돌기 시작했다고 해 볼게요.</figcaption>
+      </figure>
+      <p>그래서 칩은 들어오는 소리의 크기를 계속 재요. 정해 둔 선보다 작은 소리는 그대로 들려줘요. 선을 넘은 소리는, 넘은 만큼을 다 들려주지 않아요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/04-06.m4a"></audio>
+        <figcaption>선을 넘은 소리는, 넘은 만큼을 다 들려주지 않아요.</figcaption>
+      </figure>
+      <p>예를 들어, 선을 4만큼 넘으면 1만큼만 넘게 들려줘요. 작은 소리는 그대로 두고, 큰 소리만 눌러 주는 거예요. 줄이는 빠르기도 중요해요. 소리가 갑자기 커지면, 아주 빨리 줄여요. 소리가 다시 작아지면, 천천히 되돌려요. 빨리 되돌리면, 크기가 출렁여서 귀에 거슬리기 때문이에요.</p>
+      <figure>
+        <img src="/blog/anc/img/04-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="줄이는 빠르기도 중요해요.">
+        <figcaption>줄이는 빠르기도 중요해요.</figcaption>
+      </figure>
+      <p>그런데 마개를 지나 새어 드는 소리는, 틀어 주는 양을 줄여도 그대로예요. 그래서 어떤 이어폰은 이때 반대 소리를 함께 내서, 새어 든 소리까지 줄여요. 주변음 모드가 노이즈 캔슬링을 잠깐 빌려 쓰는 셈이에요.</p>
+      <p>이번에는 대화 소리를 골라서 키우는 방법이에요. 카페에는 말소리 말고도 에어컨 소리, 커피 기계 소리가 섞여 있어요. 모두 똑같이 키우면, 말소리가 다른 소리에 묻혀요. 칩은 먼저 소리를 높이별로 여러 칸에 나눠요. 그리고 칸마다, 그 안의 소리가 말소리 같은지 살펴봐요. 에어컨 소리는 크기가 거의 변하지 않고 꾸준해요.</p>
+      <p>말소리는 한 글자마다 커졌다 작아졌다 해요. 1초에 네 번쯤, 크기가 오르내리는 거예요. 크기가 꾸준한 칸은 줄이고, 오르내리는 칸은 살려요.</p>
+      <figure>
+        <img src="/blog/anc/img/04-11.webp" width="1440" height="810" loading="lazy" decoding="async" alt="1초에 네 번쯤, 크기가 오르내리는 거예요.">
+        <figcaption>1초에 네 번쯤, 크기가 오르내리는 거예요.</figcaption>
+      </figure>
+      <p>그러면 말소리가 다른 소리 위로 떠올라요. 말소리를 또렷하게 하는 높은 쪽 칸은, 조금 더 키우기도 해요. 어떤 이어폰은 앞에 있는 사람 쪽 소리를 더 받아들이기도 해요. 마이크 여러 개에 소리가 닿는 시간 차이로, 소리가 오는 쪽을 가려내는 거예요.</p>
+      <h2>정리</h2>
+      <p>정리해 볼게요. 이어폰을 끼면 마개가 바깥소리를 막고, 높은 소리일수록 많이 막혀요. 주변음 모드는 바깥 마이크 소리를 뒤집지 않고, 귀에 다시 틀어 줘요. 막힌 만큼, 높이별로 다르게 채워 넣어요. 새어 든 소리와 겹쳐 울리지 않게, 아주 빨리 처리해요. 갇혀서 웅웅대는 내 목소리는, 숨구멍과 반대 소리로 줄여요.</p>
+      <figure>
+        <img src="/blog/anc/img/04-12.webp" width="1440" height="810" loading="lazy" decoding="async" alt="갇혀서 웅웅대는 내 목소리는, 숨구멍과 반대 소리로 줄여요.">
+        <figcaption>갇혀서 웅웅대는 내 목소리는, 숨구멍과 반대 소리로 줄여요.</figcaption>
+      </figure>
+      <p>큰 소리는 눌러 주고, 말소리는 골라서 살려요. 같은 마이크와 스피커로, 지우기도 하고 들려주기도 하는 거예요. 다음 편에서는 통화할 때 주변 소리는 빼고, 내 목소리만 남기는 방법을 볼게요.</p>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/anc/03-earbud"><span>이전</span><b>바깥 마이크와 안쪽 마이크가 하는 일</b></a>
+    <a class="all" href="/blog/anc/">목차</a>
+    <a class="next" href="/blog/anc/05-voicecall"><span>다음</span><b>통화할 때 내 목소리만 남기는 방법</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

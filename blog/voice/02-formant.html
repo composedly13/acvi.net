@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아와 이가 다르게 들리는 이유 — 목소리의 신호처리 2편 — acvi</title>
+<meta name="description" content="목소리의 신호처리 2편 — 아와 이가 다르게 들리는 이유. 성대에서 막 나온 소리: 막대 줄 · 성대에서 입술까지의 관 · 막대 줄이 관을 지나면 · 아와 이의 관 모양">
+<link rel="canonical" href="https://acvi.net/blog/voice/02-formant">
+<meta property="og:title" content="아와 이가 다르게 들리는 이유 — 목소리의 신호처리 2편 — acvi">
+<meta property="og:description" content="목소리의 신호처리 2편 — 아와 이가 다르게 들리는 이유. 성대에서 막 나온 소리: 막대 줄 · 성대에서 입술까지의 관 · 막대 줄이 관을 지나면 · 아와 이의 관 모양">
+<meta property="og:url" content="https://acvi.net/blog/voice/02-formant">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/voice/">목소리의 신호처리</a><span aria-hidden="true">/</span><span aria-current="page">2편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">목소리의 신호처리 · 2편</p>
+    <h1>아와 이가 다르게 들리는 이유</h1>
+    <p class="desc">성대에서 막 나온 소리: 막대 줄 · 성대에서 입술까지의 관 · 막대 줄이 관을 지나면 · 아와 이의 관 모양</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>성대에서 막 나온 소리: 막대 줄 · 성대에서 입술까지의 관 · 막대 줄이 관을 지나면 · 아와 이의 관 모양</dd></div><div><dt>앞 편</dt><dd><a href="/blog/voice/01-head">녹음한 내 목소리가 낯선 이유</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>노래 연습을 할 때, 한 음에 맞춰 아, 에, 이, 오, 우를 이어서 소리 내곤 해요. 피아노 건반 하나를 누르고, 그 높이 그대로 모음만 바꾸는 거예요. 목소리 높이는 처음부터 끝까지 똑같아요.</p>
+      <p>그런데 아와 이는 누가 들어도 다른 소리예요. 눈을 감고 들어도, 지금 아인지 이인지 바로 알 수 있어요. 높이가 같다면, 다른 무언가가 두 소리를 가르고 있는 거예요. 오늘은 그 무언가를 하나씩 차근차근 찾아볼게요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/02-01.m4a"></audio>
+        <figcaption>그런데 아와 이는 누가 들어도 다른 소리예요.</figcaption>
+      </figure>
+      <p>먼저 지난 편에서 본 목소리의 두 부분을 짧게 되짚어 볼게요. 목소리는 목 안의 성대에서 시작해요. 성대는 숨길 양옆에 붙은 얇은 막 두 장이에요. 말을 하면, 이 막이 빠르게 붙었다 떨어졌다 해요. 어른 남자는 1초에 백 번쯤 떨려요. 이 떨림이 만든 소리는, 부르르 하는 버즈 소리예요.</p>
+      <figure>
+        <img src="/blog/voice/img/02-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="목소리는 목 안의 성대에서 시작해요.">
+        <figcaption>목소리는 목 안의 성대에서 시작해요.</figcaption>
+      </figure>
+      <p>이 소리가 목과 입 안의 빈 공간을 지나며 목소리가 돼요. 지난 편에서는 이 빈 공간을 관이라고 불렀어요. 성대는 소리의 높이를 정하고, 관은 소리의 색깔을 정해요. 아와 이의 차이는 바로 이 관 쪽에 있어요.</p>
+      <h2>성대에서 막 나온 소리: 막대 줄</h2>
+      <p>먼저 성대에서 막 나온 소리를 자세히 볼게요. 성대가 1초에 백 번 떨리면, 공기가 1초에 백 번 톡톡 끊겨 나가요. 이 소리를 높이별로 나눠 보면, 여러 높이가 함께 들어 있어요. 가로는 소리의 높이, 세로는 그 높이의 소리가 얼마나 큰지예요. 맨 왼쪽 막대가 1초에 백 번 떨리는 소리예요. 그 옆으로 이백, 삼백, 사백 번짜리 막대가 차례로 서 있어요.</p>
+      <p>막대 하나만 따로 들으면, 삐 하는 맑은 소리예요. 막대는 백의 두 배, 세 배, 네 배 자리에만 서요. 그 사이 자리에는 소리가 거의 없어요.</p>
+      <p>그래서 막대들이 빗살처럼 같은 간격으로 늘어서요. 이렇게 두 배, 세 배 자리에 서는 소리들을 배음이라고 불러요. 맨 왼쪽 막대의 높이가, 우리가 듣는 목소리 높이예요. 오른쪽으로 갈수록 막대는 조금씩 작아져요. 높은 배음일수록 힘이 약하다는 뜻이에요.</p>
+      <figure>
+        <img src="/blog/voice/img/02-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="높은 배음일수록 힘이 약하다는 뜻이에요.">
+        <figcaption>높은 배음일수록 힘이 약하다는 뜻이에요.</figcaption>
+      </figure>
+      <p>이번에는 성대가 1초에 이백 번 떨리게 해 볼게요. 그러면 막대 사이 간격도 이백으로 넓어져요. 막대가 이백, 사백, 육백 자리에 서는 거예요. 성대가 빨리 떨릴수록, 빗살 사이가 넓어져요.</p>
+      <p>정리하면, 성대 소리는 고른 간격으로 선 막대 줄이에요. 그 간격이 목소리 높이를 정해요. 그리고 이 막대 줄만으로는, 아도 이도 아닌 버즈 소리예요.</p>
+      <h2>성대에서 입술까지의 관</h2>
+      <p>이제 이 소리가 지나가는 관을 볼게요. 성대에서 입술까지, 구부러진 관을 쭉 펴서 그려 볼게요. 어른 남자라면 길이가 17센티미터쯤 돼요. 관의 한쪽 끝은 성대라서 거의 닫혀 있고, 다른 끝은 입이라서 열려 있어요. 관은 길이에 따라, 잘 울리는 높이가 정해져 있어요. 병에 물을 따를 때를 떠올려 보면 쉬워요.</p>
+      <p>물이 차오를수록, 병에서 나는 소리가 점점 높아져요. 물이 찰수록, 병 속 빈 공간이 짧아지기 때문이에요. 빈 공간이 짧을수록, 잘 울리는 높이가 올라가요. 목 안의 관도 똑같아요. 관이 길면 낮은 높이에서, 짧으면 높은 높이에서 잘 울려요. 소리는 관 안에서 앞뒤로 오가며, 맞는 높이만 크게 울려요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/02-02.m4a"></audio>
+        <figcaption>물이 차오를수록, 병에서 나는 소리가 점점 높아져요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/voice/img/02-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="물이 찰수록, 병 속 빈 공간이 짧아지기 때문이에요.">
+        <figcaption>물이 찰수록, 병 속 빈 공간이 짧아지기 때문이에요.</figcaption>
+      </figure>
+      <p>여기서 파장이라는 말이 필요해요. 파장은 소리가 한 번 떨리는 동안 나아가는 거리예요. 한쪽이 닫히고 한쪽이 열린 관은, 관 길이가 파장의 4분의 1일 때 가장 잘 울려요. 관 길이가 17센티미터니까, 파장은 그 네 배인 68센티미터예요. 소리는 1초에 340미터쯤 나아가요. 340미터를 0.68미터로 나누면 500이에요.</p>
+      <p>그러니까 이 관은 1초에 500번 떨리는 소리를 가장 잘 울려요. 관 길이가 파장의 4분의 3, 4분의 5일 때도 잘 울려요. 그래서 1500, 2500 자리에서도 크게 울려요. 세 자리 사이 간격은 1000으로 고르게 벌어져 있어요. 이 숫자는 성대가 몇 번 떨리는지와는 상관없어요. 오직 관의 길이와 모양으로 정해지는 거예요.</p>
+      <figure>
+        <img src="/blog/voice/img/02-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="관 길이가 파장의 4분의 3, 4분의 5일 때도 잘 울려요.">
+        <figcaption>관 길이가 파장의 4분의 3, 4분의 5일 때도 잘 울려요.</figcaption>
+      </figure>
+      <h2>막대 줄이 관을 지나면</h2>
+      <p>이제 막대 줄과 관을 합쳐 볼게요. 성대 소리가 관을 지나면, 막대마다 커지거나 작아져요. 잘 울리는 높이 근처의 막대는 커져요. 잘 울리지 않는 높이의 막대는 작아져요. 막대 꼭대기를 이어 보면, 산 모양 봉우리가 드러나요. 이 봉우리를 포먼트라고 불러요.</p>
+      <p>여기서는 쉽게 봉우리라고 부를게요. 봉우리 하나하나가, 관이 잘 울리는 높이 하나예요. 가장 낮은 쪽이 첫째 봉우리, 그다음이 둘째 봉우리예요. 막대는 성대가 만들고, 봉우리는 관이 만들어요. 막대 줄은 그대로인데, 그 위에 관이 산 모양을 덧씌운 거예요. 굵기가 고른 관에서 나오는 소리는, 힘을 빼고 낸 어에 가까워요.</p>
+      <figure>
+        <img src="/blog/voice/img/02-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="막대는 성대가 만들고, 봉우리는 관이 만들어요.">
+        <figcaption>막대는 성대가 만들고, 봉우리는 관이 만들어요.</figcaption>
+      </figure>
+      <p>입을 살짝 벌리고 혀를 편하게 둔, 가장 편한 모음이에요. 입과 혀를 움직이면, 관의 굵기가 곳곳에서 달라져요. 그러면 봉우리 자리도 함께 옮겨 가요. 아와 이를 가르는 건 바로 이 봉우리 자리예요.</p>
+      <h2>아와 이의 관 모양</h2>
+      <p>먼저 아를 말할 때 관 모양을 볼게요. 아 할 때는 입이 크게 벌어지고, 혀가 아래로 내려가요. 혀뿌리는 뒤로 밀려서, 목 쪽 관이 좁아져요.</p>
+      <p>그래서 관은 목 쪽이 좁고, 입 쪽이 넓은 나팔 모양이 돼요. 이 모양에서는 첫째 봉우리가 위로 올라가요. 어른 남자 기준으로, 1초에 700번쯤 자리예요.</p>
+      <p>둘째 봉우리는 1200쯤으로, 첫째와 가까이 붙어요. 이번에는 이를 말할 때예요. 이 할 때는 혀가 앞쪽 위로 올라가, 입천장에 가까워져요. 입 쪽 관은 좁은 통로가 되고, 목 쪽은 넓어져요. 아와는 거의 반대 모양이에요. 이 모양에서는 첫째 봉우리가 300쯤으로 내려가요.</p>
+      <figure>
+        <img src="/blog/voice/img/02-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이번에는 이를 말할 때예요.">
+        <figcaption>이번에는 이를 말할 때예요.</figcaption>
+      </figure>
+      <p>둘째 봉우리는 2300쯤으로 훌쩍 올라가요. 두 봉우리 사이가 아주 멀리 벌어지는 거예요. 이가 아보다 밝게 들리는 것도, 높이 올라간 둘째 봉우리 때문이에요.</p>
+      <p>여기서 쓸 만한 규칙이 두 가지 보여요. 입을 크게 벌릴수록, 첫째 봉우리가 올라가요. 혀가 앞으로 나올수록, 둘째 봉우리가 올라가요. 우를 말해 보면, 이 규칙을 한 번 더 확인할 수 있어요. 우 할 때는 입술을 둥글게 모으고, 혀는 뒤쪽 위로 올라가요. 입이 좁으니, 첫째 봉우리는 300쯤으로 낮아요.</p>
+      <figure>
+        <img src="/blog/voice/img/02-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="입이 좁으니, 첫째 봉우리는 300쯤으로 낮아요.">
+        <figcaption>입이 좁으니, 첫째 봉우리는 300쯤으로 낮아요.</figcaption>
+      </figure>
+      <p>혀가 뒤에 있으니, 둘째 봉우리도 800쯤으로 낮아요. 입술을 내밀면 관이 조금 길어져서, 봉우리가 더 내려가요. 이 숫자들은 사람마다 조금씩 달라요. 그래도 아, 이, 우가 놓이는 자리 관계는 거의 같아요.</p>
+      <h2>같은 높이의 아와 이 나란히 보기</h2>
+      <p>이제 같은 높이로 낸 아와 이를 나란히 놓아 볼게요. 두 소리 모두 성대는 1초에 백 번 떨려요. 그래서 막대 간격은 두 그림이 똑같아요. 막대가 서는 자리도, 백, 이백, 삼백으로 똑같아요. 다른 건 막대의 키예요. 아에서는 700 근처 막대들이 크고, 이에서는 그 막대들이 작아요.</p>
+      <p>이에서는 300 근처와 2300 근처 막대가 커요. 같은 막대 줄에, 서로 다른 산 모양이 덧씌워진 거예요. 두 소리를 이어서 들어 볼게요. 높이는 그대로인데, 모음만 바뀌어 들려요. 귀는 이 산 모양의 차이를 듣고, 아와 이를 가려내요. 막대 하나하나보다, 막대들이 그리는 전체 모양을 듣는 거예요.</p>
+      <figure>
+        <img src="/blog/voice/img/02-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이에서는 300 근처와 2300 근처 막대가 커요.">
+        <figcaption>이에서는 300 근처와 2300 근처 막대가 커요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/02-03.m4a"></audio>
+        <figcaption>두 소리를 이어서 들어 볼게요.</figcaption>
+      </figure>
+      <p>이번에는 반대로, 모음은 그대로 두고 높이만 바꿔 볼게요. 아를 1초에 백 번으로 내다가, 이백 번으로 올려요. 막대 간격이 넓어지고, 같은 구간의 막대 수는 절반으로 줄어요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/02-04.m4a"></audio>
+        <figcaption>아를 1초에 백 번으로 내다가, 이백 번으로 올려요.</figcaption>
+      </figure>
+      <p>그런데 산 모양은 제자리에 있어요. 관 모양이 그대로이니, 봉우리 자리도 그대로예요. 그래서 높이가 바뀌어도, 아는 여전히 아로 들려요. 목소리를 높이면 봉우리도 같이 올라간다고 생각하기 쉬워요.</p>
+      <figure>
+        <img src="/blog/voice/img/02-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 높이가 바뀌어도, 아는 여전히 아로 들려요.">
+        <figcaption>그래서 높이가 바뀌어도, 아는 여전히 아로 들려요.</figcaption>
+      </figure>
+      <p>하지만 올라가는 건 막대 간격이고, 봉우리 자리는 관이 정해요. 정리하면, 막대 간격은 높이를, 산 모양은 모음을 정해요. 한 소리 안에 두 정보가 겹쳐 들어 있는 거예요.</p>
+      <h2>속삭임과 다른 상황들</h2>
+      <p>이 원리는 다른 상황에서도 그대로 보여요. 먼저 속삭일 때예요. 속삭일 때는 성대가 떨리지 않아요. 대신 살짝 벌어진 성대 틈으로, 숨이 쉬익 하고 빠져나가요. 이 숨소리에는 고른 막대 줄이 없어요. 온갖 높이가 고르게 섞인, 바람 같은 소리예요.</p>
+      <p>그래도 이 소리가 관을 지나면, 똑같이 봉우리가 생겨요. 그래서 속삭여도 아와 이를 알아들을 수 있어요. 높이는 없어도, 산 모양은 남아 있는 거예요. 다음은 관 길이가 다를 때예요. 아이와 여자는 대체로 어른 남자보다 관이 짧아요. 관이 짧으면, 봉우리가 전체적으로 조금씩 위로 올라가요.</p>
+      <figure>
+        <img src="/blog/voice/img/02-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="아이와 여자는 대체로 어른 남자보다 관이 짧아요.">
+        <figcaption>아이와 여자는 대체로 어른 남자보다 관이 짧아요.</figcaption>
+      </figure>
+      <p>그래도 봉우리끼리 놓이는 모양이 닮아서, 같은 아로 들려요. 마지막으로 아주 높은 음으로 노래할 때예요. 1초에 천 번 가까이 떨리면, 막대 사이가 천만큼 벌어져요. 막대가 드문드문 서 있으니, 산 모양을 제대로 그리지 못해요.</p>
+      <p>그래서 아주 높은 노래에서는, 모음이 잘 구별되지 않기도 해요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/02-05.m4a"></audio>
+        <figcaption>그래서 아주 높은 노래에서는, 모음이 잘 구별되지 않기도 해요.</figcaption>
+      </figure>
+      <h2>정리</h2>
+      <p>오늘 내용을 처음부터 정리해 볼게요. 성대는 고른 간격으로 선 막대 줄을 만들어요. 막대 간격은 떨림의 빠르기, 곧 목소리 높이예요. 목과 입의 관은, 길이와 모양에 맞는 높이를 키워서 봉우리를 만들어요. 혀와 입술을 움직이면 관 모양이 바뀌고, 봉우리 자리가 옮겨 가요. 아는 첫째 봉우리가 높고, 이는 둘째 봉우리가 높아요.</p>
+      <p>같은 높이로 말해도 아와 이가 다르게 들리는 건, 봉우리 자리가 달라서예요. 목소리를 듣는다는 건, 막대 간격과 산 모양을 함께 듣는 일이에요. 성대는 높이를, 관은 모음을 맡고 있는 셈이에요. 다음 편에서는 소리 속 막대 간격을 찾아내서, 목소리 높이를 재는 방법을 볼게요.</p>
+      <figure>
+        <img src="/blog/voice/img/02-11.webp" width="1440" height="810" loading="lazy" decoding="async" alt="같은 높이로 말해도 아와 이가 다르게 들리는 건, 봉우리 자리가 달라서예요.">
+        <figcaption>같은 높이로 말해도 아와 이가 다르게 들리는 건, 봉우리 자리가 달라서예요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/02-06.m4a"></audio>
+        <figcaption>같은 높이로 말해도 아와 이가 다르게 들리는 건, 봉우리 자리가 달라서예요.</figcaption>
+      </figure>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/voice/01-head"><span>이전</span><b>녹음한 내 목소리가 낯선 이유</b></a>
+    <a class="all" href="/blog/voice/">목차</a>
+    <a class="next" href="/blog/voice/03-pitch"><span>다음</span><b>목소리 높이를 재는 방법</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

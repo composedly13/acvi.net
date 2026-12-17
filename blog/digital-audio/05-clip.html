@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>볼륨을 키우면 소리가 깨지는 이유 — 디지털 오디오 5편 — acvi</title>
+<meta name="description" content="디지털 오디오 5편 — 볼륨을 키우면 소리가 깨지는 이유. 16비트에 담기는 범위 · 볼륨을 키우는 일을 숫자로 · 잘린 물결이 내는 소리 · 앰프에서 깨지는 소리">
+<link rel="canonical" href="https://acvi.net/blog/digital-audio/05-clip">
+<meta property="og:title" content="볼륨을 키우면 소리가 깨지는 이유 — 디지털 오디오 5편 — acvi">
+<meta property="og:description" content="디지털 오디오 5편 — 볼륨을 키우면 소리가 깨지는 이유. 16비트에 담기는 범위 · 볼륨을 키우는 일을 숫자로 · 잘린 물결이 내는 소리 · 앰프에서 깨지는 소리">
+<meta property="og:url" content="https://acvi.net/blog/digital-audio/05-clip">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/digital-audio/">디지털 오디오</a><span aria-hidden="true">/</span><span aria-current="page">5편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">디지털 오디오 · 5편</p>
+    <h1>볼륨을 키우면 소리가 깨지는 이유</h1>
+    <p class="desc">16비트에 담기는 범위 · 볼륨을 키우는 일을 숫자로 · 잘린 물결이 내는 소리 · 앰프에서 깨지는 소리</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>16비트에 담기는 범위 · 볼륨을 키우는 일을 숫자로 · 잘린 물결이 내는 소리 · 앰프에서 깨지는 소리</dd></div><div><dt>앞 편</dt><dd><a href="/blog/digital-audio/04-lossless">무손실 음원이 줄어드는 방법</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>휴대폰으로 음악을 틀고, 볼륨을 끝까지 올릴 때가 있어요. 어느 순간부터는 소리가 커지는 대신, 지글지글 거칠어져요. 마이크에 바짝 대고 크게 소리치면, 녹음된 소리가 찢어지기도 해요. 둘 다 흔히, 소리가 깨졌다고 말해요. 오늘은 볼륨을 키우면 소리가 깨지는 이유를 볼게요. 그리고 음악을 만드는 쪽에서, 이걸 어떻게 피하는지도 볼게요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/digital-audio/snd/05-01.m4a"></audio>
+        <figcaption>휴대폰으로 음악을 틀고, 볼륨을 끝까지 올릴 때가 있어요.</figcaption>
+      </figure>
+      <p>먼저 지난 편까지의 내용을 짧게 되짚어 볼게요. 소리는 공기가 떨리면서 퍼져 나가는 물결이에요. 디지털 소리는, 이 물결을 일정한 간격으로 재서 숫자로 적은 거예요. 잰 숫자 하나를 샘플이라고 불러요. 음악 CD 방식은 1초에 44,100번 재요. 높이는 65,536단계로 나눠 적고, 이걸 16비트라고 해요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/05-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="소리는 공기가 떨리면서 퍼져 나가는 물결이에요.">
+        <figcaption>소리는 공기가 떨리면서 퍼져 나가는 물결이에요.</figcaption>
+      </figure>
+      <p>비트는 0이나 1 하나를 적는 작은 칸이에요. 그 뒤로 이 숫자 목록을 줄이고, 보내고, 다시 푸는 방법을 봤어요. 오늘은 숫자의 크기 자체를 볼게요.</p>
+      <h2>16비트에 담기는 범위</h2>
+      <p>16비트로 적을 수 있는 단계는, 모두 65,536개예요. 그런데 소리의 물결은, 가운데에서 위로도 아래로도 움직여요. 그래서 가운데를 0으로 두고, 단계를 위아래로 나눠 써요. 위로는 1부터 32,767까지 적어요. 아래로는 빼기 1부터 빼기 32,768까지 적고요. 위로 32,767개, 아래로 32,768개, 그리고 0 하나예요.</p>
+      <p>모두 합치면, 딱 65,536단계예요. 그러니까 16비트로 적을 수 있는 가장 큰 숫자는 32,767이에요. 32,767보다 큰 숫자를 적을 칸은 없어요. 33,000도, 40,000도 적을 수가 없어요. 이 맨 위 끝을, 앞으로 천장이라고 부를게요. 아래쪽 맨 끝은 바닥이라고 부르고요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/05-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="33,000도, 40,000도 적을 수가 없어요.">
+        <figcaption>33,000도, 40,000도 적을 수가 없어요.</figcaption>
+      </figure>
+      <p>디지털 소리의 물결은, 언제나 천장과 바닥 사이에서만 움직여요. 이 사이를 넓게 쓰면 큰 소리, 조금만 쓰면 작은 소리예요. 정리하면, 16비트 숫자는 빼기 32,768부터 32,767까지만 적을 수 있어요.</p>
+      <h2>볼륨을 키우는 일을 숫자로</h2>
+      <p>이제 볼륨을 키우는 일을, 숫자로 볼게요. 소리를 두 배로 키운다는 건, 숫자 하나하나에 2를 곱하는 거예요. 1,000은 2,000이 되고, 빼기 500은 빼기 1,000이 돼요. 모든 숫자에 똑같이 곱하니까, 모양은 그대로고 높이만 두 배가 돼요.</p>
+      <p>반대로 0.5를 곱하면, 물결 높이가 절반이 되고요. 볼륨 막대를 밀면, 이 곱하는 수가 바뀌는 거예요. 이제 물결 하나를 골라서, 볼륨을 올려 볼게요. 가장 높은 곳이 20,000인 물결이에요. 아직은 천장 32,767까지, 꽤 여유가 있어요. 2를 곱하면, 가장 높은 곳이 40,000이 돼야 해요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/05-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이제 물결 하나를 골라서, 볼륨을 올려 볼게요.">
+        <figcaption>이제 물결 하나를 골라서, 볼륨을 올려 볼게요.</figcaption>
+      </figure>
+      <p>그런데 40,000은 적을 수 없는 숫자예요. 그래서 천장을 넘는 숫자는, 모두 32,767로 적혀요. 바닥 아래로 내려간 숫자도, 모두 빼기 32,768로 적히고요. 물결의 꼭대기가 천장에 닿아, 칼로 자른 듯 평평해져요. 골짜기도 바닥에서 똑같이 잘려요. 둥글던 물결이, 위아래가 납작한 모양이 된 거예요.</p>
+      <p>이렇게 끝이 잘리는 것을, 클리핑이라고 불러요. 잘린 부분은 숫자로 남지 않아요. 그래서 나중에 볼륨을 줄여도, 둥근 꼭대기는 돌아오지 않아요. 평평한 꼭대기에 0.5를 곱하면, 평평한 채로 낮아질 뿐이에요. 볼륨을 더 올릴수록, 잘리는 부분이 넓어져요. 아주 많이 올리면, 물결이 거의 네모난 모양이 돼요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/05-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 나중에 볼륨을 줄여도, 둥근 꼭대기는 돌아오지 않아요.">
+        <figcaption>그래서 나중에 볼륨을 줄여도, 둥근 꼭대기는 돌아오지 않아요.</figcaption>
+      </figure>
+      <p>정리하면, 천장을 넘은 숫자는 잘려서, 물결 끝이 평평해져요.</p>
+      <h2>잘린 물결이 내는 소리</h2>
+      <p>그런데 물결 모양이 바뀌면, 들리는 소리도 바뀌어요. 먼저 잘리기 전의 둥근 물결을 들어 볼게요. 1초에 500번 떨리는, 부드러운 소리예요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/digital-audio/snd/05-02.m4a"></audio>
+        <figcaption>1초에 500번 떨리는, 부드러운 소리예요.</figcaption>
+      </figure>
+      <p>이번에는 같은 물결을 크게 키워서, 끝을 잘라 볼게요. 음높이는 그대로인데, 소리가 거칠게 지글거려요. 각진 물결은, 둥근 물결 여러 개를 겹쳐서 만들 수 있어요. 1초에 500번 떨리는 물결에, 1,500번 떨리는 작은 물결을 더해 볼게요. 꼭대기가 조금 평평해져요. 2,500번 떨리는 더 작은 물결을 더하면, 더 평평해지고요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/digital-audio/snd/05-03.m4a"></audio>
+        <figcaption>음높이는 그대로인데, 소리가 거칠게 지글거려요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/digital-audio/img/05-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="1초에 500번 떨리는 물결에, 1,500번 떨리는 작은 물결을 더해 볼게요.">
+        <figcaption>1초에 500번 떨리는 물결에, 1,500번 떨리는 작은 물결을 더해 볼게요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/digital-audio/snd/05-04.m4a"></audio>
+        <figcaption>2,500번 떨리는 더 작은 물결을 더하면, 더 평평해지고요.</figcaption>
+      </figure>
+      <p>3,500번, 4,500번, 계속 더할수록 네모에 가까워져요. 거꾸로 말하면, 네모난 물결 속에는 이런 높은 물결들이 들어 있는 거예요. 원래 소리에는 없던, 높은 소리들이에요. 1,500은 500의 3배, 2,500은 5배, 3,500은 7배예요. 이렇게 원래 떨림의 몇 배로 떨리는 소리를, 배음이라고 불러요. 위와 아래가 똑같이 잘리면, 3배, 5배처럼 홀수 배의 배음이 생겨요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/digital-audio/snd/05-05.m4a"></audio>
+        <figcaption>3,500번, 4,500번, 계속 더할수록 네모에 가까워져요.</figcaption>
+      </figure>
+      <p>지글거림은, 이 새로 생긴 높은 소리들이 들리는 거예요. 실제 음악에는 여러 음이 한꺼번에 섞여 있어요. 그래서 음마다 새 소리가 생기고, 서로 얽혀서 더 지저분하게 들려요. 배음은 높은 쪽으로 끝없이 이어져요. 44,100의 절반인 22,050을 넘는 배음도 생겨요. 첫 편에서 봤듯이, 그런 소리는 낮은 소리로 둔갑해서 섞여 들어와요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/digital-audio/snd/05-06.m4a"></audio>
+        <figcaption>실제 음악에는 여러 음이 한꺼번에 섞여 있어요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/digital-audio/img/05-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 음마다 새 소리가 생기고, 서로 얽혀서 더 지저분하게 들려요.">
+        <figcaption>그래서 음마다 새 소리가 생기고, 서로 얽혀서 더 지저분하게 들려요.</figcaption>
+      </figure>
+      <p>정리하면, 끝이 잘린 물결에는 원래 없던 높은 소리가 생겨서, 소리가 깨져 들려요.</p>
+      <h2>앰프에서 깨지는 소리</h2>
+      <p>소리가 깨지는 일은, 숫자 안에서만 생기는 게 아니에요. 숫자는 소리가 되기 전에, 먼저 전기 신호로 바뀌어요. 이 작은 전기 신호를 크게 키우는 장치가, 앰프예요. 앰프도 낼 수 있는 가장 큰 전기가 정해져 있어요. 전원에서 받는 전기보다 더 크게는 내지 못하거든요.</p>
+      <p>그래서 신호를 너무 키우면, 앰프의 천장에서도 물결 끝이 잘려요. 숫자는 멀쩡해도, 앰프에서 깨지는 거예요. 스피커 판도 마찬가지예요. 판은 앞뒤로 움직일 수 있는 거리가 정해져 있어요. 끝까지 밀려나면, 더는 나가지 못하고 멈춰요. 판이 물결을 따라가지 못하니까, 소리가 찌그러져요.</p>
+      <p>휴대폰 스피커는 아주 작아서, 판이 움직일 거리도 아주 짧아요. 그래서 볼륨을 끝까지 올리면, 쉽게 지글거리는 거예요. 마이크 쪽도 마찬가지예요. 마이크 바로 앞에서 크게 소리치면, 녹음 장치가 받을 수 있는 크기를 넘어요. 녹음하는 순간 잘린 소리는, 나중에 되살릴 수 없어요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/05-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="휴대폰 스피커는 아주 작아서, 판이 움직일 거리도 아주 짧아요.">
+        <figcaption>휴대폰 스피커는 아주 작아서, 판이 움직일 거리도 아주 짧아요.</figcaption>
+      </figure>
+      <p>그래서 녹음할 때는, 가장 큰 소리도 천장에 닿지 않게 크기를 맞춰요. 정리하면, 숫자든, 앰프든, 스피커 판이든, 한계를 넘으면 끝이 잘려요.</p>
+      <h2>마스터링과 리미터</h2>
+      <p>이제 음악을 만드는 쪽에서는 어떻게 하는지 볼게요. 녹음이 끝난 곡은, 마지막으로 크기와 소리를 다듬어서 파일로 만들어요. 이 마지막 단계를, 마스터링이라고 불러요. 마스터링에서는, 가장 큰 소리도 천장에 딱 붙이지 않아요. 천장 아래에, 조금 여유를 남겨 둬요.</p>
+      <p>첫 번째 이유는, 점과 점 사이에 있어요. 들을 때는 점을 매끄럽게 이어서, 물결로 되돌린다고 했어요. 점은 모두 천장 아래에 있어도, 이은 물결은 점 사이에서 조금 더 솟을 수 있어요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/05-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="점은 모두 천장 아래에 있어도, 이은 물결은 점 사이에서 조금 더 솟을 수 있어요.">
+        <figcaption>점은 모두 천장 아래에 있어도, 이은 물결은 점 사이에서 조금 더 솟을 수 있어요.</figcaption>
+      </figure>
+      <p>그러면 소리로 되돌리는 장치 안에서, 그 솟은 부분이 잘릴 수 있어요. 두 번째 이유는, 나중에 다시 줄이는 과정이에요. 곡이 MP3나 블루투스용으로 줄어들면, 물결 모양이 조금 바뀌어요.</p>
+      <p>그러면서 꼭대기가 원래보다 조금 높아지기도 해요. 여유를 남겨 두면, 이렇게 솟아도 천장에 부딪히지 않아요. 그런데 곡에는 가끔, 갑자기 툭 튀는 큰 소리가 있어요. 북을 세게 친 순간 같은 거예요. 이 한 순간 때문에, 곡 전체를 작게 만들기는 아까워요.</p>
+      <p>그래서 리미터라는 장치를 써요. 리미터는 넘지 말아야 할 선을 정해 두고, 소리 크기를 계속 지켜봐요. 큰 소리가 선을 넘으려 하면, 그 순간만 볼륨을 살짝 낮춰요. 그리고 큰 소리가 지나가면, 볼륨을 천천히 다시 올려요. 칼로 자르는 대신, 손으로 부드럽게 눌러 주는 셈이에요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/05-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="칼로 자르는 대신, 손으로 부드럽게 눌러 주는 셈이에요.">
+        <figcaption>칼로 자르는 대신, 손으로 부드럽게 눌러 주는 셈이에요.</figcaption>
+      </figure>
+      <p>그래서 물결이 각지지 않고, 둥근 모양 그대로 작아져요. 많은 리미터는, 조금 앞의 소리를 미리 보고 준비해요. 큰 소리가 오기 직전부터, 볼륨을 부드럽게 낮춰 두는 거예요. 갑자기 꺾이는 곳이 없으니, 새로운 높은 소리가 거의 생기지 않아요.</p>
+      <p>정리하면, 천장 아래 여유를 남기고, 튀는 소리는 리미터로 부드럽게 눌러요.</p>
+      <h2>볼륨 전쟁</h2>
+      <p>그런데 리미터는 다른 데에도 쓰였어요. 큰 소리를 눌러 두면, 그만큼 곡 전체의 볼륨을 올릴 수 있어요. 곡 전체가 커져도, 꼭대기는 여전히 천장 아래에 있으니까요. 두 곡을 나란히 들으면, 사람은 더 큰 쪽이 더 좋다고 느끼기 쉬워요.</p>
+      <p>그래서 한때, 곡을 조금이라도 더 크게 만들려는 경쟁이 있었어요. 이걸 흔히 음량 전쟁이라고 불러요. 누르고 또 눌러서, 곡 전체를 천장 바로 밑까지 채운 거예요. 물결을 보면, 위아래가 꽉 찬 납작한 띠처럼 보여요. 조용한 부분과 큰 부분의 차이가, 거의 사라져요. 작게 시작해서 크게 터지는 부분이, 더는 크게 느껴지지 않아요.</p>
+      <p>북소리 같은 순간도 눌려서, 덜 또렷하게 들려요. 심하게 누르면, 꼭대기가 다시 각지면서 지글거림도 생겨요. 요즘은 듣는 쪽에서, 이 경쟁을 누그러뜨리는 장치가 생겼어요. 많은 음악 앱이, 곡마다 전체 크기를 재요. 그리고 큰 곡은 볼륨을 낮춰서, 곡들이 비슷한 크기로 들리게 맞춰요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/05-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="심하게 누르면, 꼭대기가 다시 각지면서 지글거림도 생겨요.">
+        <figcaption>심하게 누르면, 꼭대기가 다시 각지면서 지글거림도 생겨요.</figcaption>
+      </figure>
+      <p>그러면 꽉 눌러서 크게 만든 곡은, 앱이 다시 작게 줄여 틀어요. 결국 크기는 다른 곡과 비슷한데, 크고 작은 차이만 사라진 채로 들려요. 그래서 곡을 너무 누를 이유가, 많이 줄어든 거예요.</p>
+      <p>정리하면, 너무 누르면 크기 차이가 사라지고, 앱이 어차피 크기를 맞춰요.</p>
+      <h2>정리</h2>
+      <p>이번 편을 정리해 볼게요. 16비트 숫자는, 빼기 32,768부터 32,767까지만 적을 수 있어요. 볼륨을 키우는 건, 숫자에 곱하기를 하는 거예요. 천장을 넘은 숫자는 잘려서, 물결 끝이 평평해져요. 각진 물결에는 원래 없던 높은 소리가 생겨서, 깨져 들려요.</p>
+      <p>그래서 천장 아래 여유를 남기고, 튀는 소리는 리미터로 부드럽게 눌러요. 지금까지 다섯 편에 걸쳐, 소리가 숫자가 되고 파일이 되는 길을 따라왔어요. 공기의 떨림을 재서 숫자로 적고, 귀가 못 듣는 부분을 덜어 내서 줄였어요. 그 숫자를 전파에 실어 이어폰으로 보냈고, 하나도 버리지 않고 줄이는 방법도 봤어요. 그리고 오늘은, 숫자가 담을 수 있는 크기의 끝을 봤어요. 소리가 숫자가 되고, 숫자가 파일이 되고, 다시 소리로 돌아오는 길이 이렇게 이어져 있어요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/05-11.webp" width="1440" height="810" loading="lazy" decoding="async" alt="지금까지 다섯 편에 걸쳐, 소리가 숫자가 되고 파일이 되는 길을 따라왔어요.">
+        <figcaption>지금까지 다섯 편에 걸쳐, 소리가 숫자가 되고 파일이 되는 길을 따라왔어요.</figcaption>
+      </figure>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/digital-audio/04-lossless"><span>이전</span><b>무손실 음원이 줄어드는 방법</b></a>
+    <a class="all" href="/blog/digital-audio/">목차</a>
+    <span class="next"></span>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

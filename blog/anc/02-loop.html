@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>반대 소리를 스스로 고치는 계산 — 노이즈 캔슬링 2편 — acvi</title>
+<meta name="description" content="노이즈 캔슬링 2편 — 반대 소리를 스스로 고치는 계산. 문제를 손잡이 하나로 줄이기 · 손잡이를 돌릴 방향 정하기 · 숫자로 따라가는 고치기 계산 · 고치는 폭이 크면 생기는 일">
+<link rel="canonical" href="https://acvi.net/blog/anc/02-loop">
+<meta property="og:title" content="반대 소리를 스스로 고치는 계산 — 노이즈 캔슬링 2편 — acvi">
+<meta property="og:description" content="노이즈 캔슬링 2편 — 반대 소리를 스스로 고치는 계산. 문제를 손잡이 하나로 줄이기 · 손잡이를 돌릴 방향 정하기 · 숫자로 따라가는 고치기 계산 · 고치는 폭이 크면 생기는 일">
+<meta property="og:url" content="https://acvi.net/blog/anc/02-loop">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/anc/">노이즈 캔슬링</a><span aria-hidden="true">/</span><span aria-current="page">2편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">노이즈 캔슬링 · 2편</p>
+    <h1>반대 소리를 스스로 고치는 계산</h1>
+    <p class="desc">문제를 손잡이 하나로 줄이기 · 손잡이를 돌릴 방향 정하기 · 숫자로 따라가는 고치기 계산 · 고치는 폭이 크면 생기는 일</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>문제를 손잡이 하나로 줄이기 · 손잡이를 돌릴 방향 정하기 · 숫자로 따라가는 고치기 계산 · 고치는 폭이 크면 생기는 일</dd></div><div><dt>앞 편</dt><dd><a href="/blog/anc/01-cancel">소리를 더해서 소음을 지우는 원리</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>지하철이 역을 떠나 점점 빨라져요. 바퀴 소리도, 바닥에 깔리는 웅웅 소리도 따라서 달라져요. 그런데 노이즈 캔슬링을 켠 이어폰 속은 계속 조용해요. 소음이 바뀌었는데, 반대 소리가 금방 따라잡은 거예요. 지난 편에서 본 것을 짧게 다시 볼게요. 소리는 공기 압력의 오르내림이고, 물결 모양으로 그릴 수 있어요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/02-01.m4a"></audio>
+        <figcaption>지하철이 역을 떠나 점점 빨라져요.</figcaption>
+      </figure>
+      <p>소음이 솟을 때 꺼지고, 꺼질 때 솟는 소리를 반대 소리라고 불러요. 둘을 귀 앞에서 더하면, 합이 0에 가까워져서 조용해져요. 이어폰 바깥쪽 마이크는 들어오는 소음을 미리 들어요. 안쪽 마이크는 귀 바로 앞에서, 지우고 남은 소리를 들어요. 그리고 칩이 이 둘을 보고 반대 소리를 계속 고쳐요. 지난 편 마지막에, 이런 장치를 적응 필터라고 불렀어요.</p>
+      <figure>
+        <img src="/blog/anc/img/02-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="안쪽 마이크는 귀 바로 앞에서, 지우고 남은 소리를 들어요.">
+        <figcaption>안쪽 마이크는 귀 바로 앞에서, 지우고 남은 소리를 들어요.</figcaption>
+      </figure>
+      <p>그런데 칩은 정답을 미리 알지 못해요. 반대 소리를 얼마나 크게 낼지, 아무도 알려 주지 않아요. 칩이 아는 건 딱 두 가지예요. 바깥 마이크가 들은 소리, 그리고 안쪽 마이크에 남은 소리예요. 오늘은 이 두 가지만으로 반대 소리를 고치는 계산을 볼게요. 수식 없이, 숫자 몇 개로 손으로 따라가 볼게요.</p>
+      <h2>문제를 손잡이 하나로 줄이기</h2>
+      <p>먼저 문제를 아주 단순하게 줄여 볼게요. 바깥 마이크가 들은 소리가, 잠시 뒤 귀에 그대로 닿는다고 해 볼게요. 그러면 칩은 들은 소리를 뒤집어서 내기만 하면 돼요. 남은 일은 하나, 얼마나 크게 낼지예요. 이걸 손잡이 하나로 그려 볼게요. 손잡이 이름은 크기예요.</p>
+      <p>크기가 1이면, 들은 소리를 같은 크기로 뒤집어서 내요. 크기가 0.5면, 절반 크기로 뒤집어서 내고요. 크기가 0이면, 반대 소리를 아예 내지 않아요.</p>
+      <p>이제 소음이 1만큼 솟은 순간을 골라서 계산해 볼게요. 크기가 0.5면, 반대 소리는 0.5만큼 꺼져요. 1에 빼기 0.5를 더하면, 0.5가 남아요. 소음의 절반이 지워지지 않고 남은 거예요. 크기를 1.5로 올리면, 반대 소리는 1.5만큼 꺼져요. 1에 빼기 1.5를 더하면, 빼기 0.5가 남아요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/02-02.m4a"></audio>
+        <figcaption>크기가 0.5면, 반대 소리는 0.5만큼 꺼져요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/anc/img/02-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="크기를 1.5로 올리면, 반대 소리는 1.5만큼 꺼져요.">
+        <figcaption>크기를 1.5로 올리면, 반대 소리는 1.5만큼 꺼져요.</figcaption>
+      </figure>
+      <p>이번에는 너무 많이 지워서, 반대쪽으로 소리가 남았어요. 모자라도 남고, 넘쳐도 남는 거예요. 크기가 딱 1일 때만, 남은 소리가 0이 돼요. 칩이 할 일은 이 손잡이를 1 쪽으로 돌리는 거예요.</p>
+      <p>그런데 칩은 1이 정답이라는 걸 몰라요. 칩이 보는 건 안쪽 마이크에 남은 소리뿐이에요.</p>
+      <h2>손잡이를 돌릴 방향 정하기</h2>
+      <p>이제 손잡이를 어느 쪽으로 돌릴지 정하는 방법을 볼게요. 남은 소리를 바깥 마이크 소리와 견주어 보면 알 수 있어요. 소음이 솟은 순간에, 남은 소리도 솟아 있다면, 반대 소리가 모자라서 소음이 덜 지워진 거예요.</p>
+      <p>그러면 크기를 키워요. 소음이 솟은 순간에, 남은 소리가 꺼져 있다면, 반대 소리가 넘쳐서 너무 많이 지운 거예요. 그러면 크기를 줄여요. 소음이 꺼진 순간에는 조금 헷갈려요. 크기가 0.5일 때, 소음이 1만큼 꺼지면, 반대 소리는 0.5만큼 솟아요. 빼기 1에 0.5를 더하면, 빼기 0.5가 남아요.</p>
+      <p>남은 소리는 꺼져 있지만, 크기는 여전히 모자란 상태예요. 그래서 칩은 두 값을 곱해요. 바깥 소리 빼기 1과 남은 소리 빼기 0.5를 곱하면, 0.5예요. 곱이 0보다 크면 키우고, 0보다 작으면 줄여요. 크기가 1.5였던 때는, 바깥 1과 남은 빼기 0.5의 곱이 빼기 0.5예요. 0보다 작으니까, 크기를 줄여요.</p>
+      <figure>
+        <img src="/blog/anc/img/02-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 칩은 두 값을 곱해요.">
+        <figcaption>그래서 칩은 두 값을 곱해요.</figcaption>
+      </figure>
+      <p>솟은 순간이든 꺼진 순간이든, 곱 하나로 돌릴 쪽을 알 수 있어요. 곱이 0이면, 손잡이를 그대로 둬요. 곱이 클수록 많이 어긋났다는 뜻이라, 그만큼 더 많이 돌려요.</p>
+      <h2>숫자로 따라가는 고치기 계산</h2>
+      <p>이제 이 규칙으로 직접 계산해 볼게요. 한 번에 얼마나 돌릴지 정하는 수가 하나 더 필요해요. 이 수를 고치는 폭이라고 부를게요. 돌리는 양은, 고치는 폭과 바깥 소리와 남은 소리를 모두 곱한 값이에요. 고치는 폭은 0.5로 하고, 크기는 0에서 시작해요. 매번 소음이 1만큼 솟은 순간에 계산한다고 해 볼게요.</p>
+      <p>첫 번째, 크기가 0이니까 반대 소리가 없고, 남은 소리는 1이에요. 0.5 곱하기 1 곱하기 1은 0.5라서, 크기는 0.5가 돼요. 두 번째, 반대 소리가 0.5만큼 꺼져서, 남은 소리는 0.5예요. 0.5 곱하기 1 곱하기 0.5는 0.25라서, 크기는 0.75가 돼요.</p>
+      <figure>
+        <img src="/blog/anc/img/02-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="첫 번째, 크기가 0이니까 반대 소리가 없고, 남은 소리는 1이에요.">
+        <figcaption>첫 번째, 크기가 0이니까 반대 소리가 없고, 남은 소리는 1이에요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/02-03.m4a"></audio>
+        <figcaption>첫 번째, 크기가 0이니까 반대 소리가 없고, 남은 소리는 1이에요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/02-04.m4a"></audio>
+        <figcaption>두 번째, 반대 소리가 0.5만큼 꺼져서, 남은 소리는 0.5예요.</figcaption>
+      </figure>
+      <p>세 번째, 남은 소리는 0.25예요. 크기에 0.125를 더해서, 0.875가 돼요. 네 번째, 남은 소리는 0.125이고, 크기는 0.9375가 돼요. 남은 소리가 1, 0.5, 0.25, 0.125로, 매번 절반씩 줄었어요. 크기는 1에 점점 다가가고요. 칩은 정답이 1이라는 걸 한 번도 듣지 못했어요.</p>
+      <p>그런데도 남은 소리만 보고 정답 쪽으로 걸어간 거예요. 열 번 고치면, 남은 소리는 처음의 약 1000분의 1이 돼요. 칩은 이런 계산을 1초에 수천 번 해요.</p>
+      <figure>
+        <img src="/blog/anc/img/02-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="칩은 이런 계산을 1초에 수천 번 해요.">
+        <figcaption>칩은 이런 계산을 1초에 수천 번 해요.</figcaption>
+      </figure>
+      <p>그래서 사람이 알아채기도 전에 남은 소리가 작아져요. 소음이 바뀌어서 정답이 1.2로 옮겨 가도 마찬가지예요. 남은 소리가 다시 생기고, 손잡이는 새 정답 쪽으로 다시 걸어가요. 지하철이 빨라져도 이어폰 속이 조용했던 이유가 이거예요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/02-05.m4a"></audio>
+        <figcaption>소음이 바뀌어서 정답이 1.2로 옮겨 가도 마찬가지예요.</figcaption>
+      </figure>
+      <h2>고치는 폭이 크면 생기는 일</h2>
+      <p>이번에는 고치는 폭을 바꿔 볼게요. 폭을 1.5로 키우고, 다시 크기 0에서 시작해요. 첫 번째, 1.5 곱하기 1 곱하기 1이라서, 크기는 1.5가 돼요. 정답 1을 지나쳤어요.</p>
+      <p>두 번째, 남은 소리는 빼기 0.5라서, 크기는 0.75로 돌아와요. 세 번째에는 1.125, 네 번째에는 0.9375예요. 정답을 넘었다 모자랐다 하면서, 지그재그로 다가가요. 폭을 2.5까지 키우면 더 나빠져요.</p>
+      <p>첫 번째에 크기가 2.5로 껑충 뛰어요. 남은 소리는 빼기 1.5가 되고, 다음엔 크기가 빼기 1.25로 떨어져요. 남은 소리는 1, 빼기 1.5, 2.25로 점점 커져요. 고칠수록 오히려 시끄러워지는 거예요. 그렇다고 폭을 아주 작게 하면, 정답까지 가는 데 오래 걸려요. 폭을 정하는 건, 빨리 가기와 안전하게 가기 사이에서 고르는 일이에요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/02-06.m4a"></audio>
+        <figcaption>남은 소리는 1, 빼기 1.5, 2.25로 점점 커져요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/anc/img/02-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="고칠수록 오히려 시끄러워지는 거예요.">
+        <figcaption>고칠수록 오히려 시끄러워지는 거예요.</figcaption>
+      </figure>
+      <p>바깥 소리가 크면 곱도 커져서, 한 번에 돌리는 양도 같이 커져요. 그래서 칩은 들어오는 소리 크기에 맞춰 폭을 줄이기도 해요. 실제 칩은 대개 작은 폭으로, 아주 여러 번 고쳐요. 지난 편에서 한꺼번에 크게 고치면 지나친다고 한 게, 바로 이 모습이에요.</p>
+      <h2>골짜기 바닥을 찾아 내려가기</h2>
+      <p>이 계산에는 이름이 있어요. 크기를 가로에, 남은 소리의 크기를 세로에 그려 볼게요. 남은 소리는 빼기일 수도 있으니까, 제곱해서 크기만 봐요. 제곱하면 빼기 0.5도 0.25, 0.5도 0.25가 돼요. 크기 0에서는 1, 크기 0.5에서는 0.25, 크기 1에서는 0이에요.</p>
+      <p>그러면 크기 1에서 가장 낮은, 둥근 골짜기 모양이 나와요. 손잡이를 고치는 일은, 이 골짜기를 따라 조금씩 내려가는 일이에요. 비탈이 가파를수록 많이 내려가고, 바닥에 가까울수록 조금 내려가요. 앞에서 본 곱이, 바로 이 비탈의 기울기를 알려 줘요. 폭이 너무 크면, 골짜기 건너편으로 넘어가 버려요. 실제 남은 소리에는 옆 사람 말소리 같은 다른 소리도 섞여 있어요.</p>
+      <p>한 순간만 보면, 엉뚱한 쪽으로 고칠 때도 있어요. 작은 폭으로 여러 번 고치면, 이런 엉뚱한 고침은 서로 묻혀요. 여러 순간을 평균해서 고치는 것과 비슷해지는 거예요.</p>
+      <figure>
+        <img src="/blog/anc/img/02-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="한 순간만 보면, 엉뚱한 쪽으로 고칠 때도 있어요.">
+        <figcaption>한 순간만 보면, 엉뚱한 쪽으로 고칠 때도 있어요.</figcaption>
+      </figure>
+      <p>그래서 이 방법은 남은 소리의 제곱을 평균해서, 가장 작게 만들어요. 이걸 최소 평균 제곱이라고 불러요. 영어 머리글자를 따서 엘엠에스라고도 해요. 1960년에 위드로와 호프라는 두 연구자가 내놓은 방법이에요. 곱하고 더하기만 하면 돼서, 작은 칩에서도 아주 빨리 돌릴 수 있어요.</p>
+      <h2>크기에 늦춤까지 맞추기</h2>
+      <p>지금까지는 손잡이가 크기 하나였어요. 그런데 반대 소리는 크기뿐 아니라 늦춤도 맞아야 해요. 바깥 마이크에서 귀까지, 소음이 가는 데 시간이 조금 걸리니까요.</p>
+      <p>그래서 칩은 바깥 마이크 소리를 몇 칸씩 기억해 둬요. 지금 들은 값, 한 칸 전에 들은 값, 이렇게요. 그리고 칸마다 자기 손잡이를 하나씩 달아요. 칸의 값에 손잡이를 곱해서 모두 더하고, 뒤집으면 반대 소리예요. 두 칸만 가지고 따라가 볼게요. 소음이 바깥 마이크를 지나 귀에 닿기까지, 딱 한 칸 걸린다고 해 볼게요.</p>
+      <figure>
+        <img src="/blog/anc/img/02-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="소음이 바깥 마이크를 지나 귀에 닿기까지, 딱 한 칸 걸린다고 해 볼게요.">
+        <figcaption>소음이 바깥 마이크를 지나 귀에 닿기까지, 딱 한 칸 걸린다고 해 볼게요.</figcaption>
+      </figure>
+      <p>정답은 지금 칸 손잡이 0, 한 칸 전 손잡이 1이에요. 칩은 이걸 모르고, 지금 칸 0.5, 한 칸 전 0에서 시작해요. 바깥 마이크에는 짧은 소리가 한 칸 걸러 하나씩 들어와요.</p>
+      <p>첫 번째, 지금 칸에 1이 들어왔지만, 귀에는 아직 소음이 닿지 않았어요. 반대 소리만 빼기 0.5 나와서, 남은 소리는 빼기 0.5예요. 지금 칸 손잡이는 0.5 곱하기 1 곱하기 빼기 0.5, 그러니까 0.25 줄어요. 한 칸 전 칸은 값이 0이라서, 그 손잡이는 그대로예요.</p>
+      <p>두 번째, 그 소리가 한 칸 전 칸으로 옮겨 가고, 이제 귀에 닿아요. 그 칸의 손잡이가 아직 0이라 반대 소리가 없고, 남은 소리는 1이에요. 이번에는 한 칸 전 손잡이가 0.5만큼 커져요. 이렇게 되풀이하면, 지금 칸은 0으로, 한 칸 전은 1로 다가가요. 칩은 늦춤을 따로 재지 않았어요.</p>
+      <p>그런데도 저절로 한 칸 늦춘 반대 소리가 만들어졌어요. 손잡이마다 자기 칸의 값과 남은 소리의 곱만 보고 고쳤을 뿐이에요. 실제 칩은 칸을 훨씬 많이 써서, 늦춤과 크기를 더 세밀하게 맞춰요. 하나 더 따질 게 있어요. 스피커에서 안쪽 마이크까지 가는 짧은 길도, 소리를 조금 늦추고 바꿔요.</p>
+      <figure>
+        <img src="/blog/anc/img/02-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그런데도 저절로 한 칸 늦춘 반대 소리가 만들어졌어요.">
+        <figcaption>그런데도 저절로 한 칸 늦춘 반대 소리가 만들어졌어요.</figcaption>
+      </figure>
+      <p>그래서 칩은 이 길을 미리 재 두고, 고칠 방향을 정할 때 함께 따져요.</p>
+      <h2>정리</h2>
+      <p>정리해 볼게요. 칩은 정답을 모른 채, 손잡이 몇 개로 반대 소리를 만들어요. 안쪽 마이크에 남은 소리를 듣고, 바깥 소리와 곱해서, 손잡이를 돌릴 쪽과 양을 정해요. 그리고 작은 폭으로 조금만 돌려요. 이걸 1초에 수천 번 되풀이하면, 남은 소리의 골짜기 바닥으로 내려가요. 소음이 바뀌어서 골짜기가 옮겨 가도, 다시 바닥을 찾아 내려가요.</p>
+      <figure>
+        <img src="/blog/anc/img/02-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이걸 1초에 수천 번 되풀이하면, 남은 소리의 골짜기 바닥으로 내려가요.">
+        <figcaption>이걸 1초에 수천 번 되풀이하면, 남은 소리의 골짜기 바닥으로 내려가요.</figcaption>
+      </figure>
+      <p>듣기, 곱하기, 조금 돌리기, 이 세 가지가 적응 필터의 뼈대예요. 다음 편에서는 바깥 마이크와 안쪽 마이크가 각각 어떤 일을 맡는지 자세히 볼게요.</p>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/anc/01-cancel"><span>이전</span><b>소리를 더해서 소음을 지우는 원리</b></a>
+    <a class="all" href="/blog/anc/">목차</a>
+    <a class="next" href="/blog/anc/03-earbud"><span>다음</span><b>바깥 마이크와 안쪽 마이크가 하는 일</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>노래에서 목소리만 떼어 내는 방법 — 음악을 듣는 컴퓨터 5편 — acvi</title>
+<meta name="description" content="음악을 듣는 컴퓨터 5편 — 노래에서 목소리만 떼어 내는 방법. 지난 편 되짚기 · 노래가 만들어지는 과정 · 옛 단서: 소리가 놓인 자리 · 소리 그림 위에서 나누기: 체">
+<link rel="canonical" href="https://acvi.net/blog/music/05-separate">
+<meta property="og:title" content="노래에서 목소리만 떼어 내는 방법 — 음악을 듣는 컴퓨터 5편 — acvi">
+<meta property="og:description" content="음악을 듣는 컴퓨터 5편 — 노래에서 목소리만 떼어 내는 방법. 지난 편 되짚기 · 노래가 만들어지는 과정 · 옛 단서: 소리가 놓인 자리 · 소리 그림 위에서 나누기: 체">
+<meta property="og:url" content="https://acvi.net/blog/music/05-separate">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/music/">음악을 듣는 컴퓨터</a><span aria-hidden="true">/</span><span aria-current="page">5편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">음악을 듣는 컴퓨터 · 5편</p>
+    <h1>노래에서 목소리만 떼어 내는 방법</h1>
+    <p class="desc">지난 편 되짚기 · 노래가 만들어지는 과정 · 옛 단서: 소리가 놓인 자리 · 소리 그림 위에서 나누기: 체</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>지난 편 되짚기 · 노래가 만들어지는 과정 · 옛 단서: 소리가 놓인 자리 · 소리 그림 위에서 나누기: 체</dd></div><div><dt>앞 편</dt><dd><a href="/blog/music/04-search">노래 한 소절로 곡을 찾는 방법</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>노래방에서 곡 번호를 누르면, 가수 목소리는 빠지고 반주만 흘러나와요. 화면에는 노랫말이 뜨고, 우리는 그 반주에 맞춰 노래를 불러요. 이 반주는 곡마다 따로 연주해서, 미리 만들어 둔 거예요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/05-01.m4a"></audio>
+        <figcaption>노래방에서 곡 번호를 누르면, 가수 목소리는 빠지고 반주만 흘러나와요.</figcaption>
+      </figure>
+      <p>그런데 노래방 반주가 없는 곡도 많아요. 좋아하는 곡을, 원곡 그대로의 반주에 맞춰 불러 보고 싶을 때가 있어요. 곡을 새로 섞어 만드는 리믹스에서도, 원곡의 목소리만 따로 필요해요. 목소리만 떼어 내서, 새 박자와 새 반주 위에 올리는 거예요.</p>
+      <figure>
+        <img src="/blog/music/img/05-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="곡을 새로 섞어 만드는 리믹스에서도, 원곡의 목소리만 따로 필요해요.">
+        <figcaption>곡을 새로 섞어 만드는 리믹스에서도, 원곡의 목소리만 따로 필요해요.</figcaption>
+      </figure>
+      <p>그런데 우리 손에 있는 건, 다 섞여서 나온 노래 파일 하나뿐이에요. 목소리와 기타와 북이, 한 줄기 물결로 합쳐져 있어요. 요즘은 이 파일 하나에서, 목소리와 반주를 꽤 깨끗하게 나눠 줘요. 오늘은 노래에서 목소리만 떼어 내는 방법을 볼게요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/05-02.m4a"></audio>
+        <figcaption>목소리와 기타와 북이, 한 줄기 물결로 합쳐져 있어요.</figcaption>
+      </figure>
+      <h2>지난 편 되짚기</h2>
+      <p>먼저 지난 편들을 짧게 되짚을게요. 소리는 공기의 떨림이고, 1초에 떨리는 횟수를 진동수라고 해요. 진동수가 음 높이를 정해요. 한 음에는 진동수가 두 배, 세 배인 떨림도 함께 들어 있고, 이걸 배음이라고 해요. 노래를 짧은 조각으로 잘라, 조각마다 들어 있는 높이를 세로로 칠하면 소리 그림이 돼요. 가로는 시간, 세로는 높이, 밝기는 그 높이의 세기예요.</p>
+      <figure>
+        <img src="/blog/music/img/05-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="노래를 짧은 조각으로 잘라, 조각마다 들어 있는 높이를 세로로 칠하면 소리 그림이 돼요.">
+        <figcaption>노래를 짧은 조각으로 잘라, 조각마다 들어 있는 높이를 세로로 칠하면 소리 그림이 돼요.</figcaption>
+      </figure>
+      <p>이 그림을 스펙트로그램이라고 하고, 여기서는 소리 그림이라고 부를게요. 지난 편에서는 이 그림의 밝은 점으로, 곡을 찾았어요.</p>
+      <h2>노래가 만들어지는 과정</h2>
+      <p>노래가 어떻게 만들어지는지부터 볼게요. 녹음실에서는 목소리, 기타, 베이스, 북을 보통 따로따로 녹음해요. 그렇게 모은 소리를, 마지막에 하나로 섞어요. 섞는다는 건, 물결을 더한다는 뜻이에요. 순간마다, 목소리 물결의 값과 반주 물결의 값을 더해요. 어느 순간 목소리가 0.3이고 반주가 0.5면, 섞인 값은 0.8이에요.</p>
+      <p>모든 순간에 이렇게 더하면, 섞인 물결 한 줄이 나와요. 더하기는 쉬워요, 두 수를 알면 답은 하나로 정해지니까요. 이제 거꾸로 해 볼게요. 우리 손에는, 섞인 값 0.8 하나만 있어요. 0.3과 0.5를 더한 걸 수도 있고, 0.6과 0.2를 더한 걸 수도 있어요. 0.8과 0을 더한 걸 수도 있고, 이런 짝은 끝없이 많아요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/05-03.m4a"></audio>
+        <figcaption>모든 순간에 이렇게 더하면, 섞인 물결 한 줄이 나와요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/music/img/05-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="우리 손에는, 섞인 값 0.8 하나만 있어요.">
+        <figcaption>우리 손에는, 섞인 값 0.8 하나만 있어요.</figcaption>
+      </figure>
+      <p>섞인 값 하나에는, 어느 짝이었는지 알려 주는 정보가 남아 있지 않아요. 모든 순간이 이래서, 섞인 물결만 보고는 목소리 물결을 그대로 되돌릴 수 없어요. 나누려면, 섞인 소리 말고 다른 단서가 필요해요. 목소리는 어떻게 생겼고, 반주는 어떻게 생겼는지 같은 단서예요.</p>
+      <h2>옛 단서: 소리가 놓인 자리</h2>
+      <p>오래전부터 쓰던 단서 하나는, 소리가 놓인 자리예요. 노래 파일에는 보통, 왼쪽 소리와 오른쪽 소리가 따로 들어 있어요. 섞는 사람은 악기마다, 왼쪽과 오른쪽에 얼마씩 보낼지 정해요. 기타는 왼쪽에 더 크게, 건반은 오른쪽에 더 크게 넣는 식이에요. 목소리는 거의 늘 가운데에 놓아요. 가운데라는 건, 왼쪽과 오른쪽에 똑같은 크기로 똑같이 넣었다는 뜻이에요.</p>
+      <p>여기서 왼쪽 물결에서 오른쪽 물결을 빼 볼게요. 양쪽에 똑같이 들어 있던 목소리는, 빼면 0이 돼요. 왼쪽에 더 많던 기타와, 오른쪽에 더 많던 건반은 일부가 남고요. 들어 보면, 목소리가 거의 사라졌어요. 옛날 오디오에 있던 목소리 지우기 단추가, 이 방법을 썼어요.</p>
+      <p>그런데 가운데에는 목소리만 있지 않아요. 베이스와 큰북도, 보통 가운데에 놓아요. 그래서 빼면, 베이스와 큰북도 같이 사라져요. 들어 보면, 낮은 소리가 빠져서 반주가 얇고 가벼워졌어요. 목소리에 입힌 울림도 문제예요. 목소리에 입히는 울림은, 왼쪽과 오른쪽이 조금씩 달라요.</p>
+      <figure>
+        <img src="/blog/music/img/05-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="베이스와 큰북도, 보통 가운데에 놓아요.">
+        <figcaption>베이스와 큰북도, 보통 가운데에 놓아요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/05-04.m4a"></audio>
+        <figcaption>들어 보면, 낮은 소리가 빠져서 반주가 얇고 가벼워졌어요.</figcaption>
+      </figure>
+      <p>그래서 빼도 다 지워지지 않고, 목소리의 흐릿한 그림자가 남아요. 그리고 이 방법은 목소리를 지울 뿐, 목소리만 꺼내 주지는 못해요. 왼쪽과 오른쪽이 똑같은 곡에서는, 모든 소리가 사라져서 쓸 수 없고요.</p>
+      <h2>소리 그림 위에서 나누기: 체</h2>
+      <p>그래서 요즘 방법은, 소리 그림 위에서 나눠요. 섞인 노래를 소리 그림으로 그리고, 작은 칸으로 나눠 볼게요. 칸 하나는, 아주 짧은 순간의 한 높이예요. 칸의 밝기는, 그 순간 그 높이의 소리가 얼마나 센지를 나타내요. 목소리와 반주를 따로 그려서 겹쳐 보면, 밝은 칸이 서로 다른 곳에 있어요. 목소리가 센 칸에서는 반주가 약하고, 반주가 센 칸에서는 목소리가 약한 경우가 많아요.</p>
+      <p>물결 전체로는 뒤섞여 있어도, 칸 하나하나는 대개 한쪽이 주인인 거예요. 그래서 칸마다, 그 칸의 소리 가운데 목소리 몫이 얼마인지 정해요. 다 목소리면 1, 다 반주면 0, 반반이면 0.5예요. 칸마다 0에서 1 사이 숫자를 하나씩 적으면, 그림과 같은 크기의 숫자판이 생겨요. 이 숫자판을 마스크라고 하는데, 여기서는 체라고 부를게요. 섞인 그림의 칸마다, 체의 숫자를 곱해요.</p>
+      <p>어떤 칸의 밝기가 10이고 체가 0.8이면, 목소리 그림의 그 칸은 8이에요. 모든 칸에 곱하면, 목소리만 남은 소리 그림이 나와요. 1에서 체의 숫자를 뺀 만큼 곱하면, 이번엔 반주 그림이 나와요. 아까 그 칸은, 1 빼기 0.8은 0.2라서 반주 몫이 2예요. 목소리 몫 8과 반주 몫 2를 더하면, 처음 밝기 10이 그대로 돼요.</p>
+      <figure>
+        <img src="/blog/music/img/05-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="모든 칸에 곱하면, 목소리만 남은 소리 그림이 나와요.">
+        <figcaption>모든 칸에 곱하면, 목소리만 남은 소리 그림이 나와요.</figcaption>
+      </figure>
+      <p>이제 그림을 다시 소리로 바꿔요. 섞인 소리의 조각들을 그대로 두고, 높이마다 세기만 체대로 줄이는 거예요. 들어 보면, 반주가 거의 빠진 목소리예요. 결국 목소리를 떼어 내는 일은, 좋은 체를 그리는 일이 돼요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/05-05.m4a"></audio>
+        <figcaption>들어 보면, 반주가 거의 빠진 목소리예요.</figcaption>
+      </figure>
+      <h2>칸마다 목소리인지 알아보기</h2>
+      <p>체를 그리려면, 칸마다 목소리인지 반주인지 알아봐야 해요. 목소리는 배음 줄 여러 개가, 위아래로 나란히 놓여요. 가락을 따라 음이 바뀌면, 이 줄들이 다 함께 오르내려요. 맨 아래 줄이 올라가면, 둘째 줄도 셋째 줄도 같은 비율로 따라 올라가요. 길게 끄는 음에서는, 줄들이 물결처럼 살짝 떨려요. 가수가 음을 조금 높였다 낮췄다 하는 떨림이에요.</p>
+      <p>보통 1초에 다섯 번에서 일곱 번쯤 흔들려요. &#x27;스&#x27; 같은 소리는 줄 없이, 위쪽 높은 곳에 짧고 흐릿한 자국을 남기고요. 반주는 생김새가 달라요. 기타나 건반의 음은, 곧은 가로줄로 남았다가 점점 흐려져요. 북을 치는 순간에는 여러 높이가 한꺼번에 울려서, 짧은 세로줄이 생겨요. 반주는 같은 마디를 되풀이하는 일이 많아서, 이것도 좋은 단서예요.</p>
+      <figure>
+        <img src="/blog/music/img/05-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="반주는 같은 마디를 되풀이하는 일이 많아서, 이것도 좋은 단서예요.">
+        <figcaption>반주는 같은 마디를 되풀이하는 일이 많아서, 이것도 좋은 단서예요.</figcaption>
+      </figure>
+      <p>몇 마디를 잘라서 겹쳐 보면, 되풀이되는 반주 무늬는 그대로 포개져요. 마디마다 다른 가락을 부르는 목소리는, 겹치면 흩어져서 흐려져요. 그래서 여러 마디에 똑같이 나오는 무늬는 반주 쪽으로, 아닌 무늬는 목소리 쪽으로 기울여요. 이런 단서로 체를 그리면, 꽤 많은 칸을 맞힐 수 있어요.</p>
+      <p>그런데 사람이 규칙을 다 적기는 어려워요. 바이올린 소리도 떨리고, 배음 줄이 함께 오르내려요. 가수마다 곡마다 생김새가 달라서, 규칙이 자꾸 어긋나요.</p>
+      <h2>기계에게 체 그리는 법 가르치기</h2>
+      <p>그래서 요즘은, 기계에게 체 그리는 법을 배우게 해요. 목소리만 따로 녹음한 파일과, 반주만 모은 파일이 남아 있는 곡이 많아요. 이 둘을 더하면, 섞인 노래가 돼요. 이런 곡에서는, 정답 체를 미리 알 수 있어요. 칸마다, 목소리 밝기를 목소리와 반주 밝기의 합으로 나누면 돼요. 목소리 8, 반주 2인 칸이면, 8 나누기 10으로 0.8이에요.</p>
+      <p>기계 안에는, 다이얼처럼 돌릴 수 있는 숫자가 아주 많이 들어 있어요. 기계는 섞인 소리 그림을 보고, 이 숫자들로 계산해서 체를 하나 그려요. 처음에는 숫자가 아무렇게나 놓여 있어서, 체도 엉망이에요. 그려 낸 체를 정답 체와 칸마다 비교해서, 얼마나 틀렸는지 세요. 틀린 만큼, 다이얼을 조금씩 돌려서 고쳐요. 이 일을 여러 곡으로, 아주 많이 되풀이해요.</p>
+      <figure>
+        <img src="/blog/music/img/05-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이 일을 여러 곡으로, 아주 많이 되풀이해요.">
+        <figcaption>이 일을 여러 곡으로, 아주 많이 되풀이해요.</figcaption>
+      </figure>
+      <p>그러면 체가 조금씩 정답을 닮아 가요. 누가 규칙을 적어 주지 않아도, 목소리와 반주를 가르는 생김새를 숫자 속에 익히는 거예요. 다 배운 기계는, 처음 듣는 노래에서도 체를 그려 내요. 같은 방법으로, 갈래를 더 잘게 나눌 수도 있어요. 목소리, 베이스, 북, 나머지 악기로 체를 네 장 그리는 식이에요. 노래방 반주를 만들 때는, 목소리를 뺀 나머지 셋을 다시 더하면 돼요.</p>
+      <h2>남는 흔적</h2>
+      <p>그래도 나눈 소리를 잘 들어 보면, 흔적이 남아요. 목소리에서, 물속에서 듣는 것처럼 보글거리는 소리가 날 때가 있어요. 반주 쪽에는, 목소리의 희미한 그림자가 남기도 하고요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/05-06.m4a"></audio>
+        <figcaption>목소리에서, 물속에서 듣는 것처럼 보글거리는 소리가 날 때가 있어요.</figcaption>
+      </figure>
+      <p>첫째 이유는, 둘 다 센 칸이에요. 목소리와 반주가 같은 칸에서 함께 세게 울리면, 체는 숫자 하나로 나눌 수밖에 없어요. 0.5라면, 그 칸의 소리가 반씩 양쪽으로 가요. 목소리가 기타와 같은 음을 낼 때, 이런 칸이 많아져요.</p>
+      <p>둘째 이유는, 체가 칸마다 들쭉날쭉한 거예요. 약한 칸에서는, 체가 1이었다가 0이었다가 칸마다 뛰기 쉬워요. 그러면 작은 소리 조각들이, 짧게 켜졌다 꺼졌다 해요. 이 조각들이 보글보글 끓는 듯한, 물속 같은 소리로 들려요. 체를 부드럽게 다듬어서, 이웃 칸끼리 숫자가 비슷하게 하면 줄어들어요.</p>
+      <figure>
+        <img src="/blog/music/img/05-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="둘째 이유는, 체가 칸마다 들쭉날쭉한 거예요.">
+        <figcaption>둘째 이유는, 체가 칸마다 들쭉날쭉한 거예요.</figcaption>
+      </figure>
+      <p>셋째 이유는, 소리 그림에 다 담기지 않는 정보예요. 소리 그림의 칸에는 세기만 있고, 물결이 어느 순간에 올라가고 내려가는지는 없어요. 그래서 다시 소리로 바꿀 때, 그 부분은 섞인 소리의 것을 빌려 써요. 빌린 부분에는 반주의 흔적도 섞여 있어서, 목소리가 조금 흐려져요. 요즘은 이 부분까지 함께 고치거나, 물결을 바로 다루는 기계도 써요.</p>
+      <p>그래서 아무리 좋은 프로그램도, 완벽하게 나누지는 못해요. 더하기에서 사라진 정보를, 단서로 짐작해서 채운 거니까요. 그래도 노래방 반주나 리믹스에 쓰기에는, 충분히 깨끗한 경우가 많아요.</p>
+      <p>정리하면, 노래는 여러 소리를 더해서 만들어서, 그냥은 되돌릴 수 없어요. 옛 방법은 왼쪽 빼기 오른쪽으로 가운데 소리를 지웠지만, 베이스와 북도 같이 사라졌어요. 요즘 방법은 소리 그림의 칸마다, 목소리 몫을 적은 체를 그려요. 체는 배음 줄, 떨림, 되풀이 같은 단서로 그리고, 기계가 많은 곡으로 배워요. 다음에 노래방에서 반주를 들으면, 칸마다 소리를 거르는 체를 떠올려 보세요. 다음 편에서는 이퀄라이저가 소리를 바꾸는 방법을 볼게요.</p>
+      <figure>
+        <img src="/blog/music/img/05-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="정리하면, 노래는 여러 소리를 더해서 만들어서, 그냥은 되돌릴 수 없어요.">
+        <figcaption>정리하면, 노래는 여러 소리를 더해서 만들어서, 그냥은 되돌릴 수 없어요.</figcaption>
+      </figure>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/music/04-search"><span>이전</span><b>노래 한 소절로 곡을 찾는 방법</b></a>
+    <a class="all" href="/blog/music/">목차</a>
+    <a class="next" href="/blog/music/06-eq"><span>다음</span><b>이퀄라이저가 소리를 바꾸는 방법</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

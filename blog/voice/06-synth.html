@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>기계가 목소리를 흉내 내는 방법 — 목소리의 신호처리 6편 — acvi</title>
+<meta name="description" content="목소리의 신호처리 6편 — 기계가 목소리를 흉내 내는 방법. 첫째 방법: 녹음 조각 이어 붙이기 · 둘째 방법: 성대와 관 흉내 내기 · 셋째 방법: 많은 녹음에서 배우기 · 특정한 사람 목소리 흉내 내기">
+<link rel="canonical" href="https://acvi.net/blog/voice/06-synth">
+<meta property="og:title" content="기계가 목소리를 흉내 내는 방법 — 목소리의 신호처리 6편 — acvi">
+<meta property="og:description" content="목소리의 신호처리 6편 — 기계가 목소리를 흉내 내는 방법. 첫째 방법: 녹음 조각 이어 붙이기 · 둘째 방법: 성대와 관 흉내 내기 · 셋째 방법: 많은 녹음에서 배우기 · 특정한 사람 목소리 흉내 내기">
+<meta property="og:url" content="https://acvi.net/blog/voice/06-synth">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/voice/">목소리의 신호처리</a><span aria-hidden="true">/</span><span aria-current="page">6편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">목소리의 신호처리 · 6편</p>
+    <h1>기계가 목소리를 흉내 내는 방법</h1>
+    <p class="desc">첫째 방법: 녹음 조각 이어 붙이기 · 둘째 방법: 성대와 관 흉내 내기 · 셋째 방법: 많은 녹음에서 배우기 · 특정한 사람 목소리 흉내 내기</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>첫째 방법: 녹음 조각 이어 붙이기 · 둘째 방법: 성대와 관 흉내 내기 · 셋째 방법: 많은 녹음에서 배우기 · 특정한 사람 목소리 흉내 내기</dd></div><div><dt>앞 편</dt><dd><a href="/blog/voice/05-phone">전화 목소리가 답답한 이유</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>길 안내 앱을 켜고 운전하면, 차분한 목소리가 길을 알려 줘요. 삼백 미터 앞에서 오른쪽으로 가라고, 때맞춰 말해 줘요. 그 순간 어딘가에서 사람이 대신 말해 주는 건 아니에요. 글자로 된 안내문을, 기계가 그 자리에서 목소리로 바꿔 읽는 거예요. 휴대폰에 적은 글을 소리 내어 읽어 주는 기능도 같은 일이에요. 요즘은 이런 목소리가 사람과 거의 구별되지 않기도 해요.</p>
+      <p>오늘은 기계가 목소리를 흉내 내는 방법을 차근차근 볼게요. 먼저 지난 편까지 본 내용을 짧게 되짚어 볼게요. 목소리는 목 안의 성대가 빠르게 떨리면서 시작해요. 성대가 붙었다 떨어질 때마다, 공기가 톡톡 끊겨 나가요. 1초에 떠는 횟수가 목소리 높이이고, 헤르츠라는 단위로 적어요. 이 소리를 높이별로 나누면, 고른 간격으로 선 막대 줄이 돼요.</p>
+      <figure>
+        <img src="/blog/voice/img/06-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="목소리는 목 안의 성대가 빠르게 떨리면서 시작해요.">
+        <figcaption>목소리는 목 안의 성대가 빠르게 떨리면서 시작해요.</figcaption>
+      </figure>
+      <p>소리는 목과 입 안의 빈 공간, 곧 관을 지나며 다듬어져요. 관은 막대 위에 산 모양 봉우리를 만들고, 그 자리가 모음을 정했어요. 말하는 동안 높이가 오르내리는 모양은, 높이 선으로 그렸고요. 기계가 목소리를 만드는 방법은 크게 세 가지 흐름이 있어요. 녹음 이어 붙이기, 성대와 관 흉내 내기, 많은 녹음으로 배우기예요.</p>
+      <h2>첫째 방법: 녹음 조각 이어 붙이기</h2>
+      <p>첫째는 사람 녹음을 조각내서 이어 붙이는 방법이에요. 지하철 안내 방송을 떠올려 볼게요. 다음 역 이름만 바뀌고, 앞뒤 말은 늘 똑같아요. 앞뒤 말과 역 이름을 따로 녹음해 두고, 필요할 때 이어서 트는 거예요. 이 방법은 정해진 문장만 말할 수 있어요. 아무 문장이나 말하게 하려면, 조각을 훨씬 잘게 잘라야 해요.</p>
+      <p>그래서 한 사람이 오랜 시간 많은 문장을 읽어서 녹음해요. 이 녹음을 소리 하나하나 크기의 작은 조각으로 잘라, 창고에 넣어 둬요. 글자가 들어오면, 그 글자에 맞는 조각을 창고에서 찾아 차례로 이어요. 조각을 자르는 자리에도 요령이 있어요. 아에서 이로 넘어가는 순간에는, 혀와 입 모양이 빠르게 바뀌어요.</p>
+      <figure>
+        <img src="/blog/voice/img/06-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="글자가 들어오면, 그 글자에 맞는 조각을 창고에서 찾아 차례로 이어요.">
+        <figcaption>글자가 들어오면, 그 글자에 맞는 조각을 창고에서 찾아 차례로 이어요.</figcaption>
+      </figure>
+      <p>그래서 소리의 가운데에서 다음 소리의 가운데까지를 한 조각으로 잘라요. 넘어가는 부분은 조각 안에 담기고, 이음매는 고른 가운데에 생겨요. 그래도 이음매는 생겨요. 앞 조각은 120헤르츠로 끝났는데, 뒤 조각은 140헤르츠로 시작할 수 있어요.</p>
+      <p>그러면 높이 선이 계단처럼 툭 튀어요. 물결 모양이 어긋난 채 붙으면, 딸깍 하는 소리도 나요. 봉우리 자리가 조금씩 다르면, 목소리 색깔이 이음매마다 바뀌어요. 이음매가 거친 소리와, 다듬은 소리를 이어서 들어 볼게요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/06-01.m4a"></audio>
+        <figcaption>이음매가 거친 소리와, 다듬은 소리를 이어서 들어 볼게요.</figcaption>
+      </figure>
+      <p>그래서 창고에는 같은 소리 조각을 여러 개 넣어 둬요. 높이와 길이와 앞뒤 소리가 서로 다른 조각들이에요. 그 가운데 앞뒤와 가장 매끄럽게 이어지는 조각을 골라요. 남은 높이 차이는, 지난 편에서 본 조각 간격 바꾸기로 맞춰요. 이음매 근처는 두 물결을 살짝 겹쳐서, 서서히 넘겨요. 이 방법은 진짜 사람 소리를 쓰니까, 소리 자체는 깨끗해요.</p>
+      <figure>
+        <img src="/blog/voice/img/06-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그 가운데 앞뒤와 가장 매끄럽게 이어지는 조각을 골라요.">
+        <figcaption>그 가운데 앞뒤와 가장 매끄럽게 이어지는 조각을 골라요.</figcaption>
+      </figure>
+      <p>다만 녹음에 없는 말투는 만들 수 없어요. 차분하게 읽은 녹음으로는, 신난 목소리를 낼 수 없는 거예요.</p>
+      <h2>둘째 방법: 성대와 관 흉내 내기</h2>
+      <p>둘째는 성대와 관을 기계 안에 흉내 내는 방법이에요. 앞 편들에서 본 원리를 거꾸로 쓰는 거예요. 그때는 목소리를 듣고, 높이와 봉우리를 찾아냈어요.</p>
+      <p>이번에는 높이와 봉우리를 먼저 정하고, 거기서 소리를 만들어요. 먼저 성대 대신, 톡톡 끊기는 소리를 만드는 장치를 둬요. 1초에 100번 톡 하게 하면, 100헤르츠짜리 부르르 소리가 나요. 높이별로 나누면, 100 간격으로 선 막대 줄이에요. 아직 모음이 아니라, 버즈 소리일 뿐이에요. 이 소리를 관 대신, 봉우리를 만드는 거르개에 통과시켜요.</p>
+      <figure>
+        <img src="/blog/voice/img/06-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="아직 모음이 아니라, 버즈 소리일 뿐이에요.">
+        <figcaption>아직 모음이 아니라, 버즈 소리일 뿐이에요.</figcaption>
+      </figure>
+      <p>거르개는 정해 둔 몇몇 높이만 크게 울리고, 나머지는 줄여요. 봉우리를 700과 1200 근처에 두면, 아 소리가 나요. 봉우리를 300과 2300 근처로 옮기면, 이 소리가 나요. 톡톡 소리와 아, 그리고 이를 이어서 들어 볼게요. 높이는 톡 하는 간격으로 정해요. 간격을 조금씩 좁혀 가면, 높이 선이 올라가요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/06-02.m4a"></audio>
+        <figcaption>톡톡 소리와 아, 그리고 이를 이어서 들어 볼게요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/06-03.m4a"></audio>
+        <figcaption>간격을 조금씩 좁혀 가면, 높이 선이 올라가요.</figcaption>
+      </figure>
+      <p>봉우리 자리를 시간에 따라 옮기면, 아에서 이로 미끄러져요. 쉬나 스 같은 숨소리는, 톡톡 대신 쉬익 하는 잡음을 넣어서 만들어요. 1939년에는 사람이 건반과 발판으로 이렇게 말을 만드는 기계가 전시됐어요. 이 방법은 크기가 작고, 높이와 빠르기를 마음대로 정할 수 있어요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/06-04.m4a"></audio>
+        <figcaption>봉우리 자리를 시간에 따라 옮기면, 아에서 이로 미끄러져요.</figcaption>
+      </figure>
+      <p>다만 소리가 어딘가 기계 같아요. 사람 성대는 한 번 떨 때마다 조금씩 다르게 떨어요. 관 모양도 말하는 내내 쉬지 않고 미세하게 바뀌어요. 이 작은 흔들림을 모두 숫자로 정하기는 어려워요.</p>
+      <figure>
+        <img src="/blog/voice/img/06-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="다만 소리가 어딘가 기계 같아요.">
+        <figcaption>다만 소리가 어딘가 기계 같아요.</figcaption>
+      </figure>
+      <p>그래서 너무 고르고 반듯한 소리가 나요.</p>
+      <h2>셋째 방법: 많은 녹음에서 배우기</h2>
+      <p>셋째는 요즘 많이 쓰는 방법이에요. 규칙을 사람이 정해 주는 대신, 기계가 많은 녹음에서 스스로 배워요. 먼저 소리 그림 하나를 알아 둘게요. 막대 그림은 아주 짧은 한순간의 소리를 높이별로 나눈 거였어요. 짧은 조각마다 막대 그림을 그려서, 세로로 세워요. 그리고 시간 순서대로 옆으로 나란히 이어 붙여요.</p>
+      <p>가로는 시간, 세로는 높이, 밝을수록 큰 소리예요. 이 그림을 스펙트로그램, 여기서는 소리 그림이라고 부를게요. 소리 그림에서도 막대 줄은 가로로 나란한 줄무늬로 보여요. 봉우리는 그 줄무늬 가운데 밝은 띠로 보이고요. 높이 선이 오르면, 줄무늬도 함께 위로 휘어요. 요즘 기계는 두 단계로 목소리를 만들어요.</p>
+      <figure>
+        <img src="/blog/voice/img/06-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="소리 그림에서도 막대 줄은 가로로 나란한 줄무늬로 보여요.">
+        <figcaption>소리 그림에서도 막대 줄은 가로로 나란한 줄무늬로 보여요.</figcaption>
+      </figure>
+      <p>첫 단계는 글자를 받아서, 소리 그림을 그려요. 어떤 소리를 얼마나 길게, 어떤 높이로 낼지가 이 그림에 담겨요. 배울 때는 녹음과 그 녹음의 글자를 짝지어 아주 많이 모아요. 기계에게 글자를 주고, 소리 그림을 그려 보게 해요. 처음에는 엉터리 그림이 나와요. 진짜 녹음의 그림과 비교해서, 다른 만큼 기계 안의 숫자를 조금 고쳐요.</p>
+      <p>이 일을 수많은 문장으로 셀 수 없이 되풀이해요. 그러면 기계가 글자와 소리 그림 사이의 관계를 익혀요. 둘째 단계는 소리 그림을 다시 물결로 바꾸는 일이에요.</p>
+      <p>그런데 소리 그림에는 크기만 있고, 물결의 세세한 모양은 빠져 있어요. 그림은 대략 100분의 1초마다 한 줄씩 그려요. 1초에 24000번 재는 소리라면, 줄 하나마다 숫자 240개쯤을 채워야 해요. 빠진 부분을 그럴듯하게 채워서 물결을 그리는 기계를 따로 배워요. 이렇게 만든 소리에는 이음매가 없어요. 사람 녹음에 있던 작은 흔들림까지 함께 배워서, 소리가 훨씬 자연스러워요.</p>
+      <figure>
+        <img src="/blog/voice/img/06-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그런데 소리 그림에는 크기만 있고, 물결의 세세한 모양은 빠져 있어요.">
+        <figcaption>그런데 소리 그림에는 크기만 있고, 물결의 세세한 모양은 빠져 있어요.</figcaption>
+      </figure>
+      <h2>특정한 사람 목소리 흉내 내기</h2>
+      <p>이번에는 특정한 사람 목소리를 흉내 내는 방법이에요. 사람마다 목소리가 다른 데에는 이유가 있어요. 성대 크기에 따라, 평소 높이와 오르내리는 폭이 달라요. 관의 길이와 모양에 따라, 봉우리 자리가 조금씩 달라요. 숨이 섞이는 정도, 말하는 빠르기도 사람마다 달라요. 이런 특징을 모아서, 숫자 몇백 개짜리 묶음으로 줄여요.</p>
+      <p>목소리의 지문 같은 묶음이고, 여기서는 음색 특징이라고 부를게요. 기계는 먼저 아주 많은 사람의 목소리로 배워 둬요. 그러면 새 사람의 녹음을 몇 초에서 몇십 초만 들어도, 이 묶음을 뽑을 수 있어요. 그림 그리는 기계에 글자와 함께 이 묶음을 넣어 줘요.</p>
+      <figure>
+        <img src="/blog/voice/img/06-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그러면 새 사람의 녹음을 몇 초에서 몇십 초만 들어도, 이 묶음을 뽑을 수 있어요.">
+        <figcaption>그러면 새 사람의 녹음을 몇 초에서 몇십 초만 들어도, 이 묶음을 뽑을 수 있어요.</figcaption>
+      </figure>
+      <p>그러면 그 사람이 말한 적 없는 문장도, 그 사람 목소리로 그려요. 다만 짧은 녹음에는 그 사람의 모든 모습이 담기지 않아요. 웃거나 화낼 때의 목소리는, 기계가 평균적인 모습으로 채워 넣어요.</p>
+      <h2>남은 어색함: 억양과 쉼</h2>
+      <p>이렇게 자연스러워져도, 아직 어색한 곳이 남아요. 바로 말의 가락, 곧 억양과 쉼이에요. 글자에는 소리 높이도, 쉬는 자리도 적혀 있지 않아요. 밥 먹었어라는 같은 글자도, 높이 선 끝이 올라가면 묻는 말이 돼요. 끝이 내려가면, 먹었다고 알려 주는 말이 되고요. 어느 낱말을 힘주어 말할지도, 앞뒤 뜻과 상황에 달려 있어요.</p>
+      <p>기계는 글자와 앞뒤 문장만 보고 이걸 짐작해야 해요. 짐작이 어려우면, 많은 녹음의 평균에 가까운 높이 선을 그려요. 그러면 높이 선이 밋밋해져서, 책 읽는 듯한 소리가 나요. 높이 선이 오르내리는 소리와, 밋밋한 소리를 이어서 들어 볼게요. 쉬는 자리도 마찬가지예요. 아버지가방에들어가신다처럼 띄어쓰기가 없으면, 어디서 끊을지 헷갈려요.</p>
+      <figure>
+        <img src="/blog/voice/img/06-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="높이 선이 오르내리는 소리와, 밋밋한 소리를 이어서 들어 볼게요.">
+        <figcaption>높이 선이 오르내리는 소리와, 밋밋한 소리를 이어서 들어 볼게요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/voice/snd/06-05.m4a"></audio>
+        <figcaption>높이 선이 오르내리는 소리와, 밋밋한 소리를 이어서 들어 볼게요.</figcaption>
+      </figure>
+      <p>엉뚱한 곳에서 쉬면, 뜻까지 달라져요. 글자를 읽는 법을 정하는 것도 일이에요. 2026은 이천이십육으로 읽고, 국물은 궁물처럼 소리 나요. 이런 규칙을 틀리면, 목소리가 자연스러워도 금방 티가 나요.</p>
+      <h2>이 기술이 위험할 수 있는 이유</h2>
+      <p>이제 이 기술이 왜 위험할 수 있는지 볼게요. 몇 초짜리 녹음만 있으면, 그 사람 목소리를 흉내 낼 수 있어요. 그런 녹음은 영상이나 통화 속에서 쉽게 구할 수 있어요. 가족 목소리로 전화해서, 급하다며 돈을 보내 달라는 사기에 쓰이기도 해요. 유명한 사람이 하지 않은 말을, 그 사람 목소리로 퍼뜨리기도 해요. 목소리로 본인인지 확인하는 곳이라면, 그 확인을 속이려 들 수도 있어요.</p>
+      <p>전화는 지난 편에서 본 것처럼, 좁은 창문으로 소리를 보내요. 기계 목소리의 흠이 높은 쪽에 있다면, 그것도 함께 잘려 나가요. 그래서 전화로 들으면, 가짜를 알아채기가 더 어려워져요. 또 급한 상황에서는, 억양이 조금 어색해도 그냥 넘기기 쉬워요.</p>
+      <figure>
+        <img src="/blog/voice/img/06-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 전화로 들으면, 가짜를 알아채기가 더 어려워져요.">
+        <figcaption>그래서 전화로 들으면, 가짜를 알아채기가 더 어려워져요.</figcaption>
+      </figure>
+      <p>그래서 목소리만 믿지 않는 습관이 중요해요. 돈이나 비밀번호 이야기가 나오면, 일단 전화를 끊어요. 그리고 내가 알고 있는 번호로 직접 다시 걸어서 확인해요. 가족끼리만 아는 확인 질문을 미리 정해 두는 것도 도움이 돼요.</p>
+      <h2>정리</h2>
+      <p>오늘 내용을 정리해 볼게요. 옛 방법은 녹음 조각을 이어 붙였고, 이음매를 다듬는 게 숙제였어요. 성대와 관 흉내는, 톡톡 소리를 봉우리 거르개에 통과시켜 만들었어요. 요즘 기계는 많은 녹음에서 글자와 소리 그림의 관계를 배워요. 소리 그림을 물결로 바꾸는 기계가 빠진 세부를 채워요. 음색 특징 묶음을 넣으면, 몇 초 녹음만으로 그 사람 목소리를 흉내 내요.</p>
+      <figure>
+        <img src="/blog/voice/img/06-11.webp" width="1440" height="810" loading="lazy" decoding="async" alt="음색 특징 묶음을 넣으면, 몇 초 녹음만으로 그 사람 목소리를 흉내 내요.">
+        <figcaption>음색 특징 묶음을 넣으면, 몇 초 녹음만으로 그 사람 목소리를 흉내 내요.</figcaption>
+      </figure>
+      <p>글자에 없는 억양과 쉼은 짐작해야 해서, 아직 어색할 때가 있어요. 그만큼 흉내가 쉬워져서, 목소리만으로 사람을 믿기는 어려워졌어요. 다음 편에서는 가짜 목소리를 가려내는 방법을 볼게요.</p>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/voice/05-phone"><span>이전</span><b>전화 목소리가 답답한 이유</b></a>
+    <a class="all" href="/blog/voice/">목차</a>
+    <a class="next" href="/blog/voice/07-fake"><span>다음</span><b>가짜 목소리를 가려내는 방법</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

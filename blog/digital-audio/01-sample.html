@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소리를 1초에 44,100번 재는 이유 — 디지털 오디오 1편 — acvi</title>
+<meta name="description" content="디지털 오디오 1편 — 소리를 1초에 44,100번 재는 이유. 소리가 전기가 되기까지 · 일정한 간격으로 재기 · 간격이 너무 넓으면: 둔갑하는 소리 · 한 번 출렁일 때 두 번">
+<link rel="canonical" href="https://acvi.net/blog/digital-audio/01-sample">
+<meta property="og:title" content="소리를 1초에 44,100번 재는 이유 — 디지털 오디오 1편 — acvi">
+<meta property="og:description" content="디지털 오디오 1편 — 소리를 1초에 44,100번 재는 이유. 소리가 전기가 되기까지 · 일정한 간격으로 재기 · 간격이 너무 넓으면: 둔갑하는 소리 · 한 번 출렁일 때 두 번">
+<meta property="og:url" content="https://acvi.net/blog/digital-audio/01-sample">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/digital-audio/">디지털 오디오</a><span aria-hidden="true">/</span><span aria-current="page">1편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">디지털 오디오 · 1편</p>
+    <h1>소리를 1초에 44,100번 재는 이유</h1>
+    <p class="desc">소리가 전기가 되기까지 · 일정한 간격으로 재기 · 간격이 너무 넓으면: 둔갑하는 소리 · 한 번 출렁일 때 두 번</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>소리가 전기가 되기까지 · 일정한 간격으로 재기 · 간격이 너무 넓으면: 둔갑하는 소리 · 한 번 출렁일 때 두 번</dd></div><div><dt>선행 지식</dt><dd>없음</dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>음악 파일 정보를 보면 44.1킬로헤르츠라는 숫자가 자주 보여요. 곡 길이, 채널 같은 정보 옆에 나란히 적혀 있어요. 1초에 44,100번이라는 뜻이에요. 킬로는 천이라는 뜻이에요. 헤르츠는 1초에 몇 번인지를 세는 단위고요.</p>
+      <p>그래서 44.1 곱하기 천, 1초에 44,100번이에요. 소리를 1초에 44,100번 재서, 숫자로 적는다는 뜻이에요. 3분짜리 노래라면, 한쪽 소리에만 숫자가 약 794만 개예요. 왼쪽과 오른쪽을 따로 적으니까, 실제로는 그 두 배예요. 오늘은 소리가 어떻게 숫자가 되는지, 그리고 왜 하필 44,100번인지 볼게요. 소리가 숫자로 바뀌는 과정부터, 하나씩 차근차근 볼게요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/01-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 44.1 곱하기 천, 1초에 44,100번이에요.">
+        <figcaption>그래서 44.1 곱하기 천, 1초에 44,100번이에요.</figcaption>
+      </figure>
+      <h2>소리가 전기가 되기까지</h2>
+      <p>마이크 앞에서 소리가 나면, 마이크 판이 공기를 따라 떨려요. 스피커 판이 앞으로 나오면, 앞의 공기가 눌려서 촘촘해져요. 판이 뒤로 물러나면, 공기가 느슨해지고요. 이 촘촘함과 느슨함이 번갈아 퍼져 나가서, 마이크 판에 닿아요.</p>
+      <p>그래서 마이크 판도 스피커 판처럼, 앞뒤로 흔들리는 거예요. 이 떨림이 전기 신호로 바뀌어요. 판이 많이 밀리면, 전기 신호도 크게 움직여요. 판이 조금 밀리면, 전기 신호도 조금 움직이고요.</p>
+      <p>그래서 전기 신호의 모양은, 공기가 떨린 모양을 그대로 닮아요. 전기 신호는 끊김 없이 이어진 물결이에요. 어느 순간을 골라도, 그 순간의 높이가 있어요. 순간과 순간 사이에도, 빈틈이 하나도 없는 거예요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/01-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="순간과 순간 사이에도, 빈틈이 하나도 없는 거예요.">
+        <figcaption>순간과 순간 사이에도, 빈틈이 하나도 없는 거예요.</figcaption>
+      </figure>
+      <p>그런데 컴퓨터는 이어진 물결을 그대로 담을 수 없어요. 컴퓨터의 기억 장치는, 작은 칸이 줄지어 있는 모양이에요. 칸 하나에는 숫자 하나만 들어가요. 이어진 물결을 그대로 넣으려면, 칸이 끝없이 필요해요. 컴퓨터가 담을 수 있는 건 숫자의 목록뿐이에요.</p>
+      <p>그래서 물결을, 셀 수 있는 숫자 몇 개로 바꿔야 해요.</p>
+      <h2>일정한 간격으로 재기</h2>
+      <p>그래서 물결을 일정한 간격으로 재요. 키를 잴 때 자를 대듯이, 정해진 순간마다 물결에 자를 대는 거예요. 간격은 언제나 똑같아요. 아주 짧은 순간마다, 물결이 얼마나 높은지 숫자 하나를 적어요. 가운데 높이를 영으로 잡아요. 위로 솟았으면 영보다 큰 수, 아래로 꺼졌으면 영보다 작은 수를 적어요.</p>
+      <p>잰 숫자는 차례대로, 컴퓨터의 칸에 하나씩 들어가요. 이렇게 재는 것을 샘플링이라고 하고, 잰 숫자 하나하나를 샘플이라고 해요. 1초에 몇 번 재느냐가 샘플링 주파수예요. 1초에 44,100번 재면, 샘플링 주파수가 44,100헤르츠예요.</p>
+      <p>그러면 점과 점 사이는, 44,100분의 1초예요. 눈을 한 번 깜빡하는 동안에도, 수천 번을 재는 셈이에요. 이제 점들만 남기고 물결을 지워 볼게요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/01-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="눈을 한 번 깜빡하는 동안에도, 수천 번을 재는 셈이에요.">
+        <figcaption>눈을 한 번 깜빡하는 동안에도, 수천 번을 재는 셈이에요.</figcaption>
+      </figure>
+      <p>이제 남은 건, 일정한 간격으로 늘어선 점들뿐이에요. 점이 촘촘하면, 점을 이어서 원래 물결을 다시 그릴 수 있어요. 소리를 다시 들을 때는, 이 일을 거꾸로 해요. 숫자 목록을 읽어서 점을 찍고, 점을 매끄럽게 이어 전기 물결로 되돌려요. 그 물결대로 스피커 판이 움직이면, 원래 소리가 다시 나요.</p>
+      <p>정리하면, 물결을 같은 간격으로 재서 숫자로 적고, 들을 때는 점을 이어요.</p>
+      <h2>간격이 너무 넓으면: 둔갑하는 소리</h2>
+      <p>그런데 재는 간격이 너무 넓으면 문제가 생겨요. 재는 쪽은 점 사이에서 물결이 무엇을 했는지 몰라요. 점에 찍힌 높이만 알 수 있어요. 빠르게 출렁이는 높은 소리를 드문드문 재 볼게요. 물결은 16번 출렁이는데, 재는 건 14번뿐이에요. 한 번 출렁이는 동안, 한 번도 채 못 재는 거예요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/digital-audio/snd/01-01.m4a"></audio>
+        <figcaption>빠르게 출렁이는 높은 소리를 드문드문 재 볼게요.</figcaption>
+      </figure>
+      <p>점들을 이어 보면, 천천히 출렁이는 전혀 다른 물결이 나와요. 점 하나하나는, 원래 물결 위에 정확히 놓여 있어요. 점은 틀리지 않았어요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/digital-audio/snd/01-02.m4a"></audio>
+        <figcaption>점들을 이어 보면, 천천히 출렁이는 전혀 다른 물결이 나와요.</figcaption>
+      </figure>
+      <p>다만 점만 보고는, 빠른 물결인지 느린 물결인지 가려낼 수 없어요. 높은 소리가 낮은 소리로 둔갑한 거예요. 16 빼기 14, 2번 출렁이는 물결이 된 거예요. 이걸 앨리어싱이라고 불러요. 보는 간격이 너무 넓을 때 생기는 착각은, 시계로도 볼 수 있어요. 초침은 60초에 한 바퀴를 돌아요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/01-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="16 빼기 14, 2번 출렁이는 물결이 된 거예요.">
+        <figcaption>16 빼기 14, 2번 출렁이는 물결이 된 거예요.</figcaption>
+      </figure>
+      <p>그런데 59초마다 한 번씩만 시계를 본다고 해 볼게요. 볼 때마다 초침은 한 바퀴에서 한 칸 모자라게 돌아 있어요. 그래서 초침이 거꾸로, 한 칸씩 천천히 도는 것처럼 보여요. 소리의 둔갑도 이것과 같은 원리예요.</p>
+      <h2>한 번 출렁일 때 두 번</h2>
+      <p>둔갑하지 않으려면, 물결이 한 번 출렁일 때 적어도 두 번은 재야 해요. 한 번은 솟은 곳에서, 한 번은 꺼진 곳에서요. 솟은 곳과 꺼진 곳을 모두 잡으면, 출렁인 횟수가 그대로 남아요. 그러니까 재는 빠르기는, 담고 싶은 가장 높은 소리의 두 배보다 빨라야 해요. 1초에 1,000번 떨리는 소리라면, 2,000번보다 빠르게 재야 해요. 1초에 5,000번 떨리는 소리라면, 10,000번보다 빨라야 하고요.</p>
+      <p>이 규칙을 나이퀴스트 표본화 정리라고 불러요. 거꾸로 말하면, 재는 빠르기의 절반까지만 소리를 담을 수 있어요. 1초에 10,000번 재면, 5,000번 떨리는 소리까지만 담기는 거예요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/01-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이 규칙을 나이퀴스트 표본화 정리라고 불러요.">
+        <figcaption>이 규칙을 나이퀴스트 표본화 정리라고 불러요.</figcaption>
+      </figure>
+      <p>정리하면, 너무 드문드문 재면 높은 소리가 낮은 소리로 둔갑해요. 가장 높은 소리의 두 배보다 빠르게 재면, 둔갑을 막을 수 있어요.</p>
+      <h2>사람 귀가 듣는 높이</h2>
+      <p>이제 얼마나 높은 소리까지 담으면 되는지 볼게요. 사람 귀는 1초에 이십 번 떨리는 낮은 소리부터, 이만 번 떨리는 높은 소리까지 들어요. 1초에 20번은, 아주 낮게 웅웅 울리는 소리예요. 1초에 20,000번은, 아주 가늘게 삐 하고 울리는 소리고요. 나이가 들면, 들리는 가장 높은 소리가 조금씩 내려가요. 이만 번을 넘는 소리는 사람에게 들리지 않아요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/digital-audio/snd/01-03.m4a"></audio>
+        <figcaption>1초에 20번은, 아주 낮게 웅웅 울리는 소리예요.</figcaption>
+      </figure>
+      <p>소리가 나고 있어도, 사람 귀에는 조용한 거예요. 그러니 이만 번까지만 담으면 충분해요. 그보다 높은 소리는 담아 봐야, 아무도 듣지 못하니까요. 두 배 규칙에 따라, 1초에 사만 번보다 빠르게 재면 돼요. 20,000번 떨리는 소리를, 한 번 출렁일 때 두 번씩 재는 거예요. 20,000 곱하기 2, 40,000이에요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/01-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그러니 이만 번까지만 담으면 충분해요.">
+        <figcaption>그러니 이만 번까지만 담으면 충분해요.</figcaption>
+      </figure>
+      <h2>44,100이 된 이유: 여유와 거르개</h2>
+      <p>그런데 실제 숫자는 사만이 아니라 44,100이에요. 여유가 조금 필요하기 때문이에요. 그 여유가 왜 필요한지, 재기 바로 앞 단계부터 볼게요. 재기 전에, 이만 번보다 높은 소리는 미리 걸러 내야 해요. 이렇게 높은 소리만 막는 장치를, 필터라고 불러요.</p>
+      <p>예를 들어, 1초에 28,000번 떨리는 소리가 섞여 들어왔다고 해 볼게요. 사람 귀에는 들리지 않는 소리예요. 안 그러면 들리지 않던 높은 소리가 둔갑해서, 들리는 낮은 소리로 섞여 들어와요. 28,000은, 재는 빠르기 44,100의 절반을 넘어요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/01-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="안 그러면 들리지 않던 높은 소리가 둔갑해서, 들리는 낮은 소리로 섞여 들어와요.">
+        <figcaption>안 그러면 들리지 않던 높은 소리가 둔갑해서, 들리는 낮은 소리로 섞여 들어와요.</figcaption>
+      </figure>
+      <p>그러면 44,100 빼기 28,000, 16,100번으로 접혀 들어와요. 원래 없던 삐 소리가, 음악 한가운데 끼어드는 거예요. 그런데 걸러 내는 장치는 칼같이 자르지 못하고, 조금 비스듬하게 줄여요. 20,000번에서 딱 끊기는 대신, 조금씩 약해지다가 사라져요.</p>
+      <p>그래서 20,000번 위로, 줄어들 자리가 조금 필요해요. 그 비스듬한 구간만큼 여유를 둔 거예요. 44,100의 절반은 22,050이에요. 20,000번에서 22,050번 사이, 2,050번만큼이 비탈길 자리예요. 그 사이에서 높은 소리를 충분히 줄이면, 둔갑할 소리가 남지 않아요. 44,100이라는 정확한 숫자는, 디지털 소리를 비디오테이프에 담던 시절의 장비에서 나왔어요.</p>
+      <p>그림 한 줄에 샘플 세 개씩 담았는데, 계산하면 딱 44,100이 나왔어요. 한 장에 소리를 적은 줄이 245줄, 1초에 60장이었어요. 3 곱하기 245 곱하기 60을 하면, 44,100이에요. 다른 방식의 장비에서도, 3 곱하기 294 곱하기 50으로, 44,100이에요. 그 숫자가 그대로 굳어서, 지금 음악 파일에도 쓰이고 있어요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/01-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="한 장에 소리를 적은 줄이 245줄, 1초에 60장이었어요.">
+        <figcaption>한 장에 소리를 적은 줄이 245줄, 1초에 60장이었어요.</figcaption>
+      </figure>
+      <p>정리하면, 두 배에 여유를 더하고, 장비에 맞춘 숫자가 44,100이에요.</p>
+      <h2>높이를 얼마나 잘게 적을지</h2>
+      <p>재는 횟수만큼 중요한 게 하나 더 있어요. 높이를 얼마나 잘게 적느냐예요. 자의 눈금이 촘촘할수록, 높이를 더 정확하게 적을 수 있어요. 눈금이 8칸뿐이면, 비슷한 높이가 모두 같은 숫자가 돼요. CD는 높이를 65,536단계로 나눠 적어요. 가장 낮은 곳부터 가장 높은 곳까지를, 65,536칸으로 나눈 자예요.</p>
+      <p>이걸 16비트라고 불러요. 비트 하나는, 0이나 1 중 하나를 적는 작은 칸이에요. 칸이 하나면 두 가지, 칸이 둘이면 네 가지를 적을 수 있어요. 칸이 하나 늘 때마다, 적을 수 있는 단계가 두 배가 돼요. 2를 16번 곱하면, 65,536이에요. 단계 사이에 걸친 값은 가장 가까운 단계로 반올림돼요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/01-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이걸 16비트라고 불러요.">
+        <figcaption>이걸 16비트라고 불러요.</figcaption>
+      </figure>
+      <p>예를 들어 3.4는 3으로, 3.6은 4로 적는 식이에요. 그래서 원래 높이와 적은 높이 사이에, 아주 작은 차이가 생겨요. 반올림하면서 생긴 작은 차이는, 아주 작은 쉬 소리로 남아요. 이 차이는 점마다 크기가 제멋대로라서, 고르게 퍼진 잡음처럼 들려요. 단계가 이렇게 많으면, 이 쉬 소리는 음악보다 훨씬 작아서 거의 들리지 않아요. 칸이 하나 늘 때마다, 이 쉬 소리의 크기는 절반이 돼요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/digital-audio/snd/01-04.m4a"></audio>
+        <figcaption>반올림하면서 생긴 작은 차이는, 아주 작은 쉬 소리로 남아요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/digital-audio/snd/01-05.m4a"></audio>
+        <figcaption>단계가 이렇게 많으면, 이 쉬 소리는 음악보다 훨씬 작아서 거의 들리지 않아요.</figcaption>
+      </figure>
+      <p>16비트면, 가장 큰 소리가 이 쉬 소리보다 6만 배 넘게 커요. 그림의 계단 모양 때문에, 디지털 소리가 각져 들린다고 오해하기 쉬워요. 하지만 되살릴 때는 점을 매끄럽게 이어서, 계단이 그대로 들리지 않아요. 반올림의 흔적은 각진 모양이 아니라, 작은 쉬 소리로만 남아요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/01-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="16비트면, 가장 큰 소리가 이 쉬 소리보다 6만 배 넘게 커요.">
+        <figcaption>16비트면, 가장 큰 소리가 이 쉬 소리보다 6만 배 넘게 커요.</figcaption>
+      </figure>
+      <p>정리하면, 재는 횟수와 높이의 단계, 이 두 가지가 디지털 소리를 정해요.</p>
+      <h2>정리</h2>
+      <p>정리하면, 디지털 소리는 물결을 일정한 간격으로 재서 적은 숫자 목록이에요. 1초에 44,100번 재고, 높이는 65,536단계로 적어요. 왼쪽과 오른쪽 두 줄을 적으니까, 1초에 숫자가 88,200개예요. 숫자 하나가 16칸이니까, 1초에 141만 칸이 넘어요. 노래 한 곡이면, 꽤 큰 파일이 되는 거예요. 사람이 듣는 가장 높은 소리의 두 배보다 조금 더 빠르게 재야, 소리가 둔갑하지 않아요.</p>
+      <figure>
+        <img src="/blog/digital-audio/img/01-11.webp" width="1440" height="810" loading="lazy" decoding="async" alt="노래 한 곡이면, 꽤 큰 파일이 되는 거예요.">
+        <figcaption>노래 한 곡이면, 꽤 큰 파일이 되는 거예요.</figcaption>
+      </figure>
+      <p>점은 촘촘하게, 높이는 잘게 적으면, 원래 소리를 거의 그대로 되살려요. 다음 편에서는 이 숫자 목록에서 무엇을 버려도 똑같이 들리는지, MP3가 크기를 줄이는 방법을 볼게요.</p>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <span class="prev"></span>
+    <a class="all" href="/blog/digital-audio/">목차</a>
+    <a class="next" href="/blog/digital-audio/02-mp3"><span>다음</span><b>MP3가 크기를 줄이는 방법</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

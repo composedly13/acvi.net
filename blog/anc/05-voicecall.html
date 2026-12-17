@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>통화할 때 내 목소리만 남기는 방법 — 노이즈 캔슬링 5편 — acvi</title>
+<meta name="description" content="노이즈 캔슬링 5편 — 통화할 때 내 목소리만 남기는 방법. 입과 이어폰 사이의 거리 · 첫 번째 실마리: 방향 · 두 번째 실마리: 지금 말하고 있는지 · 세 번째 실마리: 소리의 생김새">
+<link rel="canonical" href="https://acvi.net/blog/anc/05-voicecall">
+<meta property="og:title" content="통화할 때 내 목소리만 남기는 방법 — 노이즈 캔슬링 5편 — acvi">
+<meta property="og:description" content="노이즈 캔슬링 5편 — 통화할 때 내 목소리만 남기는 방법. 입과 이어폰 사이의 거리 · 첫 번째 실마리: 방향 · 두 번째 실마리: 지금 말하고 있는지 · 세 번째 실마리: 소리의 생김새">
+<meta property="og:url" content="https://acvi.net/blog/anc/05-voicecall">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/anc/">노이즈 캔슬링</a><span aria-hidden="true">/</span><span aria-current="page">5편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">노이즈 캔슬링 · 5편</p>
+    <h1>통화할 때 내 목소리만 남기는 방법</h1>
+    <p class="desc">입과 이어폰 사이의 거리 · 첫 번째 실마리: 방향 · 두 번째 실마리: 지금 말하고 있는지 · 세 번째 실마리: 소리의 생김새</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>입과 이어폰 사이의 거리 · 첫 번째 실마리: 방향 · 두 번째 실마리: 지금 말하고 있는지 · 세 번째 실마리: 소리의 생김새</dd></div><div><dt>앞 편</dt><dd><a href="/blog/anc/04-ambient">주변음 모드가 바깥소리를 들려주는 방법</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>큰길 버스 정류장에서, 이어폰을 끼고 전화를 받아요. 옆으로 버스가 지나가고, 자동차 소리가 쉬지 않고 들려요. 노이즈 캔슬링을 켜 둬서, 나는 상대 목소리가 잘 들려요.</p>
+      <p>그런데 상대는, 내 목소리 뒤로 찻길 소리가 들린다고 해요. 내 귀가 조용하다고 해서, 상대 귀까지 조용한 건 아니에요. 반대로 어떤 이어폰은, 이런 곳에서도 내 목소리를 또렷하게 보내요. 버스 소리는 거의 빠지고, 말소리만 남아서 건너가요. 오늘은 통화할 때 내 목소리만 남기는 방법을 볼게요.</p>
+      <p>먼저 지난 편들을 짧게 되짚어 볼게요. 소리는 공기 압력의 오르내림이고, 물결 모양으로 그릴 수 있어요. 소음과 정반대로 오르내리는 소리를 반대 소리라고 불러요. 둘을 귀 앞에서 더하면, 합이 0에 가까워져서 조용해져요. 이어폰 바깥쪽 마이크는 바깥소리를 미리 들어요. 안쪽 마이크는 귀 통로 쪽에서, 귀에 남은 소리를 들어요.</p>
+      <figure>
+        <img src="/blog/anc/img/05-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="소음과 정반대로 오르내리는 소리를 반대 소리라고 불러요.">
+        <figcaption>소음과 정반대로 오르내리는 소리를 반대 소리라고 불러요.</figcaption>
+      </figure>
+      <p>주변음 모드는 바깥 마이크 소리를 뒤집지 않고, 귀에 다시 틀어 줬어요. 지금까지는 모두, 내 귀에 들리는 소리를 다루는 일이었어요. 오늘은 방향이 반대예요. 내 입에서 나와서, 상대 귀로 건너가는 소리를 다뤄요. 상대에게 보낼 소리에서, 주변 소리를 빼는 거예요. 이건 반대 소리로 공기 속 소리를 지우는 일이 아니에요.</p>
+      <p>마이크가 들은 소리를 칩이 계산해서, 보내기 전에 골라내는 일이에요.</p>
+      <h2>입과 이어폰 사이의 거리</h2>
+      <p>먼저 입과 이어폰 사이 거리부터 볼게요. 이어폰은 귀에 꽂혀 있고, 입은 얼굴 앞쪽 아래에 있어요. 소리는 입에서 멀어질수록, 넓게 퍼지면서 약해져요. 입에서 거리가 두 배가 되면, 압력의 오르내림은 절반쯤으로 줄어요.</p>
+      <p>예를 들어, 입에서 2센티미터 떨어진 마이크와 10센티미터 떨어진 마이크가 있어요. 거리가 다섯 배니까, 먼 마이크에 닿는 목소리는 5분의 1쯤이에요. 버스 소리는 몇 미터 떨어진 길에서 와요.</p>
+      <p>그래서 버스 소리는 두 마이크에 거의 같은 크기로 닿아요. 목소리는 5분의 1로 줄었는데, 버스 소리는 그대로인 거예요. 먼 마이크에서는, 목소리에 비해 잡음이 다섯 배쯤 크게 섞이는 셈이에요. 입 바로 앞에 마이크를 두면, 이 문제가 거의 없어요. 통화용 헤드셋에 입 앞까지 내려오는 마이크 막대가 달린 까닭이에요. 작은 이어폰은 막대를 길게 뺄 수 없어서, 거리 대신 계산으로 이 차이를 메워요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/05-01.m4a"></audio>
+        <figcaption>먼 마이크에서는, 목소리에 비해 잡음이 다섯 배쯤 크게 섞이는 셈이에요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/anc/img/05-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="입 바로 앞에 마이크를 두면, 이 문제가 거의 없어요.">
+        <figcaption>입 바로 앞에 마이크를 두면, 이 문제가 거의 없어요.</figcaption>
+      </figure>
+      <p>마이크가 들은 소리는, 목소리와 주변 소리가 섞인 물결 하나예요. 칩은 이 섞인 물결에서, 목소리 쪽만 골라내야 해요. 골라낼 실마리는 세 가지예요. 소리가 오는 방향, 내가 지금 말하는지, 그리고 소리의 생김새예요.</p>
+      <h2>첫 번째 실마리: 방향</h2>
+      <p>첫 번째 실마리는 방향이에요. 바깥을 향한 마이크가 위쪽에 하나, 입 쪽으로 내려온 끝에 하나 있어요. 입에서 나온 소리는 아래 마이크에 먼저 닿고, 조금 뒤에 위 마이크에 닿아요. 두 마이크 사이가 2센티미터라고 해 볼게요. 소리는 1초에 약 340미터를 가요. 2센티미터를 가는 데는, 약 1만 7천분의 1초가 걸려요.</p>
+      <p>이번에는 옆에서 오는 버스 소리예요. 옆에서 오는 소리는 두 마이크에 거의 동시에 닿아요. 이렇게 도착 시간 차이를 보면, 소리가 어느 쪽에서 왔는지 가릴 수 있어요. 4편에서 앞사람 쪽 소리를 가려낸 것과 같은 원리예요. 칩은 아래 마이크 소리를, 1만 7천분의 1초만큼 일부러 늦춰요. 그러고 나서 위 마이크 소리와 더해요.</p>
+      <figure>
+        <img src="/blog/anc/img/05-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="옆에서 오는 소리는 두 마이크에 거의 동시에 닿아요.">
+        <figcaption>옆에서 오는 소리는 두 마이크에 거의 동시에 닿아요.</figcaption>
+      </figure>
+      <p>입에서 온 소리는, 늦춘 덕분에 두 물결의 박자가 딱 맞아요. 솟은 곳에 솟은 곳이 더해져서, 두 배로 커져요. 옆에서 온 소리는, 원래 동시에 닿았는데 한쪽만 늦춰졌어요.</p>
+      <p>그래서 두 물결이 조금 어긋난 채 더해지고, 그만큼 덜 커져요. 입 쪽 소리는 많이 커지고, 다른 쪽 소리는 덜 커지는 거예요. 커진 만큼 전체를 다시 줄이면, 다른 쪽 소리만 작아진 셈이 돼요. 실제 이어폰은 더하기와 함께 빼기도 써서, 입 반대쪽 소리를 더 깊이 줄여요. 손전등이 한쪽만 비추듯, 듣는 방향이 입 쪽으로 모여요. 이렇게 마이크 여러 개로 한 방향 소리를 골라 듣는 걸, 빔포밍이라고 불러요.</p>
+      <p>마이크가 세 개면, 방향을 가릴 실마리가 하나 더 늘어요. 하지만 이 방법에도 약한 곳이 있어요. 이어폰 마이크 사이는 2센티미터 남짓으로, 아주 가까워요. 물결이 긴 낮은 소리는, 두 마이크에 거의 같은 모양으로 닿아요.</p>
+      <figure>
+        <img src="/blog/anc/img/05-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="하지만 이 방법에도 약한 곳이 있어요.">
+        <figcaption>하지만 이 방법에도 약한 곳이 있어요.</figcaption>
+      </figure>
+      <p>그래서 낮은 소리는 방향을 가리기 어려워요. 그리고 입과 같은 쪽에서 오는 소리는, 방향만으로는 목소리와 구별되지 않아요. 그래서 두 번째 실마리가 필요해요.</p>
+      <h2>두 번째 실마리: 지금 말하고 있는지</h2>
+      <p>두 번째 실마리는, 지금 내가 말하고 있는지예요. 말을 하면, 목에서 생긴 떨림이 머리뼈와 턱뼈를 타고 퍼져요. 4편에서 내 목소리가 귀 속에서 웅웅 울리던 것도, 이 떨림 때문이었어요. 어떤 이어폰에는 이 떨림을 재는 작은 센서가 들어 있어요. 이 센서는 공기 압력이 아니라, 이어폰 몸통의 흔들림을 재요. 이어폰은 귀에 꼭 끼워져 있어서, 내가 말하면 같이 떨려요.</p>
+      <p>버스 소리는 공기로 와서, 이어폰 몸통을 거의 흔들지 못해요. 그래서 센서에는 내 목소리만 크게 잡혀요. 옆 사람이 말하는 소리도, 센서에는 거의 잡히지 않아요. 옆 사람 목소리는 내 뼈를 흔들지 않으니까요. 센서 신호를 보면, 내가 말하는 순간과 쉬는 순간이 또렷이 나뉘어요. 칩은 이걸로 두 가지 일을 해요.</p>
+      <p>첫째, 내가 쉬는 동안 들린 소리는, 모두 주변 소리라고 보고 기억해 둬요. 이 기억이 다음 단계에서 잡음을 빼는 기준이 돼요. 둘째, 내가 말하지 않는 동안에는 보내는 소리를 크게 줄여요. 아무 말도 안 할 때, 버스 소리만 건너가는 일이 줄어요. 센서 신호를 목소리 대신 보내지 않는 까닭도 있어요. 뼈를 타고 온 떨림은, 낮은 소리 쪽에 치우쳐 있어요.</p>
+      <figure>
+        <img src="/blog/anc/img/05-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="첫째, 내가 쉬는 동안 들린 소리는, 모두 주변 소리라고 보고 기억해 둬요.">
+        <figcaption>첫째, 내가 쉬는 동안 들린 소리는, 모두 주변 소리라고 보고 기억해 둬요.</figcaption>
+      </figure>
+      <p>그래서 센서 신호만 보내면, 목소리가 막힌 듯 먹먹하게 들려요. 센서는 목소리를 대신하기보다, 말하는 순간을 알려 주는 일을 주로 해요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/05-02.m4a"></audio>
+        <figcaption>그래서 센서 신호만 보내면, 목소리가 막힌 듯 먹먹하게 들려요.</figcaption>
+      </figure>
+      <h2>세 번째 실마리: 소리의 생김새</h2>
+      <p>세 번째 실마리는 소리의 생김새예요. 칩은 마이크 소리를 높이별로 여러 칸에 나눠요. 4편에서 말소리를 살릴 때 쓴 것과 같은 칸이에요. 버스 엔진 소리나 바닥에 깔린 찻길 소리는, 크기가 꾸준해요. 말소리는 한 글자마다 커졌다 작아졌다 해요. 앞에서 기억해 둔 주변 소리 크기를, 칸마다 하나씩 적어 둬요.</p>
+      <p>이걸 잡음 바닥이라고 부를게요. 이제 말하는 동안 칸마다 크기를 재서, 잡음 바닥과 견줘 봐요. 예를 들어, 어떤 칸의 잡음 바닥이 2예요. 지금 그 칸의 크기가 10이면, 잡음보다 훨씬 커요. 이 칸에는 목소리가 들어 있으니, 거의 그대로 보내요. 다른 칸은 지금 크기가 2예요.</p>
+      <figure>
+        <img src="/blog/anc/img/05-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이걸 잡음 바닥이라고 부를게요.">
+        <figcaption>이걸 잡음 바닥이라고 부를게요.</figcaption>
+      </figure>
+      <p>잡음 바닥과 같으니, 이 칸에는 잡음만 있는 거예요. 이 칸은 크게 줄여서 보내요. 그 사이쯤인 칸은, 그 사이만큼 줄여요.</p>
+      <p>그러면 목소리가 있는 칸만 살아남고, 꾸준한 잡음은 가라앉아요. 말소리 사이사이 쉬는 틈에도, 버스 소리가 조용히 빠져요. 목소리와 잡음이 같은 칸에 섞인 곳은, 잡음이 조금 남아요. 다행히 목소리가 큰 칸에서는, 남은 잡음이 목소리에 가려 잘 안 들려요. 꾸준하지 않은 잡음은 더 어려워요. 문 닫히는 소리나 옆 사람 말소리는, 잡음 바닥에 담기지 않아요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/05-03.m4a"></audio>
+        <figcaption>그러면 목소리가 있는 칸만 살아남고, 꾸준한 잡음은 가라앉아요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/anc/img/05-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="다행히 목소리가 큰 칸에서는, 남은 잡음이 목소리에 가려 잘 안 들려요.">
+        <figcaption>다행히 목소리가 큰 칸에서는, 남은 잡음이 목소리에 가려 잘 안 들려요.</figcaption>
+      </figure>
+      <p>이런 소리는 방향과 떨림 센서의 도움을 함께 받아서 줄여요. 요즘에는 많은 녹음으로 미리 연습시킨 계산을 쓰는 이어폰도 있어요.</p>
+      <h2>바람 소리 지우기</h2>
+      <p>이번에는 바람이에요. 3편에서 본 것처럼, 바람이 마이크 위를 스치면 바로 앞에서 공기가 소용돌이쳐요. 이 소용돌이가 마이크에 부웅 하는 크고 낮은 소리를 만들어요. 통화하는 상대에게도, 이 부웅 소리가 그대로 건너가요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/05-04.m4a"></audio>
+        <figcaption>이 소용돌이가 마이크에 부웅 하는 크고 낮은 소리를 만들어요.</figcaption>
+      </figure>
+      <p>그래서 마이크 구멍에는 고운 그물망을 씌워서, 소용돌이를 미리 줄여요. 그래도 남는 바람 소리는, 다른 잡음과 생김새가 달라요. 소용돌이는 마이크 하나하나 바로 앞에서 따로 생겨요.</p>
+      <p>그래서 두 마이크에 잡힌 바람 소리는, 서로 닮지 않았어요. 버스 소리는 멀리서 와서, 두 마이크에 비슷한 모양으로 닿았어요. 칩은 두 마이크의 낮은 소리가 서로 닮았는지 봐요. 닮지 않았으면, 바람이라고 알아채요. 바람을 알아채면, 바람을 덜 맞는 쪽 마이크 소리를 더 많이 써요. 귀 속 안쪽 마이크를 빌려 쓰기도 해요.</p>
+      <figure>
+        <img src="/blog/anc/img/05-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="닮지 않았으면, 바람이라고 알아채요.">
+        <figcaption>닮지 않았으면, 바람이라고 알아채요.</figcaption>
+      </figure>
+      <p>안쪽 마이크는 귀 통로 안에 있어서, 바람이 닿지 않아요. 그리고 4편에서 본 막힘 효과로, 귀 속에는 내 목소리의 낮은 쪽이 크게 들어 있어요. 그래서 낮은 쪽은 안쪽 마이크 소리로, 높은 쪽은 바깥 마이크 소리로 이어 붙여요. 바람 소리는 대부분 낮은 쪽에 몰려 있어서, 이렇게 하면 많이 빠져요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/05-05.m4a"></audio>
+        <figcaption>바람 소리는 대부분 낮은 쪽에 몰려 있어서, 이렇게 하면 많이 빠져요.</figcaption>
+      </figure>
+      <h2>얼마나 세게 뺄지</h2>
+      <p>이제 마지막으로, 얼마나 세게 뺄지예요. 잡음을 너무 세게 빼면, 목소리도 함께 깎여요. 스, 츠 같은 소리는 원래 작고, 잡음처럼 쉬쉬 하는 모양이에요. 잡음 바닥과 비슷해 보이니, 잡음과 함께 줄어들어요.</p>
+      <p>그러면 말끝이 흐려지고, 물속에서 말하는 것처럼 목소리가 뭉개져요. 칸마다 줄이는 양이 순간순간 크게 바뀌는 것도 문제예요. 잡음만 남은 칸이 잠깐씩 튀어 올라서, 삐릿삐릿 하는 작은 소리가 생겨요.</p>
+      <figure>
+        <img src="/blog/anc/img/05-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="잡음만 남은 칸이 잠깐씩 튀어 올라서, 삐릿삐릿 하는 작은 소리가 생겨요.">
+        <figcaption>잡음만 남은 칸이 잠깐씩 튀어 올라서, 삐릿삐릿 하는 작은 소리가 생겨요.</figcaption>
+      </figure>
+      <p>그래서 이어폰은 잡음을 조금 남기는 쪽을 골라요. 줄이는 양에 한계를 두고, 줄이는 양이 너무 빨리 바뀌지 않게 다듬어요. 잡음이 살짝 남아도, 목소리가 자연스러운 편이 알아듣기 쉬워요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/anc/snd/05-06.m4a"></audio>
+        <figcaption>잡음이 살짝 남아도, 목소리가 자연스러운 편이 알아듣기 쉬워요.</figcaption>
+      </figure>
+      <h2>정리</h2>
+      <p>정리해 볼게요. 통화할 때는 내 귀가 아니라, 상대에게 보낼 소리에서 잡음을 빼요. 이어폰 마이크는 입에서 멀어서, 목소리에 비해 잡음이 많이 섞여요. 마이크 두세 개의 도착 시간 차이로, 입 쪽 소리만 키워요. 떨림 센서로 내가 말하는 순간을 알고, 쉬는 동안 잡음을 기억해요. 높이별 칸에서 잡음만 있는 칸을 줄이고, 바람은 따로 알아채서 줄여요.</p>
+      <figure>
+        <img src="/blog/anc/img/05-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="떨림 센서로 내가 말하는 순간을 알고, 쉬는 동안 잡음을 기억해요.">
+        <figcaption>떨림 센서로 내가 말하는 순간을 알고, 쉬는 동안 잡음을 기억해요.</figcaption>
+      </figure>
+      <p>너무 세게 빼지 않아야, 목소리가 뭉개지지 않아요. 다음 편에서는 자동차 실내 소음을 지우는 방법을 볼게요.</p>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/anc/04-ambient"><span>이전</span><b>주변음 모드가 바깥소리를 들려주는 방법</b></a>
+    <a class="all" href="/blog/anc/">목차</a>
+    <a class="next" href="/blog/anc/06-car"><span>다음</span><b>자동차 실내 소음을 지우는 방법</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

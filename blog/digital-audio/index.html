@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>디지털 오디오 — 연재 — acvi</title>
+<meta name="description" content="acvi 연재 — 디지털 오디오: 소리가 숫자가 되고 파일이 되기까지. 소리가 숫자가 되고 파일이 되기까지, 샘플링에서 MP3·블루투스·무손실·클리핑">
+<link rel="canonical" href="https://acvi.net/blog/digital-audio/">
+<meta property="og:title" content="디지털 오디오 — 연재 — acvi">
+<meta property="og:description" content="acvi 연재 — 디지털 오디오: 소리가 숫자가 되고 파일이 되기까지. 소리가 숫자가 되고 파일이 되기까지, 샘플링에서 MP3·블루투스·무손실·클리핑">
+<meta property="og:url" content="https://acvi.net/blog/digital-audio/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><span aria-current="page">디지털 오디오</span></nav>
+
+  <section class="bhero">
+    <p class="kicker">연재 · 음향 신호처리 · 2026.12 —</p>
+    <h1>디지털 오디오</h1>
+    <p class="desc">소리가 숫자가 되고 파일이 되기까지</p>
+    <dl class="meta"><div><dt>구성</dt><dd>5편</dd></div><div><dt>그림</dt><dd>장편 영상 장면 · 시연 소리</dd></div><div><dt>선행 지식</dt><dd>없음 · 필요한 개념은 글 안에서</dd></div><div><dt>함께 보기</dt><dd><a href="/blog/dsp/">디지털 파형 주파수 분석 원리</a></dd></div></dl>
+  </section>
+
+  <section class="band" aria-labelledby="eps-h">
+    <div class="sh"><h2 id="eps-h"><span class="no" aria-hidden="true">01</span>목차</h2><p class="sh-r">1편부터</p></div>
+    <ol class="eps">
+      <li><a href="/blog/digital-audio/01-sample"><span class="no">1편</span><span class="t"><b>소리를 1초에 44,100번 재는 이유</b><span>소리가 전기가 되기까지 · 일정한 간격으로 재기 · 간격이 너무 넓으면: 둔갑하는 소리 · 한 번 출렁일 때 두 번</span></span><time datetime="2026-12-17">2026.12.17</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="/blog/digital-audio/02-mp3"><span class="no">2편</span><span class="t"><b>MP3가 크기를 줄이는 방법</b><span>1초에 적는 숫자 세어 보기 · 소리를 높이별 칸으로 나누기 · 첫 번째로 버리는 것: 너무 작은 소리 · 두 번째로 버리는 것: 가려지는 소리</span></span><time datetime="2026-12-17">2026.12.17</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="/blog/digital-audio/03-bt"><span class="no">3편</span><span class="t"><b>블루투스 음질이 폰마다 다른 이유</b><span>폰에서 무선 이어폰까지 · 보내기 전에 다시 줄이기: 코덱 · 코덱은 한 가지가 아니다 · 코덱마다 보내는 양</span></span><time datetime="2026-12-17">2026.12.17</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="/blog/digital-audio/04-lossless"><span class="no">4편</span><span class="t"><b>무손실 음원이 줄어드는 방법</b><span>숫자를 짧게 적는 쉬운 예 · 이웃한 샘플은 비슷하다 · 앞의 두 숫자로 예측하기 · 작은 숫자는 짧게 적는 약속</span></span><time datetime="2026-12-17">2026.12.17</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="/blog/digital-audio/05-clip"><span class="no">5편</span><span class="t"><b>볼륨을 키우면 소리가 깨지는 이유</b><span>16비트에 담기는 범위 · 볼륨을 키우는 일을 숫자로 · 잘린 물결이 내는 소리 · 앰프에서 깨지는 소리</span></span><time datetime="2026-12-17">2026.12.17</time><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

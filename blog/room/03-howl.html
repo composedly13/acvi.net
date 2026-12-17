@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>노래방 하울링이 생기는 이유 — 방이 만드는 소리 3편 — acvi</title>
+<meta name="description" content="방이 만드는 소리 3편 — 노래방 하울링이 생기는 이유. 노래방 소리가 지나는 길 · 한 바퀴 돌 때 커지는지 작아지는지 · 하울링이 한 높이에서만 나는 이유 · 마이크 방향과 하울링">
+<link rel="canonical" href="https://acvi.net/blog/room/03-howl">
+<meta property="og:title" content="노래방 하울링이 생기는 이유 — 방이 만드는 소리 3편 — acvi">
+<meta property="og:description" content="방이 만드는 소리 3편 — 노래방 하울링이 생기는 이유. 노래방 소리가 지나는 길 · 한 바퀴 돌 때 커지는지 작아지는지 · 하울링이 한 높이에서만 나는 이유 · 마이크 방향과 하울링">
+<meta property="og:url" content="https://acvi.net/blog/room/03-howl">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/room/">방이 만드는 소리</a><span aria-hidden="true">/</span><span aria-current="page">3편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">방이 만드는 소리 · 3편</p>
+    <h1>노래방 하울링이 생기는 이유</h1>
+    <p class="desc">노래방 소리가 지나는 길 · 한 바퀴 돌 때 커지는지 작아지는지 · 하울링이 한 높이에서만 나는 이유 · 마이크 방향과 하울링</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>노래방 소리가 지나는 길 · 한 바퀴 돌 때 커지는지 작아지는지 · 하울링이 한 높이에서만 나는 이유 · 마이크 방향과 하울링</dd></div><div><dt>앞 편</dt><dd><a href="/blog/room/02-echo">영상 통화 에코를 지우는 방법</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>노래방에서 노래를 부르다가, 마이크를 든 채 스피커 앞으로 걸어갈 때가 있어요. 그러면 갑자기 삐 하는 날카로운 소리가 방을 꽉 채워요. 소리는 금세 귀가 아플 만큼 커져요. 놀라서 마이크를 다른 쪽으로 돌리면, 삐 소리가 바로 멈춰요. 이 소리를 하울링이라고 불러요. 삐 소리는 노래하는 사람이 낸 소리가 아니에요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/03-01.m4a"></audio>
+        <figcaption>노래방에서 노래를 부르다가, 마이크를 든 채 스피커 앞으로 걸어갈 때가 있어요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/03-02.m4a"></audio>
+        <figcaption>그러면 갑자기 삐 하는 날카로운 소리가 방을 꽉 채워요.</figcaption>
+      </figure>
+      <p>마이크와 스피커가 소리를 주고받으면서, 스스로 만들어 낸 소리예요. 그리고 이 소리는, 그때그때 어느 한 높이에서 또렷하게 나요. 오늘은 하울링이 왜 생기는지, 그리고 어떻게 막는지 볼게요. 그 전에, 지난 편 내용을 잠깐 되짚어 볼게요. 영상 통화에서 상대 목소리가 내 스피커로 나오면, 방을 돌아 내 마이크로 들어가요. 그 소리가 상대에게 돌아가서, 늦은 메아리로 들리는 게 에코였어요.</p>
+      <figure>
+        <img src="/blog/room/img/03-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="오늘은 하울링이 왜 생기는지, 그리고 어떻게 막는지 볼게요.">
+        <figcaption>오늘은 하울링이 왜 생기는지, 그리고 어떻게 막는지 볼게요.</figcaption>
+      </figure>
+      <p>노래방에도, 스피커 소리가 방을 돌아 마이크로 들어가는 길이 똑같이 있어요. 다른 점은, 마이크로 들어간 소리가 바로 그 방의 스피커로 다시 나온다는 거예요. 소리가 나간 곳으로 곧장 돌아오니, 길이 동그랗게 닫혀요. 하울링은 바로 이 닫힌 길에서 생겨요.</p>
+      <h2>노래방 소리가 지나는 길</h2>
+      <p>먼저 노래방 소리가 어떤 길을 지나는지, 하나씩 따라가 볼게요. 노래하는 사람이 마이크에 대고 소리를 내요. 마이크는 공기의 떨림을, 같은 모양으로 떨리는 전기 신호로 바꿔요. 이 신호는 아직 아주 약해서, 그대로는 스피커를 울릴 수 없어요.</p>
+      <p>그래서 앰프라는 기계가 신호를 크게 키워요. 볼륨 손잡이를 돌리면, 앰프가 키우는 정도가 바뀌어요. 커진 신호는 스피커로 가요. 스피커는 전기 신호에 맞춰 진동판을 앞뒤로 움직여서, 다시 공기를 떨게 해요. 그 소리가 방 안으로 퍼져서, 듣는 사람의 귀에 닿아요.</p>
+      <p>그런데 마이크도 같은 방 안에 있어요. 스피커 소리의 일부는, 곧장 또는 벽에 튕겨서 마이크로 들어가요. 마이크는 그 소리도 전기 신호로 바꿔서, 다시 앰프로 보내요. 앰프는 그 신호를 또 키워서, 스피커로 보내고요. 마이크, 앰프, 스피커, 방을 지나 다시 마이크로, 소리가 한 바퀴를 도는 거예요. 이렇게 내보낸 것이 다시 들어오는 고리를, 되먹임이라고 해요.</p>
+      <figure>
+        <img src="/blog/room/img/03-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그런데 마이크도 같은 방 안에 있어요.">
+        <figcaption>그런데 마이크도 같은 방 안에 있어요.</figcaption>
+      </figure>
+      <p>하울링은, 소리가 이 되먹임 고리를 돌면서 점점 커진 거예요.</p>
+      <h2>한 바퀴 돌 때 커지는지 작아지는지</h2>
+      <p>이제 소리가 한 바퀴 돌 때, 커지는지 작아지는지 따져 볼게요. 앰프는 소리를 키워요. 예를 들어, 앰프가 신호를 10배로 키운다고 해 볼게요. 방을 건너는 동안에는 소리가 줄어요. 스피커 소리가 넓게 퍼지면서, 마이크에는 그 일부만 들어가니까요. 스피커에서 마이크까지 오면서, 소리가 20분의 1로 준다고 해 볼게요.</p>
+      <p>그러면 한 바퀴를 돌고 나면, 10 곱하기 20분의 1, 0.5배가 돼요. 한 바퀴 돌 때마다 몇 배가 되는지, 이 값을 한 바퀴 이득이라고 해요. 이득이 0.5면, 크기 1로 들어온 소리가 0.5, 0.25, 0.125로 줄어들어요. 노래방에서 보통 노래할 때가, 바로 이 상태예요.</p>
+      <figure>
+        <img src="/blog/room/img/03-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이득이 0.5면, 크기 1로 들어온 소리가 0.5, 0.25, 0.125로 줄어들어요.">
+        <figcaption>이득이 0.5면, 크기 1로 들어온 소리가 0.5, 0.25, 0.125로 줄어들어요.</figcaption>
+      </figure>
+      <p>이번에는 마이크를 스피커 쪽으로 들이밀었다고 해 볼게요. 스피커 소리가 마이크로 훨씬 많이 들어가서, 5분의 1로만 준다고 할게요. 그러면 한 바퀴 이득은, 10 곱하기 5분의 1, 2배가 돼요.</p>
+      <p>이제는 1, 2, 4, 8로, 바퀴마다 두 배씩 커져요. 열 바퀴를 돌면, 처음보다 1024배나 커져요. 한 바퀴 이득이 1보다 크면 소리가 계속 커지고, 1보다 작으면 사라지는 거예요. 이득이 1보다 조금만 작으면, 소리가 바로 사라지지 않고 웅 하고 한동안 울려요. 하울링이 나기 직전에, 목소리 뒤로 울림이 길게 남는 게 이 때문이에요. 한 바퀴 도는 데 걸리는 시간도 계산해 볼게요.</p>
+      <p>스피커와 마이크가 3.4미터 떨어져 있다고 해 볼게요. 3.4를 340으로 나누면, 소리가 건너는 데 0.01초가 걸려요. 기계 안에서 걸리는 시간은 아주 짧다고 치면, 한 바퀴에 0.01초쯤이에요. 그러니까 1초에 100바퀴를 도는 셈이에요. 한 바퀴 이득이 1.1배로, 1을 조금만 넘어도 100바퀴면 1.1을 100번 곱하게 돼요.</p>
+      <figure>
+        <img src="/blog/room/img/03-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="한 바퀴 이득이 1.1배로, 1을 조금만 넘어도 100바퀴면 1.1을 100번 곱하게 돼요.">
+        <figcaption>한 바퀴 이득이 1.1배로, 1을 조금만 넘어도 100바퀴면 1.1을 100번 곱하게 돼요.</figcaption>
+      </figure>
+      <p>그러면 처음보다 만 삼천 배가 넘게 커져요. 그래서 하울링은, 1초도 안 되는 사이에 확 커져요. 하지만 끝없이 커지지는 않아요. 앰프와 스피커가 낼 수 있는 가장 큰 소리에 닿으면, 더 커지지 못하고 그 크기로 계속 울려요. 마이크를 돌리면 이득이 다시 1 아래로 내려가서, 소리가 금방 사라지고요.</p>
+      <h2>하울링이 한 높이에서만 나는 이유</h2>
+      <p>이제 하울링이 왜 한 높이에서만 나는지 볼게요. 소리의 높이는, 공기가 1초에 몇 번 떠는지로 정해져요. 1초에 많이 떨수록 높은 소리, 적게 떨수록 낮은 소리예요. 방 안에는 늘 작은 소리들이 있어요. 숨소리나 기계의 작은 잡음처럼, 여러 높이가 조금씩 섞인 소리예요. 이 소리들도 마이크로 들어가서, 고리를 돌기 시작해요.</p>
+      <p>한 바퀴 돌아온 물결은, 지금 들어오는 물결 위에 겹쳐져요. 이때 두 물결의 박자가 맞는지가 중요해요. 1초에 100번 떠는 소리를 먼저 볼게요. 이 소리는 한 번 떠는 데 0.01초가 걸려요. 한 바퀴 시간과 똑같아요.</p>
+      <figure>
+        <img src="/blog/room/img/03-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이때 두 물결의 박자가 맞는지가 중요해요.">
+        <figcaption>이때 두 물결의 박자가 맞는지가 중요해요.</figcaption>
+      </figure>
+      <p>그래서 돌아온 물결이, 마루는 마루에, 골은 골에 딱 맞게 겹쳐요. 같은 박자로 겹치니, 물결이 바퀴마다 높이 쌓여요. 이번에는 1초에 150번 떠는 소리를 볼게요. 0.01초 동안 한 번 반을 떨어서, 돌아온 물결이 반 박자 어긋나요. 마루가 골을 만나니, 두 물결이 서로를 지워요. 박자가 맞는 높이는, 1초에 100번만이 아니에요.</p>
+      <p>200번, 300번처럼, 한 바퀴 시간에 딱 맞게 몇 번을 떠는 높이는 모두 박자가 맞아요. 높이를 따라 그려 보면, 쌓이는 자리가 빗살처럼 줄지어 생겨요. 그런데 한 바퀴 이득은, 높이마다 조금씩 달라요. 스피커와 마이크가 잘 다루는 높이가 다르고, 벽에 튕긴 길들도 높이마다 다르게 겹치거든요. 박자가 맞는 자리 가운데, 한 바퀴 이득이 가장 큰 자리가 먼저 1을 넘어요. 이 방에서는, 1초에 1200번 떠는 높이가 가장 먼저 1을 넘었다고 해 볼게요.</p>
+      <figure>
+        <img src="/blog/room/img/03-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="스피커와 마이크가 잘 다루는 높이가 다르고, 벽에 튕긴 길들도 높이마다 다르게 겹치거든요.">
+        <figcaption>스피커와 마이크가 잘 다루는 높이가 다르고, 벽에 튕긴 길들도 높이마다 다르게 겹치거든요.</figcaption>
+      </figure>
+      <p>그러면 잡음 속에 섞여 있던 1200번 높이만, 바퀴마다 쌓여서 커져요. 결국 1200번 높이 하나만 크게 남아서, 삐 하는 한 높이의 소리가 돼요. 마이크나 스피커의 자리를 바꾸면, 한 바퀴 시간과 이득이 달라져서 삐 소리의 높이도 바뀌어요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/03-03.m4a"></audio>
+        <figcaption>결국 1200번 높이 하나만 크게 남아서, 삐 하는 한 높이의 소리가 돼요.</figcaption>
+      </figure>
+      <h2>마이크 방향과 하울링</h2>
+      <p>이번에는 마이크를 스피커 쪽으로 향하면, 왜 하울링이 잘 생기는지 볼게요. 많은 노래방 마이크는, 앞에서 오는 소리를 잘 받고 뒤에서 오는 소리는 덜 받아요. 받는 정도를 방향별로 그리면, 앞쪽이 불룩한 하트 모양이 나와요. 마이크 머리가 스피커를 향하면, 스피커 소리가 가장 잘 받는 쪽으로 들어와요. 그만큼 들어오는 스피커 소리가 커져서, 한 바퀴 이득이 커져요. 마이크를 스피커에 가까이 가져가도 마찬가지예요.</p>
+      <p>탁 트인 곳에서 곧장 오는 소리는, 거리가 절반이 되면 크기가 두 배쯤 돼요. 스피커 앞으로 걸어가면, 방향과 거리가 한꺼번에 이득을 키우는 거예요. 그래서 마이크를 스피커 쪽으로 대는 순간, 이득이 1을 넘어 하울링이 시작돼요.</p>
+      <figure>
+        <img src="/blog/room/img/03-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 마이크를 스피커 쪽으로 대는 순간, 이득이 1을 넘어 하울링이 시작돼요.">
+        <figcaption>그래서 마이크를 스피커 쪽으로 대는 순간, 이득이 1을 넘어 하울링이 시작돼요.</figcaption>
+      </figure>
+      <p>이제 하울링을 막는 방법을 하나씩 볼게요. 목표는 하나, 모든 높이에서 한 바퀴 이득을 1 아래로 낮추는 거예요. 첫째, 볼륨을 줄여요. 앰프가 키우는 몫이 줄어드니, 한 바퀴 이득이 바로 작아져요. 대신 노래하는 목소리도 함께 작아져요.</p>
+      <p>둘째, 마이크를 스피커에서 멀리 떨어뜨려요. 방을 건너는 길이 길어지니, 마이크로 들어오는 스피커 소리가 줄어요. 셋째, 방향을 바꿔요. 마이크 머리가 스피커를 등지게 들면, 스피커 소리가 덜 받는 뒤쪽으로 들어와요.</p>
+      <p>그래서 무대에서는 노래하는 사람을 향한 스피커를, 마이크 뒤쪽에 놓아요. 마이크를 입에 가까이 대고 부르는 것도 도움이 돼요. 목소리가 크게 들어가니, 볼륨을 덜 올려도 되기 때문이에요. 넷째, 이퀄라이저로 그 높이만 깎아요. 이퀄라이저는, 높이별로 키우는 정도를 따로따로 조절하는 장치예요. 하울링이 1200번 높이에서 난다면, 그 근처만 줄여요.</p>
+      <figure>
+        <img src="/blog/room/img/03-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="하울링이 1200번 높이에서 난다면, 그 근처만 줄여요.">
+        <figcaption>하울링이 1200번 높이에서 난다면, 그 근처만 줄여요.</figcaption>
+      </figure>
+      <p>그러면 그 높이의 한 바퀴 이득이 1 아래로 내려가요. 다른 높이는 그대로라서, 노래는 거의 그대로 들려요. 다만 깎는 폭이 넓으면, 목소리의 그 높이까지 함께 깎여서 소리가 달라져요. 그리고 볼륨을 더 올리면, 그다음으로 이득이 큰 높이가 또 1을 넘어요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/03-04.m4a"></audio>
+        <figcaption>다른 높이는 그대로라서, 노래는 거의 그대로 들려요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/03-05.m4a"></audio>
+        <figcaption>다만 깎는 폭이 넓으면, 목소리의 그 높이까지 함께 깎여서 소리가 달라져요.</figcaption>
+      </figure>
+      <p>그래서 한 높이를 막아 두어도, 다른 높이에서 삐 소리가 새로 날 수 있어요.</p>
+      <h2>하울링 억제기</h2>
+      <p>이번에는 하울링 억제기라는 장치를 볼게요. 하울링 억제기는, 삐 소리의 높이를 스스로 찾아서 그 자리만 좁게 깎아요. 먼저 마이크 소리를 높이별로 나눠서, 높이마다 얼마나 큰지 늘 살펴요. 노래하는 목소리는, 한 음에도 여러 높이가 함께 들어 있어요. 그리고 가사와 음이 바뀌면서, 높이들이 계속 움직여요. 하울링은 달라요.</p>
+      <p>한 높이만 유난히 크고, 그 크기가 계속 커지거나 오래 그대로 머물러요. 억제기는 이런 모양을 보고, 이 높이가 하울링이라고 알아채요. 그리고 그 높이에, 폭이 아주 좁은 홈을 파듯 깎아요. 홈이 좁아서, 목소리의 다른 높이들은 거의 건드리지 않아요. 깎인 높이는 한 바퀴 이득이 1 아래로 내려가서, 삐 소리가 곧 사라져요. 다른 높이에서 또 하울링이 나면, 그 높이에 홈을 하나 더 파요.</p>
+      <figure>
+        <img src="/blog/room/img/03-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="홈이 좁아서, 목소리의 다른 높이들은 거의 건드리지 않아요.">
+        <figcaption>홈이 좁아서, 목소리의 다른 높이들은 거의 건드리지 않아요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/03-06.m4a"></audio>
+        <figcaption>깎인 높이는 한 바퀴 이득이 1 아래로 내려가서, 삐 소리가 곧 사라져요.</figcaption>
+      </figure>
+      <p>공연 전에는 볼륨을 조금씩 올려 가며, 하울링이 나는 높이들을 미리 찾아서 깎아 두기도 해요. 귀에 끼는 보청기는, 스피커와 마이크가 아주 가까워서 하울링이 생기기 쉬워요. 그래서 보청기는, 지난 편의 적응 필터처럼 되돌아오는 소리를 흉내 내서 빼기도 해요.</p>
+      <h2>정리</h2>
+      <p>정리해 볼게요. 하울링은 마이크, 앰프, 스피커, 방을 도는 되먹임 고리에서 생겨요. 한 바퀴 이득이 1보다 크면 소리가 바퀴마다 커지고, 1보다 작으면 사라져요. 한 바퀴 시간과 박자가 맞는 높이 가운데, 이득이 가장 큰 높이가 삐 소리가 돼요. 마이크를 스피커 쪽으로 대면, 이득이 커져서 1을 넘어요. 볼륨, 거리, 방향, 이퀄라이저로 그 높이의 이득을 1 아래로 낮추면, 하울링이 멈춰요.</p>
+      <figure>
+        <img src="/blog/room/img/03-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="마이크를 스피커 쪽으로 대면, 이득이 커져서 1을 넘어요.">
+        <figcaption>마이크를 스피커 쪽으로 대면, 이득이 커져서 1을 넘어요.</figcaption>
+      </figure>
+      <p>다음에 노래방에서 삐 소리가 나면, 마이크 머리를 스피커 반대쪽으로 돌려 보세요. 다음 편에서는 콘서트홀의 소리를 어떻게 설계하는지 볼게요.</p>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/room/02-echo"><span>이전</span><b>영상 통화 에코를 지우는 방법</b></a>
+    <a class="all" href="/blog/room/">목차</a>
+    <a class="next" href="/blog/room/04-hall"><span>다음</span><b>콘서트홀 소리를 설계하는 방법</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

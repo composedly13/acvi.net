@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>영화관 소리가 사방에서 나는 방법 — 공간 음향 5편 — acvi</title>
+<meta name="description" content="공간 음향 5편 — 영화관 소리가 사방에서 나는 방법. 두 스피커 사이에 소리 놓기 · 끝자리 관객과 가운데 스피커 · 옆과 뒤로 넓히기 · 머리 위로 올리기">
+<link rel="canonical" href="https://acvi.net/blog/spatial/05-cinema">
+<meta property="og:title" content="영화관 소리가 사방에서 나는 방법 — 공간 음향 5편 — acvi">
+<meta property="og:description" content="공간 음향 5편 — 영화관 소리가 사방에서 나는 방법. 두 스피커 사이에 소리 놓기 · 끝자리 관객과 가운데 스피커 · 옆과 뒤로 넓히기 · 머리 위로 올리기">
+<meta property="og:url" content="https://acvi.net/blog/spatial/05-cinema">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/spatial/">공간 음향</a><span aria-hidden="true">/</span><span aria-current="page">5편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">공간 음향 · 5편</p>
+    <h1>영화관 소리가 사방에서 나는 방법</h1>
+    <p class="desc">두 스피커 사이에 소리 놓기 · 끝자리 관객과 가운데 스피커 · 옆과 뒤로 넓히기 · 머리 위로 올리기</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>두 스피커 사이에 소리 놓기 · 끝자리 관객과 가운데 스피커 · 옆과 뒤로 넓히기 · 머리 위로 올리기</dd></div><div><dt>앞 편</dt><dd><a href="/blog/spatial/04-turn">고개를 돌려도 소리가 제자리인 이유</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>영화관에서 비 오는 장면이 나오면, 빗소리가 머리 위와 등 뒤까지 가득 차요. 화면 왼쪽 끝에 선 배우가 말하면, 목소리도 화면 왼쪽에서 나고요. 뒤쪽 문이 닫히는 장면에서는, 정말 내 뒤에서 소리가 나요.</p>
+      <p>그런데 스피커는 벽과 천장에 붙은 채 꼼짝도 하지 않아요. 오늘은 영화관 소리가 사방에서 나는 방법을 차례로 볼게요. 먼저 앞 편들에서 본 것을 짧게 되짚어 볼게요. 소리가 오는 쪽 귀에 먼저, 조금 더 크게 닿아서, 왼쪽 오른쪽을 알 수 있어요. 귓바퀴 굴곡은 높은 소리 쪽에 홈을 패서, 앞뒤와 위아래를 알려 주고요. 방향마다 두 귀에 들어가는 소리가 바뀌는 방식을 모은 기록이, 머리 전달 함수예요.</p>
+      <figure>
+        <img src="/blog/spatial/img/05-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="소리가 오는 쪽 귀에 먼저, 조금 더 크게 닿아서, 왼쪽 오른쪽을 알 수 있어요.">
+        <figcaption>소리가 오는 쪽 귀에 먼저, 조금 더 크게 닿아서, 왼쪽 오른쪽을 알 수 있어요.</figcaption>
+      </figure>
+      <p>이 기록으로 거른 소리를 이어폰에 넣으면, 소리가 머리 밖에 놓였어요. 고개가 돈 만큼 반대로 돌려 주면, 그 소리가 제자리에 머물렀고요.</p>
+      <h2>두 스피커 사이에 소리 놓기</h2>
+      <p>앞쪽에 스피커 두 개를 놓고, 그 가운데에 앉아 볼게요. 두 스피커와 내 자리가, 세 변이 같은 정삼각형이 되게 놓아요. 그러면 스피커는 정면에서 왼쪽 30도, 오른쪽 30도에 놓여요.</p>
+      <p>이제 똑같은 목소리를, 두 스피커에서 같은 크기로 내 볼게요. 소리는 양쪽 스피커에서 나오는데, 귀에는 정면 한가운데에서 나는 것처럼 들려요. 그 자리에는 스피커가 없는데도요. 두 귀에는 두 스피커 소리가 똑같이 섞여 들어가요. 두 귀에 같은 소리가 같은 시각에 들어가니, 두 귀 차이가 0이에요. 차이가 0이면, 뇌는 소리가 정면에 있다고 읽어요.</p>
+      <figure>
+        <img src="/blog/spatial/img/05-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="두 귀에 같은 소리가 같은 시각에 들어가니, 두 귀 차이가 0이에요.">
+        <figcaption>두 귀에 같은 소리가 같은 시각에 들어가니, 두 귀 차이가 0이에요.</figcaption>
+      </figure>
+      <p>이렇게 스피커가 없는 자리에 생기는 소리 자리를, 환영이라고 불러요. 양쪽에 같은 크기로 넣은 소리를 들어 볼게요. 가운데 한 점에서 나는 것처럼 들려요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/spatial/snd/05-01.m4a"></audio>
+        <figcaption>양쪽에 같은 크기로 넣은 소리를 들어 볼게요.</figcaption>
+      </figure>
+      <p>이번에는 왼쪽 스피커를 조금 크게, 오른쪽을 조금 작게 해 볼게요. 예를 들어 크기를 7 대 3으로 나눠요. 두 귀에 섞여 들어간 소리가, 왼쪽 귀 쪽으로 조금 기울어요.</p>
+      <p>그래서 환영은 가운데에서 왼쪽 스피커 쪽으로 옮겨 가요. 10 대 0으로 나누면, 소리는 왼쪽 스피커 자리에서 나요. 비율만 바꾸면, 두 스피커 사이 어디에나 소리를 놓을 수 있는 거예요. 비율을 바꾸는 동안 전체 크기는 그대로 둬요. 왼쪽에서 오른쪽으로 비율을 바꿔 가는 소리를 들어 볼게요. 소리가 왼쪽 스피커에서 오른쪽 스피커까지 건너가요.</p>
+      <figure>
+        <img src="/blog/spatial/img/05-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="왼쪽에서 오른쪽으로 비율을 바꿔 가는 소리를 들어 볼게요.">
+        <figcaption>왼쪽에서 오른쪽으로 비율을 바꿔 가는 소리를 들어 볼게요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/spatial/snd/05-02.m4a"></audio>
+        <figcaption>왼쪽에서 오른쪽으로 비율을 바꿔 가는 소리를 들어 볼게요.</figcaption>
+      </figure>
+      <p>노래를 만들 때도, 악기마다 이 비율을 정해서 무대처럼 늘어놓아요. 다만 이 환영에는 조건이 하나 있어요. 두 스피커 한가운데에 앉아야, 계산한 자리에 소리가 놓여요.</p>
+      <h2>끝자리 관객과 가운데 스피커</h2>
+      <p>영화관에는 관객이 여기저기 흩어져 앉아요. 이번에는 맨 왼쪽 끝자리에 앉아 볼게요. 왼쪽 스피커는 가깝고, 오른쪽 스피커는 멀어요. 대사는 두 스피커에 같은 크기로 넣었다고 해 볼게요. 오른쪽 스피커가 2미터 더 멀다면, 소리가 얼마나 늦는지 계산해 볼게요. 소리는 1천분의 1초에 34센티미터쯤 가요.</p>
+      <p>2미터를 더 가려면, 1천분의 6초쯤 더 걸려요. 같은 소리가 두 곳에서 어긋나게 오면, 뇌는 먼저 닿은 쪽에 자리를 정해요. 1천분의 1초쯤만 먼저 닿아도, 소리는 먼저 닿은 쪽으로 쏠려요.</p>
+      <figure>
+        <img src="/blog/spatial/img/05-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="2미터를 더 가려면, 1천분의 6초쯤 더 걸려요.">
+        <figcaption>2미터를 더 가려면, 1천분의 6초쯤 더 걸려요.</figcaption>
+      </figure>
+      <p>그래서 이 관객에게는, 대사가 왼쪽 스피커에서 들려요. 배우 입은 화면 한가운데에 있는데, 목소리는 왼쪽 벽에서 나는 거예요. 왼쪽 끝자리에서 듣는 대사를 들어 볼게요. 오른쪽 끝에 앉은 관객에게는, 거꾸로 오른쪽에서 들리고요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/spatial/snd/05-03.m4a"></audio>
+        <figcaption>왼쪽 끝자리에서 듣는 대사를 들어 볼게요.</figcaption>
+      </figure>
+      <p>그래서 영화관에는 화면 한가운데 뒤에 스피커를 하나 더 둬요. 이걸 가운데 스피커라고 불러요. 영화관 화면에는 아주 작은 구멍이 촘촘히 뚫려 있어서, 소리가 화면을 지나와요. 대사는 이 가운데 스피커 하나에만 넣어요.</p>
+      <p>그러면 어느 자리에 앉아도, 대사는 화면 한가운데에서 나요. 환영이 아니라 진짜 스피커 자리라서, 앉은 자리에 따라 흔들리지 않아요. 같은 끝자리에서, 가운데 스피커로 낸 대사를 들어 볼게요. 음악처럼 넓게 퍼져도 되는 소리는, 왼쪽과 오른쪽 스피커에 나눠 담고요.</p>
+      <figure>
+        <img src="/blog/spatial/img/05-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그러면 어느 자리에 앉아도, 대사는 화면 한가운데에서 나요.">
+        <figcaption>그러면 어느 자리에 앉아도, 대사는 화면 한가운데에서 나요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/spatial/snd/05-04.m4a"></audio>
+        <figcaption>같은 끝자리에서, 가운데 스피커로 낸 대사를 들어 볼게요.</figcaption>
+      </figure>
+      <p>그래서 화면 뒤에는 왼쪽, 가운데, 오른쪽 스피커 세 개가 놓여요.</p>
+      <h2>옆과 뒤로 넓히기</h2>
+      <p>이제 소리를 화면 밖으로 넓혀 볼게요. 빗소리는 옆과 뒤에서도 들려야, 빗속에 들어앉은 느낌이 나요. 그래서 관객 뒤쪽 왼편과 오른편에도 스피커를 둬요. 화면 뒤 세 개에, 뒤쪽 두 개를 더하면 다섯 자리예요. 소리를 따로 받는 스피커 자리가 다섯이라서, 앞 숫자가 5예요. 점 뒤의 1은, 아주 낮은 소리만 맡는 스피커예요.</p>
+      <p>땅울림이나 큰 북처럼, 몸으로 느끼는 낮은 소리를 따로 보내요. 아주 낮은 소리만 맡아서, 온전한 하나 대신 점 1로 적어요. 낮은 소리는 어디서 나는지 가리기 어려워서, 한 자리만 둬도 돼요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/spatial/snd/05-05.m4a"></audio>
+        <figcaption>땅울림이나 큰 북처럼, 몸으로 느끼는 낮은 소리를 따로 보내요.</figcaption>
+      </figure>
+      <p>그래서 이 묶음을 5.1이라고 불러요. 영화관에서는 한 자리를 스피커 하나가 맡지 않아요. 옆벽과 뒷벽에 늘어선 여러 스피커가, 같은 뒤쪽 소리를 함께 내요. 그래야 어느 자리에 앉아도, 뒤쪽 소리가 고르게 들려요. 뒤쪽 자리를 옆과 뒤로 한 번 더 나누면, 일곱 자리가 돼요. 앞 셋, 옆 둘, 뒤 둘에 낮은 소리 하나를 더해서 7.1이에요.</p>
+      <figure>
+        <img src="/blog/spatial/img/05-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="뒤쪽 자리를 옆과 뒤로 한 번 더 나누면, 일곱 자리가 돼요.">
+        <figcaption>뒤쪽 자리를 옆과 뒤로 한 번 더 나누면, 일곱 자리가 돼요.</figcaption>
+      </figure>
+      <p>왼쪽 앞과 왼쪽 옆 스피커에 비율을 나누면, 그 사이에 소리가 놓여요. 비율을 차례로 넘기면, 소리가 화면에서 출발해 옆을 지나 뒤로 옮겨 가요. 화면 속 차가 관객 옆을 스쳐 뒤로 빠져나가는 장면이, 이렇게 만들어져요.</p>
+      <p>다만 옆쪽에서는, 두 스피커 사이 환영이 앞쪽만큼 또렷하지 않아요. 옆쪽은 두 귀가 소리를 받는 모양이 달라서, 비율대로 고르게 옮겨 가지 않거든요. 그래서 옆에도 스피커를 따로 두는 거예요.</p>
+      <h2>머리 위로 올리기</h2>
+      <p>이제 소리를 위로도 올려 볼게요. 빗방울이 지붕을 두드리는 소리는, 머리 위에서 나야 자연스러워요. 머리 위를 날아가는 새 떼 소리도 그렇고요.</p>
+      <p>지금까지 스피커는 모두 귀 높이 둘레에 있어서, 소리가 위로 올라가지 않아요. 그래서 천장에도 스피커를 매달아요. 천장 스피커는 관객 머리 위로, 왼쪽과 오른쪽에 한 줄씩 늘어서요. 천장 스피커에서 나온 소리는, 정말 위에서 내려와 귀에 닿아요. 2편에서 봤듯이, 위에서 온 소리는 귓바퀴를 지나며 위쪽에 맞는 홈이 패여요. 따로 계산하지 않아도, 귀가 알아서 위라고 읽는 거예요.</p>
+      <figure>
+        <img src="/blog/spatial/img/05-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="따로 계산하지 않아도, 귀가 알아서 위라고 읽는 거예요.">
+        <figcaption>따로 계산하지 않아도, 귀가 알아서 위라고 읽는 거예요.</figcaption>
+      </figure>
+      <p>천장과 귀 높이 스피커에 비율을 나누면, 그 사이 높이에도 소리가 놓여요. 그러면 새 떼가 앞쪽 위에서 머리 위를 지나, 뒤로 날아가게 할 수 있어요. 집에서 쓰는 묶음은, 천장 스피커 수를 숫자 하나 더 붙여 적어요. 7.1.4라고 쓰면, 귀 높이 일곱, 낮은 소리 하나, 천장 넷이라는 뜻이에요.</p>
+      <h2>스피커 수가 다른 극장들: 소리 물체</h2>
+      <p>그런데 스피커가 늘어날수록, 새로운 문제가 생겨요. 영화관마다 스피커 수와 자리가 모두 달라요. 어떤 곳은 다섯 자리, 어떤 곳은 천장까지 수십 개예요.</p>
+      <p>지금까지 본 방식은, 만들 때부터 스피커 자리별로 소리를 나눠 담아요. 스피커 자리마다 따로 담은 소리 줄기를, 채널이라고 불러요. 5.1로 만든 영화에는, 여섯 채널에 소리가 나뉘어 담겨 있어요. 이 영화를 스피커가 많은 곳에서 틀어도, 다섯 자리 소리 그대로예요.</p>
+      <p>그래서 소리를 스피커별로 나누지 않고, 소리 하나와 그 위치를 함께 적어 둬요. 예를 들어 새 한 마리 소리가 있다고 해 볼게요. 새 소리 하나에, 지금은 왼쪽 앞 위, 2초 뒤엔 오른쪽 뒤라는 위치가 붙어요. 이렇게 위치를 달고 다니는 소리 하나를, 객체라고 불러요. 영화관에는 이 기록을 받아 소리를 나누는 장치가 있어요. 이 장치는 그 영화관의 스피커가 어디에 몇 개 있는지 알고 있어요.</p>
+      <p>새가 지금 있는 위치에서, 가장 가까운 스피커 몇 개를 골라요. 그 스피커들에, 앞에서 본 크기 비율로 소리를 나눠 보내요. 스피커가 촘촘한 영화관에서는, 새가 아주 매끄럽게 날아가요. 영화 하나로, 영화관마다 그곳에 맞는 소리를 만드는 거예요. 이어폰으로 새가 날아가는 소리를 들어 볼게요. 빗소리처럼 사방에 고르게 깔리는 소리는, 채널로 함께 담기도 해요.</p>
+      <figure>
+        <img src="/blog/spatial/img/05-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="새가 지금 있는 위치에서, 가장 가까운 스피커 몇 개를 골라요.">
+        <figcaption>새가 지금 있는 위치에서, 가장 가까운 스피커 몇 개를 골라요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/spatial/snd/05-06.m4a"></audio>
+        <figcaption>이어폰으로 새가 날아가는 소리를 들어 볼게요.</figcaption>
+      </figure>
+      <p>움직이는 소리는 객체로, 깔리는 소리는 채널로 섞어 쓰는 거예요. 이렇게 위치를 적어 두는 방식을, 객체 기반이라고 불러요.</p>
+      <h2>집에서는: 막대 스피커</h2>
+      <p>이제 집으로 와 볼게요. 집에 천장 스피커까지 달기는 쉽지 않아요. 그래서 텔레비전 아래에 긴 막대 스피커 하나를 두는 경우가 많아요. 이걸 사운드바라고 불러요. 막대 안에는 여러 방향을 향한 스피커가 들어 있어요. 앞을 향한 스피커는 대사와 앞쪽 소리를 맡아요.</p>
+      <p>양 끝의 스피커는 비스듬히 옆을 향해요. 소리가 옆벽에서 튕겨서, 옆쪽에서 오는 것처럼 귀에 닿아요. 위를 향한 스피커는 소리를 천장으로 쏘아 올려요. 천장에서 튕긴 소리는, 위에서 내려오는 것처럼 들려요. 벽과 천장을 거울처럼 써서, 없는 스피커 자리를 만드는 거예요.</p>
+      <figure>
+        <img src="/blog/spatial/img/05-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="벽과 천장을 거울처럼 써서, 없는 스피커 자리를 만드는 거예요.">
+        <figcaption>벽과 천장을 거울처럼 써서, 없는 스피커 자리를 만드는 거예요.</figcaption>
+      </figure>
+      <p>그래서 벽이 너무 멀거나, 두꺼운 커튼이 소리를 먹으면 효과가 약해져요. 이어폰에는 벽도 스피커 자리도 없어요. 대신 3편과 4편에서 본 방법을 써요. 객체의 위치마다, 그 방향의 머리 전달 함수로 소리를 걸러요.</p>
+      <p>그러면 이어폰 속에서도, 새가 머리 위를 지나 뒤로 날아가요. 고개를 돌리면, 돈 만큼 반대로 돌려서 소리를 제자리에 묶어 둬요.</p>
+      <h2>정리</h2>
+      <p>정리해 볼게요. 두 스피커의 크기 비율을 바꾸면, 그 사이 어디에나 소리를 놓을 수 있어요. 가운데 스피커는, 어느 자리에서든 대사를 화면 한가운데에 붙잡아 둬요. 5.1과 7.1의 앞 숫자는 스피커 자리 수, 점 1은 낮은 소리 전용이에요. 천장 스피커는 정말 위에서 소리를 내려보내요. 객체 기반은 소리와 위치를 적어 두고, 곳마다 스피커에 맞춰 나눠요.</p>
+      <p>집에서는 벽 반사로, 이어폰에서는 머리 전달 함수로 같은 자리를 흉내 내요. 이 연재는 두 귀에 닿는 시각과 크기의 차이에서 시작했어요. 귀 모양이 파는 홈, 머리 밖에 놓기, 제자리에 묶기를 거쳐 사방까지 왔어요. 모두 두 귀에 닿는 단서를 읽고, 다시 만들어 내는 일이었어요.</p>
+      <figure>
+        <img src="/blog/spatial/img/05-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="집에서는 벽 반사로, 이어폰에서는 머리 전달 함수로 같은 자리를 흉내 내요.">
+        <figcaption>집에서는 벽 반사로, 이어폰에서는 머리 전달 함수로 같은 자리를 흉내 내요.</figcaption>
+      </figure>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/spatial/04-turn"><span>이전</span><b>고개를 돌려도 소리가 제자리인 이유</b></a>
+    <a class="all" href="/blog/spatial/">목차</a>
+    <span class="next"></span>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

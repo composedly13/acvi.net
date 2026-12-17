@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>리버브로 방을 흉내 내는 방법 — 방이 만드는 소리 5편 — acvi</title>
+<meta name="description" content="방이 만드는 소리 5편 — 리버브로 방을 흉내 내는 방법. 진짜 방을 쓰던 시절 · 숫자로 소리를 늦추기: 지연과 되먹임 · 고리 하나로는 부족한 이유 · 꼬리의 소리 빛깔 다듬기">
+<link rel="canonical" href="https://acvi.net/blog/room/05-reverb">
+<meta property="og:title" content="리버브로 방을 흉내 내는 방법 — 방이 만드는 소리 5편 — acvi">
+<meta property="og:description" content="방이 만드는 소리 5편 — 리버브로 방을 흉내 내는 방법. 진짜 방을 쓰던 시절 · 숫자로 소리를 늦추기: 지연과 되먹임 · 고리 하나로는 부족한 이유 · 꼬리의 소리 빛깔 다듬기">
+<meta property="og:url" content="https://acvi.net/blog/room/05-reverb">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/room/">방이 만드는 소리</a><span aria-hidden="true">/</span><span aria-current="page">5편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">방이 만드는 소리 · 5편</p>
+    <h1>리버브로 방을 흉내 내는 방법</h1>
+    <p class="desc">진짜 방을 쓰던 시절 · 숫자로 소리를 늦추기: 지연과 되먹임 · 고리 하나로는 부족한 이유 · 꼬리의 소리 빛깔 다듬기</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>진짜 방을 쓰던 시절 · 숫자로 소리를 늦추기: 지연과 되먹임 · 고리 하나로는 부족한 이유 · 꼬리의 소리 빛깔 다듬기</dd></div><div><dt>앞 편</dt><dd><a href="/blog/room/04-hall">콘서트홀 소리를 설계하는 방법</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>노래를 녹음하는 작은 방에 들어가면, 소리가 이상하게 메말라 있어요. 벽과 천장이 두꺼운 흡음재로 덮여 있어서, 손뼉을 쳐도 울림이 거의 없어요. 가수는 이 방에서 마이크 가까이 대고 노래해요. 그렇게 녹음한 목소리를 그대로 들으면, 귀에 바짝 붙은 것처럼 들려요.</p>
+      <p>그런데 완성된 노래에서는, 같은 목소리가 넓은 홀에서 부른 것처럼 울려요. 녹음한 뒤에, 기계로 방의 울림을 입혔기 때문이에요. 이렇게 울림을 만들어 입히는 장치를 리버브라고 해요. 오늘은 리버브가 방의 울림을 어떻게 흉내 내는지 볼게요. 그 전에, 앞 편들 내용을 짧게 되짚어 볼게요. 방에서 손뼉을 치면, 소리가 벽에 부딪혀 여러 길로, 늦게, 작게 돌아와요.</p>
+      <figure>
+        <img src="/blog/room/img/05-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="방에서 손뼉을 치면, 소리가 벽에 부딪혀 여러 길로, 늦게, 작게 돌아와요.">
+        <figcaption>방에서 손뼉을 치면, 소리가 벽에 부딪혀 여러 길로, 늦게, 작게 돌아와요.</figcaption>
+      </figure>
+      <p>그 반사가 촘촘히 쌓여 길게 끌리는 꼬리가, 잔향이에요. 짧은 소리 하나를 넣었을 때 방이 돌려주는 소리는, 방의 충격 응답이라고 했어요. 목소리 조각마다 이 응답을 붙여서 더하는 계산은, 합성곱이라고 했고요. 2편에서는 통화 에코를, 3편에서는 하울링 고리를, 4편에서는 홀의 소리를 설계하는 법을 봤어요. 오늘은 이것들을 모두 써서, 가짜 방을 만들어 볼 거예요.</p>
+      <p>먼저, 왜 굳이 메마른 방에서 녹음하는지부터 볼게요. 울리는 방에서 녹음하면, 그 방의 울림이 목소리에 함께 담겨요. 한번 담긴 울림은, 나중에 떼어 내기가 아주 어려워요. 메마르게 녹음해 두면, 나중에 원하는 방을 골라서 입힐 수 있어요.</p>
+      <h2>진짜 방을 쓰던 시절</h2>
+      <p>기계가 없던 시절에는, 진짜 방을 써서 울림을 입혔어요. 녹음실 건물 안에, 일부러 잘 울리는 빈 방을 따로 만들었어요. 벽을 단단하고 매끈하게 만들어서, 소리가 오래 튕기게 한 방이에요. 이 방 한쪽에 스피커를 두고, 녹음한 목소리를 틀어요. 반대쪽에 둔 마이크가, 방을 돌아 울리는 소리를 받아요. 그 소리를 원래 목소리에 조금 섞으면, 울리는 목소리가 돼요.</p>
+      <p>이런 방을 울림 방이라고 불러요. 울림 방은 소리가 좋았지만, 큰 방 하나를 통째로 비워 둬야 했어요. 그래서 1950년대 후반에, 방 대신 커다란 철판을 쓰는 장치가 나왔어요. 가로 2미터쯤 되는 얇은 철판을, 틀 안에 팽팽하게 매달아요. 작은 장치가 소리에 맞춰 철판을 떨게 하면, 떨림이 철판 위로 퍼져요. 떨림은 철판 가장자리에 부딪혀 튕기기를 되풀이해요.</p>
+      <figure>
+        <img src="/blog/room/img/05-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="떨림은 철판 가장자리에 부딪혀 튕기기를 되풀이해요.">
+        <figcaption>떨림은 철판 가장자리에 부딪혀 튕기기를 되풀이해요.</figcaption>
+      </figure>
+      <p>다른 자리에 붙은 장치가 그 떨림을 받아서, 다시 소리로 바꿔요. 철판 옆에 푹신한 판을 가까이 대면, 떨림이 빨리 줄어서 꼬리가 짧아져요. 더 작게는, 용수철을 쓰기도 해요. 용수철 한쪽 끝을 떨게 하면, 떨림이 끝까지 갔다가 튕겨 돌아와요. 기타 앰프 안에, 이런 용수철 리버브가 많이 들어 있어요. 앰프를 툭 치면 띠용 하는 소리가 나는 게, 이 용수철이 흔들려서예요.</p>
+      <h2>숫자로 소리를 늦추기: 지연과 되먹임</h2>
+      <p>요즘 리버브는 대부분, 컴퓨터 안에서 숫자로 울림을 만들어요. 가장 먼저 필요한 건, 소리를 잠깐 붙잡아 두었다가 늦게 내보내는 일이에요. 컴퓨터는 소리를 1초에 수만 개의 숫자로 바꿔서 담아요. 이 숫자들을 줄 세워 두었다가, 정해진 시간이 지난 뒤에 꺼내면 돼요. 이걸 지연이라고 해요. 원래 소리에, 0.3초 늦춘 소리를 더해 볼게요.</p>
+      <p>짝 소리 하나를 넣으면, 짝 하고 0.3초 뒤에 또 짝 소리가 나요. 늦춘 소리를 절반 크기로 줄여서 더하면, 멀리서 돌아오는 메아리 같아요. 지연 한 번이, 메아리 하나를 만드는 거예요.</p>
+      <figure>
+        <img src="/blog/room/img/05-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="지연 한 번이, 메아리 하나를 만드는 거예요.">
+        <figcaption>지연 한 번이, 메아리 하나를 만드는 거예요.</figcaption>
+      </figure>
+      <p>그런데 방에서는 반사가 한 번으로 끝나지 않아요. 늦춰서 나온 소리를, 다시 지연의 입구로 되돌려 넣어 볼게요. 되돌려 넣을 때는, 크기를 조금 줄여서 넣어요.</p>
+      <p>그러면 소리가 고리를 한 바퀴 돌 때마다, 메아리가 하나씩 나와요. 한 바퀴에 0.05초, 줄이는 비율은 0.7이라고 해 볼게요. 처음 소리가 1이면, 0.05초 뒤에 0.7, 다시 0.05초 뒤에 0.49가 나와요. 그다음은 0.34, 0.24로, 바퀴마다 0.7을 곱한 만큼 작아져요. 메아리가 점점 작아지며 줄지어 나오니, 짧은 꼬리가 생겨요. 이 고리는, 3편에서 본 하울링 고리와 모양이 같아요.</p>
+      <p>내보낸 소리가 다시 들어오는, 되먹임 고리예요. 한 바퀴 돌 때 몇 배가 되는지, 그 값을 한 바퀴 이득이라고 했어요. 하울링은 한 바퀴 이득이 1보다 커서, 바퀴마다 소리가 커졌어요. 리버브 고리는 한 바퀴 이득을 늘 1보다 작게 둬요. 0.7 대신 0.9로 바꾸면, 천천히 줄어서 꼬리가 길어져요. 0.4로 바꾸면, 금방 줄어서 꼬리가 짧아지고요.</p>
+      <figure>
+        <img src="/blog/room/img/05-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="0.4로 바꾸면, 금방 줄어서 꼬리가 짧아지고요.">
+        <figcaption>0.4로 바꾸면, 금방 줄어서 꼬리가 짧아지고요.</figcaption>
+      </figure>
+      <p>꼬리 길이도 계산해 볼게요. 0.7을 스무 번 곱하면, 천분의 일쯤 돼요. 세기는 떨림 크기에 같은 크기를 한 번 더 곱한 값이라, 크기가 천분의 일이면 세기는 백만분의 일이에요. 1편에서 본 잔향 시간이, 세기가 백만분의 일로 줄기까지 걸리는 시간이었어요. 0.05초 고리를 스무 바퀴 돌면 1초니까, 잔향 시간은 1초쯤이에요.</p>
+      <h2>고리 하나로는 부족한 이유</h2>
+      <p>그런데 고리 하나로 만든 꼬리는, 진짜 방처럼 들리지 않아요. 메아리가 똑같은 간격으로, 따닥따닥 일정하게 와요. 간격이 짧으면, 3편에서 본 것처럼 박자가 맞는 높이만 커져서 웅 하는 음이 생겨요. 진짜 방에서는, 반사가 불규칙하게 오고 시간이 갈수록 촘촘해졌어요.</p>
+      <p>그래서 길이가 서로 다른 고리를 여러 개 나란히 놓아요. 한 바퀴에 0.029초, 0.037초, 0.041초, 0.043초인 고리 네 개예요. 같은 소리를 네 고리에 똑같이 넣고, 나온 소리를 모두 더해요. 고리마다 메아리 간격이 달라서, 메아리들이 서로 엇갈리며 섞여요. 길이는 서로 딱 나누어떨어지지 않게 골라요. 한 고리가 다른 고리의 두 배라면, 메아리가 자꾸 같은 때에 겹치니까요.</p>
+      <p>긴 고리는 1초에 도는 횟수가 적어서, 한 바퀴에 조금 더 많이 줄여요. 그래야 네 고리가 모두, 같은 빠르기로 줄어들어요. 네 고리를 합치면, 1초에 백 개가 넘는 메아리가 나와요. 그래도 1초에 수천 개가 넘던 진짜 방보다는, 아직 성겨요.</p>
+      <figure>
+        <img src="/blog/room/img/05-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="긴 고리는 1초에 도는 횟수가 적어서, 한 바퀴에 조금 더 많이 줄여요.">
+        <figcaption>긴 고리는 1초에 도는 횟수가 적어서, 한 바퀴에 조금 더 많이 줄여요.</figcaption>
+      </figure>
+      <p>그래서 메아리 하나를 여러 개로 잘게 흩뜨리는 단계를, 뒤에 몇 개 더 붙여요. 단계를 지날 때마다 메아리 수가 몇 배씩 늘어서, 금세 수천 개가 돼요. 그러면 메아리가 하나하나 들리지 않고, 쏴아 하는 꼬리 하나로 들려요.</p>
+      <h2>꼬리의 소리 빛깔 다듬기</h2>
+      <p>이제 꼬리의 소리 빛깔을 다듬을 차례예요. 1편에서, 커튼은 높은 소리를 잘 빨아들인다고 했어요. 공기도, 먼 길을 가는 동안 높은 소리를 조금씩 빨아들여요.</p>
+      <p>그래서 진짜 방의 꼬리는, 높은 소리가 먼저 사라져요. 처음엔 쨍하던 소리가, 끝으로 갈수록 뭉툭하고 어두워지는 거예요. 지금까지 만든 고리는, 높은 소리와 낮은 소리를 똑같은 비율로 줄여요.</p>
+      <p>그래서 꼬리 끝까지 쨍한 소리가 남아서, 쇠붙이처럼 차갑게 들려요. 그래서 고리 안에, 높은 소리를 조금 더 깎는 거름망을 넣어요. 한 바퀴에 낮은 소리는 0.7배, 높은 소리는 0.6배가 된다고 해 볼게요. 열 바퀴를 돌면, 낮은 소리는 0.03쯤, 높은 소리는 0.006쯤 남아요. 높은 소리가 다섯 배쯤 더 작아진 거예요. 바퀴를 돌수록 차이가 벌어져서, 꼬리 끝에는 낮은 소리만 남아요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/05-01.m4a"></audio>
+        <figcaption>그래서 꼬리 끝까지 쨍한 소리가 남아서, 쇠붙이처럼 차갑게 들려요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/room/img/05-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 고리 안에, 높은 소리를 조금 더 깎는 거름망을 넣어요.">
+        <figcaption>그래서 고리 안에, 높은 소리를 조금 더 깎는 거름망을 넣어요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/05-02.m4a"></audio>
+        <figcaption>바퀴를 돌수록 차이가 벌어져서, 꼬리 끝에는 낮은 소리만 남아요.</figcaption>
+      </figure>
+      <h2>진짜 방의 울림을 옮겨 오기</h2>
+      <p>지금까지는 방을 계산으로 비슷하게 꾸며 냈어요. 이번에는 진짜 방의 울림을 통째로 옮겨 오는 방법을 볼게요. 먼저 옮겨 오고 싶은 방에 가서, 방의 충격 응답을 녹음해요. 1편에서 본 것처럼, 풍선을 터뜨리거나 짧은 딱 소리를 틀어서 재요. 응답에는 직접음, 첫 반사들, 점점 작아지는 꼬리가 다 담겨 있어요.</p>
+      <p>이제 메마르게 녹음한 목소리에, 이 응답을 합성곱으로 입혀요. 목소리 조각마다, 그 크기만큼의 응답을 붙여서 모두 더하는 거예요. 그러면 목소리가, 응답을 녹음한 바로 그 방에서 부른 것처럼 들려요. 성당이든 콘서트홀이든, 응답만 있으면 그 울림을 빌려 올 수 있어요. 대신 계산이 아주 많아요. 소리를 1초에 48000개의 숫자로 담는다고 해 볼게요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/05-03.m4a"></audio>
+        <figcaption>성당이든 콘서트홀이든, 응답만 있으면 그 울림을 빌려 올 수 있어요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/room/img/05-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="소리를 1초에 48000개의 숫자로 담는다고 해 볼게요.">
+        <figcaption>소리를 1초에 48000개의 숫자로 담는다고 해 볼게요.</figcaption>
+      </figure>
+      <p>2초 길이의 응답은, 숫자가 96000개예요. 목소리 숫자 하나마다, 이 96000개를 다 곱해서 더해야 해요. 목소리 1초 분량이면, 곱셈이 46억 번이 넘어요.</p>
+      <p>그래서 실제로는, 같은 답을 훨씬 적은 계산으로 얻는 수학 지름길을 써요. 이 방법은 진짜 방과 아주 비슷하지만, 울림을 마음대로 바꾸기는 어려워요. 고리로 만드는 방법은 손잡이로 울림을 쉽게 바꿀 수 있고요.</p>
+      <h2>리버브의 손잡이들</h2>
+      <p>이제 리버브의 손잡이들을 볼게요. 첫 번째 손잡이는 잔향 시간이에요. 고리의 줄이는 비율을 바꿔서, 꼬리를 길게도 짧게도 만들어요. 4편에서 본 것처럼, 2초쯤이면 콘서트홀, 1초가 안 되면 강의실 같은 울림이에요.</p>
+      <p>두 번째 손잡이는, 직접음과 첫 반사 사이의 틈이에요. 틈을 0.03초로 두면, 10미터쯤 더 먼 길을 돌아온 반사처럼 들려요. 틈을 길게 벌릴수록, 벽이 멀리 있는 큰 방처럼 느껴져요.</p>
+      <p>세 번째 손잡이는, 높은 소리를 얼마나 빨리 깎을지예요. 많이 깎으면 천이 많은 포근한 방, 적게 깎으면 돌로 된 방 같아요. 네 번째 손잡이는, 원래 소리와 울림 소리를 섞는 비율이에요. 방에서 멀리 떨어질수록, 직접음은 작아지고 울림의 몫이 커져요.</p>
+      <figure>
+        <img src="/blog/room/img/05-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="많이 깎으면 천이 많은 포근한 방, 적게 깎으면 돌로 된 방 같아요.">
+        <figcaption>많이 깎으면 천이 많은 포근한 방, 적게 깎으면 돌로 된 방 같아요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/05-04.m4a"></audio>
+        <figcaption>많이 깎으면 천이 많은 포근한 방, 적게 깎으면 돌로 된 방 같아요.</figcaption>
+      </figure>
+      <p>그래서 울림을 많이 섞으면, 소리가 멀리서 나는 것처럼 들려요. 너무 많이 섞으면, 1편에서 본 것처럼 앞 글자의 꼬리가 뒤 글자를 덮어요. 그래서 말소리에는 아주 조금만, 노래에는 조금 더 넉넉하게 입혀요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/05-05.m4a"></audio>
+        <figcaption>너무 많이 섞으면, 1편에서 본 것처럼 앞 글자의 꼬리가 뒤 글자를 덮어요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/room/snd/05-06.m4a"></audio>
+        <figcaption>그래서 말소리에는 아주 조금만, 노래에는 조금 더 넉넉하게 입혀요.</figcaption>
+      </figure>
+      <h2>정리</h2>
+      <p>정리해 볼게요. 리버브는, 메마르게 녹음한 소리에 방의 울림을 입히는 장치예요. 지연 하나는 메아리 하나, 되먹임을 더하면 점점 작아지는 메아리 줄이 돼요. 길이가 다른 고리를 섞고 높은 소리를 더 깎으면, 진짜 방 같은 꼬리가 돼요. 진짜 방의 충격 응답을 합성곱으로 입히면, 그 방의 울림을 빌려 올 수 있어요. 이 연재에서는, 방이 만드는 소리를 다섯 편에 걸쳐 따라왔어요.</p>
+      <p>방은 소리를 늦게, 작게, 여러 번 돌려보내서 잔향을 만들어요. 되돌아온 에코는 기계가 지우고, 하울링은 한 바퀴 이득을 1 아래로 낮춰서 막아요. 홀은 크기와 모양과 재료로 울림을 다듬고, 리버브는 그 울림을 숫자로 흉내 내요. 잔향, 에코, 하울링, 홀, 리버브, 모두 방이 소리를 늦게, 작게 돌려보내는 데서 시작해요.</p>
+      <figure>
+        <img src="/blog/room/img/05-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="방은 소리를 늦게, 작게, 여러 번 돌려보내서 잔향을 만들어요.">
+        <figcaption>방은 소리를 늦게, 작게, 여러 번 돌려보내서 잔향을 만들어요.</figcaption>
+      </figure>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/room/04-hall"><span>이전</span><b>콘서트홀 소리를 설계하는 방법</b></a>
+    <a class="all" href="/blog/room/">목차</a>
+    <span class="next"></span>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>컴퓨터가 박자를 찾는 방법 — 음악을 듣는 컴퓨터 3편 — acvi</title>
+<meta name="description" content="음악을 듣는 컴퓨터 3편 — 컴퓨터가 박자를 찾는 방법. 박자는 느린 되풀이 · 떨림 덩어리에서 시작점 찾기 · 높이별로 나눠 시작점 줄 만들기 · 밀어 겹쳐 박 간격 찾기">
+<link rel="canonical" href="https://acvi.net/blog/music/03-beat">
+<meta property="og:title" content="컴퓨터가 박자를 찾는 방법 — 음악을 듣는 컴퓨터 3편 — acvi">
+<meta property="og:description" content="음악을 듣는 컴퓨터 3편 — 컴퓨터가 박자를 찾는 방법. 박자는 느린 되풀이 · 떨림 덩어리에서 시작점 찾기 · 높이별로 나눠 시작점 줄 만들기 · 밀어 겹쳐 박 간격 찾기">
+<meta property="og:url" content="https://acvi.net/blog/music/03-beat">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://acvi.net/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D1A">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script src="/assets/vendor/katex/katex.min.js" defer></script>
+<script src="/assets/vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="/assets/vendor/hljs/highlight.min.js" defer></script>
+<script src="/assets/vendor/hljs/matlab.min.js" defer></script>
+<script src="/assets/blog.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="detail blog">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg><span>메뉴</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="주 메뉴"><ul><li><a href="/#projects">브랜드</a></li><li><a href="/#tech">기술</a></li><li><a href="/#news">소식</a></li><li><a href="/blog/" aria-current="page">연재</a></li><li><a href="/#contact">문의</a></li></ul></nav>
+      <p class="menu-sub"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <nav class="crumb" aria-label="위치"><a href="/blog/">연재</a><span aria-hidden="true">/</span><a href="/blog/music/">음악을 듣는 컴퓨터</a><span aria-hidden="true">/</span><span aria-current="page">3편</span></nav>
+
+  <header class="ahero">
+    <p class="kicker">음악을 듣는 컴퓨터 · 3편</p>
+    <h1>컴퓨터가 박자를 찾는 방법</h1>
+    <p class="desc">박자는 느린 되풀이 · 떨림 덩어리에서 시작점 찾기 · 높이별로 나눠 시작점 줄 만들기 · 밀어 겹쳐 박 간격 찾기</p>
+  </header>
+  <dl class="meta"><div><dt>게시</dt><dd><time datetime="2026-12-17">2026.12.17</time></dd></div><div><dt>주제</dt><dd>박자는 느린 되풀이 · 떨림 덩어리에서 시작점 찾기 · 높이별로 나눠 시작점 줄 만들기 · 밀어 겹쳐 박 간격 찾기</dd></div><div><dt>앞 편</dt><dd><a href="/blog/music/02-chord">화음이 어울려 들리는 이유</a></dd></div></dl>
+
+  <div class="abody">
+    <nav class="toc" aria-label="목차"><p>목차</p><ol></ol></nav>
+    <article class="prose">
+      <p>노래를 듣다 보면, 발끝이 저절로 바닥을 톡톡 두드려요. 따로 세지 않아도, 발은 곡의 박자에 맞춰 움직여요. 빠른 곡에서는 발도 빨라지고, 느린 곡에서는 천천히 움직이고요. 곡을 이어 트는 디제이 장비에는, 곡마다 120 같은 숫자가 떠 있어요. 1분 동안 박이 몇 번 오는지를 나타낸 숫자예요. 이 숫자를 보고, 빠르기가 비슷한 곡끼리 자연스럽게 이어 붙여요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/03-01.m4a"></audio>
+        <figcaption>노래를 듣다 보면, 발끝이 저절로 바닥을 톡톡 두드려요.</figcaption>
+      </figure>
+      <p>장비는 악보 없이, 소리만 듣고 이 숫자를 알아내요. 오늘은 컴퓨터가 박자를 찾는 방법을 볼게요. 먼저 지난 편들을 짧게 되짚을게요. 소리는 공기의 떨림이고, 그 떨림은 같은 모양을 계속 되풀이해요. 1초에 되풀이되는 횟수를 진동수라고 하고, 이게 음 높이를 정해요. 첫 편에서는 소리를 복사해서 밀어 겹쳐 보고, 다시 꼭 맞는 거리로 주기를 찾았어요.</p>
+      <figure>
+        <img src="/blog/music/img/03-01.webp" width="1440" height="810" loading="lazy" decoding="async" alt="오늘은 컴퓨터가 박자를 찾는 방법을 볼게요.">
+        <figcaption>오늘은 컴퓨터가 박자를 찾는 방법을 볼게요.</figcaption>
+      </figure>
+      <p>자기 자신과 겹쳐 보는 이 방법을, 자기 상관이라고 불렀어요. 지난 편에서는 두 물결을 더하고, 다시 나란히 만나는 자리를 찾았고요. 오늘은 이 겹쳐 보기를, 훨씬 느린 되풀이에 써 볼 거예요.</p>
+      <h2>박자는 느린 되풀이</h2>
+      <p>음 높이는 1초에 수백 번 되풀이되는, 아주 빠른 떨림이었어요. 박자는 그보다 훨씬 느려서, 1초에 두 번쯤 쿵 하는 소리가 돌아와요. 드럼 연주 하나로 볼게요. 큰북은 발로 밟아서 치는데, 낮고 묵직하게 쿵 울려요. 작은북은 막대로 쳐서, 짝 하고 날카롭게 울려요. 하이햇이라는 금속판 두 장은, 칙칙 하고 가볍게 울리고요.</p>
+      <p>큰북과 작은북이 번갈아 돌아가고, 그 사이를 하이햇이 잘게 채워요. 들어 보면, 이런 소리예요. 발을 구르는 자리를 표시해 보면, 쿵과 짝마다 한 번씩이에요. 이렇게 일정하게 돌아오는 자리 하나하나를 박이라고 해요. 이 연주에서는 박과 박 사이가 0.5초예요. 1분은 60초니까, 1분 동안 박이 120번 와요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/03-02.m4a"></audio>
+        <figcaption>들어 보면, 이런 소리예요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/music/img/03-02.webp" width="1440" height="810" loading="lazy" decoding="async" alt="이렇게 일정하게 돌아오는 자리 하나하나를 박이라고 해요.">
+        <figcaption>이렇게 일정하게 돌아오는 자리 하나하나를 박이라고 해요.</figcaption>
+      </figure>
+      <p>그래서 이 연주의 빠르기는, 1분에 120박이에요. 장비 화면에는 이 단위를 영어 머리글자로, 비피엠이라고 적어요. 컴퓨터가 할 일은 두 가지예요. 박과 박 사이가 얼마인지, 그리고 박이 정확히 어디에 오는지 찾는 거예요.</p>
+      <h2>떨림 덩어리에서 시작점 찾기</h2>
+      <p>컴퓨터가 받는 건, 마이크에 들어온 떨림 하나뿐이에요. 드럼 소리를 그려 보면, 빽빽한 떨림 덩어리가 줄지어 있어요. 북을 치는 순간, 떨림이 갑자기 커져요. 그리고 다음 순간부터, 천천히 잦아들어요.</p>
+      <p>그래서 먼저, 소리가 갑자기 커지는 순간을 찾아요. 이 순간을 소리의 시작점이라고 해요. 음악을 다루는 쪽에서는, 온셋이라고도 불러요. 시작점을 찾으려면, 먼저 소리 크기를 따라가야 해요. 소리를 100분의 1초쯤 되는 짧은 조각으로 잘라요. 조각마다, 떨림이 얼마나 센지 숫자 하나로 재요.</p>
+      <figure>
+        <img src="/blog/music/img/03-03.webp" width="1440" height="810" loading="lazy" decoding="async" alt="음악을 다루는 쪽에서는, 온셋이라고도 불러요.">
+        <figcaption>음악을 다루는 쪽에서는, 온셋이라고도 불러요.</figcaption>
+      </figure>
+      <p>이 숫자들을 이어 그리면, 소리 크기의 겉모양이 나와요. 북을 친 자리마다, 뾰족하게 솟았다가 미끄러져 내려오는 모양이에요. 이제 조각마다, 바로 앞 조각보다 얼마나 커졌는지 봐요. 앞 조각이 2이고 지금 조각이 7이면, 5만큼 커진 거예요. 앞 조각이 7이고 지금 조각이 6이면, 줄어든 거라서 0으로 쳐요. 잦아드는 소리는 버리고, 새로 생긴 소리만 남기려는 거예요.</p>
+      <p>이렇게 하면, 북을 친 자리에만 뾰족한 막대가 남아요. 그런데 이 방법에는 약점이 두 가지 있어요. 첫째, 큰북이 크게 울리는 동안 하이햇을 치면, 전체 크기는 별로 안 늘어나요. 큰 소리 속에서, 작은 소리의 시작이 묻혀 버리는 거예요.</p>
+      <figure>
+        <img src="/blog/music/img/03-04.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그런데 이 방법에는 약점이 두 가지 있어요.">
+        <figcaption>그런데 이 방법에는 약점이 두 가지 있어요.</figcaption>
+      </figure>
+      <p>둘째, 기타로 음을 바꿔 칠 때는, 크기는 그대로인데 높이만 바뀌기도 해요. 귀에는 새 음이 또렷하게 들리지만, 크기 줄에는 거의 안 보여요.</p>
+      <h2>높이별로 나눠 시작점 줄 만들기</h2>
+      <p>그래서 소리를 높이별로 나눠서 봐요. 첫 편 끝에서 본 그림을 다시 꺼내 볼게요. 가로는 시간, 세로는 높이, 밝기는 세기인 그림이에요. 짧은 조각마다, 어떤 높이가 얼마나 세게 들어 있는지 세로로 칠한 거예요. 이 그림으로 드럼을 보면, 악기마다 자리가 달라요. 큰북은 아래쪽 낮은 칸을 밝히고, 하이햇은 위쪽 높은 칸을 밝혀요.</p>
+      <p>작은북은 가운데부터 위쪽까지, 넓게 밝히고요. 이제 높이 칸마다 따로, 앞 조각보다 밝아진 만큼만 재요. 칸마다 하는 일은, 앞에서 크기 줄에 한 것과 똑같아요. 어두워진 칸은 0으로 치고, 밝아진 칸만 남겨요. 그다음, 한 조각 안의 모든 칸 값을 더해요. 이렇게 더한 값이, 그 순간 새로 생긴 에너지예요.</p>
+      <p>이제 앞의 약점이 풀려요. 큰북이 아래 칸을 채우고 있어도, 하이햇은 위 칸에서 새로 밝아져요. 위 칸은 그때까지 어두웠으니, 밝아진 몫이 또렷하게 남아요. 기타 음이 바뀔 때도, 새 음 높이의 칸들이 새로 밝아져요. 앞 음의 칸이 어두워지는 건 0으로 치니까, 서로 깎이지 않아요. 조각마다 이 값을 이어 그리면, 시작점 줄이 생겨요.</p>
+      <figure>
+        <img src="/blog/music/img/03-05.webp" width="1440" height="810" loading="lazy" decoding="async" alt="큰북이 아래 칸을 채우고 있어도, 하이햇은 위 칸에서 새로 밝아져요.">
+        <figcaption>큰북이 아래 칸을 채우고 있어도, 하이햇은 위 칸에서 새로 밝아져요.</figcaption>
+      </figure>
+      <p>북을 칠 때마다, 그 자리에 봉우리가 솟아 있어요. 큰북과 작은북은 높게, 하이햇은 조금 낮게 솟아요. 이제부터는 소리 대신, 이 시작점 줄만 보면 돼요.</p>
+      <h2>밀어 겹쳐 박 간격 찾기</h2>
+      <p>시작점 줄에는, 봉우리가 일정한 간격으로 되풀이돼요. 이 간격을 찾는 데, 첫 편의 밀어 겹쳐 보기를 그대로 써요. 시작점 줄을 하나 복사해서, 원래 줄 위에 겹쳐 놓아요. 그리고 복사본을 조금씩 오른쪽으로 밀어요. 민 거리마다, 같은 자리 값끼리 곱해서 모두 더해요. 봉우리와 봉우리가 겹치면, 곱이 커서 합이 크게 나와요.</p>
+      <p>봉우리가 빈자리와 겹치면, 곱이 0에 가까워요. 0.25초 밀면, 박마다 있는 봉우리가 하이햇 봉우리와 겹쳐요. 하이햇은 낮게 솟으니까, 합이 중간쯤 나와요. 0.5초 밀면, 쿵과 짝 봉우리가 다음 박의 봉우리와 하나하나 맞물려요. 높은 봉우리끼리 겹쳐서, 합이 크게 나와요. 민 거리마다 합을 그래프로 그리면, 0.5초 자리에 높은 봉우리가 솟아요.</p>
+      <figure>
+        <img src="/blog/music/img/03-06.webp" width="1440" height="810" loading="lazy" decoding="async" alt="봉우리가 빈자리와 겹치면, 곱이 0에 가까워요.">
+        <figcaption>봉우리가 빈자리와 겹치면, 곱이 0에 가까워요.</figcaption>
+      </figure>
+      <p>조율기 때처럼, 하나도 안 밀었을 때의 봉우리는 빼고 봐요. 1초, 1.5초 자리에도 봉우리가 또 있어요. 0.25초 자리의 봉우리는 낮고, 처음으로 크게 솟는 건 0.5초예요.</p>
+      <p>이제 1분에 몇 박인지 계산해요. 1분은 60초니까, 60을 박 사이 간격으로 나눠요. 60 나누기 0.5는 120, 1분에 120박이에요. 간격이 0.4초였다면, 60 나누기 0.4는 150박이에요. 결국 음 높이와 박자는, 같은 방법으로 찾은 셈이에요. 다른 점은, 음 높이는 떨림 자체를, 박자는 시작점 줄을 밀어 겹쳤다는 거예요.</p>
+      <figure>
+        <img src="/blog/music/img/03-07.webp" width="1440" height="810" loading="lazy" decoding="async" alt="60 나누기 0.5는 120, 1분에 120박이에요.">
+        <figcaption>60 나누기 0.5는 120, 1분에 120박이에요.</figcaption>
+      </figure>
+      <p>찾은 간격도, 110분의 1초에서 0.5초로 훨씬 길어졌고요.</p>
+      <h2>빗으로 박의 자리 맞추기</h2>
+      <p>간격을 알아도, 아직 박이 어디에 오는지는 몰라요. 0.5초 간격으로 손뼉을 쳐도, 시작을 잘못 잡으면 엇박이 되거든요. 그래서 0.5초 간격으로 눈금을 찍은 빗을 하나 만들어요. 이 빗을 시작점 줄 위에 올리고, 조금씩 밀어 봐요. 민 자리마다, 빗 눈금에 걸린 시작점 줄 값을 모두 더해요. 0.25초 어긋나면, 눈금이 전부 하이햇 자리에 떨어져요.</p>
+      <p>합이 작게 나오고, 들어 보면 딸깍 소리가 쿵과 짝 사이로 빗나가요. 눈금이 쿵과 짝 자리에 딱 오면, 합이 가장 커져요. 들어 보면, 딸깍 소리가 북소리와 한 덩어리로 붙어요. 이 자리에 박을 찍으면, 박 위치 맞추기가 끝나요. 디제이 장비가 두 곡의 박을 나란히 맞출 때도, 이 박 위치를 써요. 되짚으면, 간격은 밀어 겹쳐 보기로, 위치는 빗을 밀어 보기로 찾았어요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/03-03.m4a"></audio>
+        <figcaption>합이 작게 나오고, 들어 보면 딸깍 소리가 쿵과 짝 사이로 빗나가요.</figcaption>
+      </figure>
+      <figure>
+        <img src="/blog/music/img/03-08.webp" width="1440" height="810" loading="lazy" decoding="async" alt="눈금이 쿵과 짝 자리에 딱 오면, 합이 가장 커져요.">
+        <figcaption>눈금이 쿵과 짝 자리에 딱 오면, 합이 가장 커져요.</figcaption>
+      </figure>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/03-04.m4a"></audio>
+        <figcaption>들어 보면, 딸깍 소리가 북소리와 한 덩어리로 붙어요.</figcaption>
+      </figure>
+      <h2>자주 생기는 헷갈림: 두 배와 절반</h2>
+      <p>그런데 박자 찾기에는, 자주 생기는 헷갈림이 있어요. 합 그래프를 다시 보면, 0.5초 말고도 봉우리가 있었어요. 1초 자리 봉우리를 고르면, 1분에 60박이 돼요. 큰북만 따라 발을 구르는 셈인데, 이것도 박에서 어긋나지 않아요.</p>
+      <p>반대로 0.25초 간격을 고르면, 1분에 240박이 돼요. 하이햇 하나하나에 발을 구르는 셈이에요. 세 가지 모두, 시작점 줄의 봉우리에 눈금이 맞아떨어져요. 들어 보면, 셋 다 그럴듯하게 들려요. 사람들도 같은 곡을 듣고, 두 배나 절반 빠르기로 발을 구르곤 해요.</p>
+      <p>그래서 컴퓨터는, 사람이 편하게 발을 구르는 빠르기를 조금 더 믿어 줘요. 1분에 120박 언저리의 봉우리에, 점수를 조금 더 얹어 주는 방법이에요. 아주 느린 60이나 아주 빠른 240은, 점수를 조금 덜 주고요. 그래도 이 헷갈림이 완전히 없어지지는 않아요.</p>
+      <figure>
+        <img src="/blog/music/img/03-09.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 컴퓨터는, 사람이 편하게 발을 구르는 빠르기를 조금 더 믿어 줘요.">
+        <figcaption>그래서 컴퓨터는, 사람이 편하게 발을 구르는 빠르기를 조금 더 믿어 줘요.</figcaption>
+      </figure>
+      <p>그래서 박자 찾기를 채점할 때는, 두 배나 절반으로 읽은 답을 따로 세기도 해요. 틀렸다기보다, 같은 박을 다르게 묶어 센 거라서 그래요.</p>
+      <h2>흔들리는 사람의 박자</h2>
+      <p>지금까지는 박 간격이 처음부터 끝까지 똑같았어요. 기계로 찍은 드럼은 그렇지만, 사람이 치는 연주는 조금씩 흔들려요. 신이 나면 조금씩 빨라지고, 조용한 부분에서는 살짝 느려지기도 해요. 이런 연주에 빗 하나를 통째로 대 보면, 점점 어긋나요. 처음 몇 박은 맞는데, 갈수록 눈금이 북소리보다 늦게 떨어져요. 박 간격이 0.47초인 연주에 0.5초 빗을 대면, 박마다 0.03초씩 어긋남이 쌓여요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/03-05.m4a"></audio>
+        <figcaption>처음 몇 박은 맞는데, 갈수록 눈금이 북소리보다 늦게 떨어져요.</figcaption>
+      </figure>
+      <p>열 박이면 0.3초, 반 박이 넘게 밀려요. 그래서 빗을 통째로 대는 대신, 박을 하나씩 따라가요. 박 하나를 찍고 나면, 다음 박은 대략 한 간격 뒤에 올 거라고 예상해요. 그 예상 자리 근처에서, 시작점 줄이 가장 높게 솟은 곳을 찾아요. 그리고 다음 박을, 그쪽으로 살짝 당겨서 찍어요. 이때 두 가지를 함께 따져요.</p>
+      <figure>
+        <img src="/blog/music/img/03-10.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그래서 빗을 통째로 대는 대신, 박을 하나씩 따라가요.">
+        <figcaption>그래서 빗을 통째로 대는 대신, 박을 하나씩 따라가요.</figcaption>
+      </figure>
+      <p>하나는 시작점 줄이 높은 곳에 박을 놓는 거예요. 다른 하나는 간격을 갑자기 크게 바꾸지 않는 거고요. 봉우리에만 끌려가면, 장식으로 친 작은 소리에도 박이 흔들려요. 간격만 지키면, 앞에서처럼 연주에서 점점 멀어지고요. 두 가지를 저울질하며 박을 이어 가면, 빨라지는 연주도 끝까지 따라가요.</p>
+      <figure class="snd">
+        <audio controls preload="none" src="/blog/music/snd/03-06.m4a"></audio>
+        <figcaption>두 가지를 저울질하며 박을 이어 가면, 빨라지는 연주도 끝까지 따라가요.</figcaption>
+      </figure>
+      <p>정리하면, 컴퓨터는 먼저 소리가 새로 커지는 순간을 찾아요. 높이별로 나눠서, 밝아진 몫만 더해 시작점 줄을 만들어요. 그 줄을 밀어 겹쳐서, 박과 박 사이 간격을 찾아요. 60을 그 간격으로 나누면, 1분에 몇 박인지 나와요. 빗을 밀어서 박 위치를 맞추고, 흔들리는 연주는 박 하나씩 따라가요. 다음에 노래에 맞춰 발을 구르면, 그 안에 이 계산들이 숨어 있다는 걸 떠올려 보세요.</p>
+      <figure>
+        <img src="/blog/music/img/03-11.webp" width="1440" height="810" loading="lazy" decoding="async" alt="그 줄을 밀어 겹쳐서, 박과 박 사이 간격을 찾아요.">
+        <figcaption>그 줄을 밀어 겹쳐서, 박과 박 사이 간격을 찾아요.</figcaption>
+      </figure>
+      <p>다음 편에서는 노래 한 소절만 듣고, 어떤 곡인지 찾아내는 방법을 볼게요.</p>
+    </article>
+  </div>
+
+  <nav class="pnav" aria-label="다른 편">
+    <a class="prev" href="/blog/music/02-chord"><span>이전</span><b>화음이 어울려 들리는 이유</b></a>
+    <a class="all" href="/blog/music/">목차</a>
+    <a class="next" href="/blog/music/04-search"><span>다음</span><b>노래 한 소절로 곡을 찾는 방법</b></a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="/" aria-label="acvi 홈"><svg class="logo-svg" viewBox="-2 -40 307.9 142" aria-hidden="true" focusable="false"><path d="M75.2 16.4A42 42 0 1 0 75.2 83.6" fill="none" stroke="currentColor" stroke-width="16"/><path d="M163.9 2.53A50 50 0 1 0 163.9 97.47L163.9 80.16A34 34 0 1 1 163.9 19.84Z" fill="currentColor"/><path d="M180.9 0L198.18 0L226.9 74.94L255.62 0L272.9 0L235.54 100L218.26 100Z" fill="currentColor"/><g class="lg-c" fill="#4FE3D6"><rect x="67.2" y="0" width="16" height="100"/><rect x="287.9" y="0" width="16" height="100"/><circle cx="75.2" cy="16.4" r="13"/><circle cx="295.9" cy="-26" r="13"/></g></svg></a>
+    <p class="foot-who">acvi · 김태연</p>
+    <p class="foot-links"><a href="mailto:kim@acvi.net">kim@acvi.net</a><a href="https://github.com/composedly13" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@acvi_net" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 acvi</span><span>Acoustic · Vibration</span></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31869a3ef4094eb0872255a5c358f0c7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
